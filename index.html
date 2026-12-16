@@ -90,6 +90,8 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
 .cf-en{color:#d97706;font-weight:700}
 .cf-ng{font-family:system-ui,sans-serif;font-size:13.5px;color:var(--muted)}
 .cf-q{background:#fffbeb;border-left:4px solid #f59e0b;padding:8px 12px;border-radius:6px;font-size:14px;margin-top:8px}
+.hb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.hb-grid{grid-template-columns:1fr}}
 .hb-box{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
 .hb-box svg{width:100%;height:auto;display:block}
 .hb-cap{font-size:13.5px;margin:6px 2px 0;line-height:1.5}
@@ -217,7 +219,7 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
   <div class="card">
     <h3>Biểu diễn liên kết hydrogen giữa hai phân tử</h3>
     <p class="hint">Mỗi khung vẽ hai phân tử của chất đang chọn, ghi điện tích riêng phần δ+ và δ-. Liên kết hydrogen vẽ bằng nét gạch giữa nguyên tử H (δ+) của phân tử này và nguyên tử F, O, N (δ-) của phân tử bên cạnh.</p>
-    <div class="grid2"><div class="hb-box" id="lk-da"></div><div class="hb-box" id="lk-db"></div></div>
+    <div class="hb-grid"><div class="hb-box" id="lk-da"></div><div class="hb-box" id="lk-db"></div></div>
     <div class="hb-legend">
       <span><svg width="56" height="16"><g stroke="#111" stroke-width="2.5"><line x1="6" y1="2" x2="6" y2="14"/><line x1="15" y1="2" x2="15" y2="14"/><line x1="24" y1="2" x2="24" y2="14"/><line x1="33" y1="2" x2="33" y2="14"/><line x1="42" y1="2" x2="42" y2="14"/><line x1="51" y1="2" x2="51" y2="14"/></g></svg> liên kết hydrogen</span>
       <span><svg width="56" height="16"><line x1="4" y1="8" x2="52" y2="8" stroke="#94a3b8" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/></svg> tương tác van der Waals</span>
