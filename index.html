@@ -79,6 +79,22 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
 .big{font-size:22px;font-weight:700}
 .kv{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
 .kv b{font-size:16px}
+
+.cf-step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.cf-step:first-of-type{border-top:0}
+.cf-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.cf-t{font-weight:600;margin-bottom:4px}
+.cf-l{font-size:17px;line-height:1.7;font-family:"Times New Roman",Times,serif}
+.cf-l sup{font-size:.68em}
+.cf-eo{color:#2563eb;font-weight:700}
+.cf-en{color:#d97706;font-weight:700}
+.cf-ng{font-family:system-ui,sans-serif;font-size:13.5px;color:var(--muted)}
+.cf-q{background:#fffbeb;border-left:4px solid #f59e0b;padding:8px 12px;border-radius:6px;font-size:14px;margin-top:8px}
+.hb-box{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+.hb-box svg{width:100%;height:auto;display:block}
+.hb-cap{font-size:13.5px;margin:6px 2px 0;line-height:1.5}
+.hb-legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--muted);margin-top:10px;align-items:center}
+.hb-legend svg{vertical-align:middle}
 </style>
 </head>
 <body>
@@ -128,6 +144,11 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
   </div>
   <div class="card"><canvas id="ion-cv" width="960" height="430"></canvas>
     <p class="note" id="ion-cap" style="margin:8px 0 0"></p></div>
+  <div class="card">
+    <h3>Sự hình thành liên kết ion qua cấu hình electron</h3>
+    <div id="ion-cfg"></div>
+    <p class="note" style="margin:8px 0 0">Chữ xanh: electron lớp ngoài cùng mà nguyên tử kim loại nhường đi. Chữ cam: phân lớp đã nhận thêm electron. Màu khớp với chấm electron trên mô hình vi mô.</p>
+  </div>
   <div class="card">
     <h3>Kết quả quan sát</h3>
     <table class="t" id="ion-tab"><thead><tr><th>Cặp</th><th>e kim loại nhường</th><th>e mỗi phi kim nhận</th><th>Ion tạo thành</th><th>Cấu hình giống khí hiếm</th><th>Công thức</th><th>Dự đoán</th></tr></thead><tbody></tbody></table>
@@ -192,6 +213,16 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
   <div class="grid2">
     <div class="card"><div class="kv" id="lk-ia"></div><canvas id="lk-ca" width="480" height="330" style="margin-top:8px"></canvas></div>
     <div class="card"><div class="kv" id="lk-ib"></div><canvas id="lk-cb" width="480" height="330" style="margin-top:8px"></canvas></div>
+  </div>
+  <div class="card">
+    <h3>Biểu diễn liên kết hydrogen giữa hai phân tử</h3>
+    <p class="hint">Mỗi khung vẽ hai phân tử của chất đang chọn, ghi điện tích riêng phần δ+ và δ-. Liên kết hydrogen vẽ bằng nét gạch giữa nguyên tử H (δ+) của phân tử này và nguyên tử F, O, N (δ-) của phân tử bên cạnh.</p>
+    <div class="grid2"><div class="hb-box" id="lk-da"></div><div class="hb-box" id="lk-db"></div></div>
+    <div class="hb-legend">
+      <span><svg width="56" height="16"><g stroke="#111" stroke-width="2.5"><line x1="6" y1="2" x2="6" y2="14"/><line x1="15" y1="2" x2="15" y2="14"/><line x1="24" y1="2" x2="24" y2="14"/><line x1="33" y1="2" x2="33" y2="14"/><line x1="42" y1="2" x2="42" y2="14"/><line x1="51" y1="2" x2="51" y2="14"/></g></svg> liên kết hydrogen</span>
+      <span><svg width="56" height="16"><line x1="4" y1="8" x2="52" y2="8" stroke="#94a3b8" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/></svg> tương tác van der Waals</span>
+      <span><b style="color:#dc2626;font-family:Times New Roman,serif">δ+, δ-</b> điện tích riêng phần</span>
+    </div>
   </div>
   <div class="card">
     <h3>Bảng so sánh</h3>
@@ -482,7 +513,37 @@ const ion=(()=>{
         ctx.fillStyle="#0f172a";ctx.fillText("Hiện tượng: magnesium cháy với ánh sáng trắng chói, tạo chất bột màu trắng là MgO.",16,415);}
     }
   }
-  function draw(){if(!st)setup();($("input[name=ion-view]:checked").value==="vi"?drawMicro:drawMacro)();
+
+  const CFG={Na:{Z:11,c:[[1,"s",2],[2,"s",2],[2,"p",6],[3,"s",1]]},K:{Z:19,c:[[1,"s",2],[2,"s",2],[2,"p",6],[3,"s",2],[3,"p",6],[4,"s",1]]},
+    Mg:{Z:12,c:[[1,"s",2],[2,"s",2],[2,"p",6],[3,"s",2]]},Ca:{Z:20,c:[[1,"s",2],[2,"s",2],[2,"p",6],[3,"s",2],[3,"p",6],[4,"s",2]]},
+    Cl:{Z:17,c:[[1,"s",2],[2,"s",2],[2,"p",6],[3,"s",2],[3,"p",5]]},O:{Z:8,c:[[1,"s",2],[2,"s",2],[2,"p",4]]},F:{Z:9,c:[[1,"s",2],[2,"s",2],[2,"p",5]]}};
+  const cfgS=(c,hl,cls)=>c.map((x,i)=>{const t=`${x[0]}${x[1]}<sup>${x[2]}</sup>`;return i===hl?`<span class="${cls}">${t}</span>`:t}).join("");
+  const ionH=(el,q,pos)=>`${el}<sup>${q>1?q:""}${pos?"+":"-"}</sup>`;
+  const cf=(n,x)=>(n>1?n:"")+x;
+  function renderCfg(){
+    const box=$("#ion-cfg");if(!box||!st)return;
+    const m=st.m,n=st.n,cm=CFG[m],cn=CFG[n],qm=st.mm.q,qn=st.nn.q,last=cm.c.length-1,lastN=cn.c.length-1;
+    const atomM=`${m} (Z = ${cm.Z}): ${cfgS(cm.c,last,"cf-eo")}`,atomN=`${n} (Z = ${cn.Z}): ${cfgS(cn.c,lastN,"")}`;
+    if(!st.done){
+      box.innerHTML=`<div class="cf-step"><span class="cf-n">?</span><div><div class="cf-t">Cấu hình electron của hai nguyên tử</div>
+        <div class="cf-l">${atomM}</div><div class="cf-l">${atomN}</div>
+        <div class="cf-q">Mỗi nguyên tử ${m} cần nhường mấy electron, mỗi nguyên tử ${n} cần nhận mấy electron để có cấu hình bền của khí hiếm gần nhất? Ghi dự đoán ở trên rồi bấm “Cho phản ứng” để xem các bước.</div></div></div>`;
+      return;
+    }
+    const ionM=cm.c.slice(0,last),ionN=cn.c.map((x,i)=>i===lastN?[x[0],x[1],x[2]+qn]:x);
+    const eTot=st.cm*qm;
+    box.innerHTML=`
+      <div class="cf-step"><span class="cf-n">1</span><div><div class="cf-t">Nguyên tử ${m} nhường ${qm} electron lớp ngoài cùng</div>
+        <div class="cf-l">${atomM} → ${ionH(m,qm,1)} + ${qm}e</div>
+        <div class="cf-l">${ionH(m,qm,1)}: ${cfgS(ionM,-1,"")} <span class="cf-ng">(giống khí hiếm ${st.mm.ng})</span></div></div></div>
+      <div class="cf-step"><span class="cf-n">2</span><div><div class="cf-t">Nguyên tử ${n} nhận ${qn} electron</div>
+        <div class="cf-l">${atomN} + ${qn}e → ${ionH(n,qn,0)}</div>
+        <div class="cf-l">${ionH(n,qn,0)}: ${cfgS(ionN,lastN,"cf-en")} <span class="cf-ng">(giống khí hiếm ${st.nn.ng})</span></div></div></div>
+      <div class="cf-step"><span class="cf-n">3</span><div><div class="cf-t">Các ion trái dấu hút nhau bằng lực hút tĩnh điện, tạo liên kết ion</div>
+        <div class="cf-l">${cf(st.cm,ionH(m,qm,1))} + ${cf(st.cn,ionH(n,qn,0))} → ${sub(st.formula)}</div>
+        <div class="cf-ng">Số electron ${st.cm>1?st.cm+" nguyên tử ":""}${m} nhường (${st.cm} × ${qm} = ${eTot}) bằng số electron ${st.cn>1?st.cn+" nguyên tử ":""}${n} nhận (${st.cn} × ${qn} = ${st.cn*qn}).</div></div></div>`;
+  }
+  function draw(){if(!st)setup();($("input[name=ion-view]:checked").value==="vi"?drawMicro:drawMacro)();renderCfg();
     $("#ion-cap").textContent=st.done?`Mỗi nguyên tử ${st.m} nhường ${st.mm.q} electron thành ion ${ionT(st.m,st.mm.q,1)}; mỗi nguyên tử ${st.n} nhận ${st.nn.q} electron thành ion ${ionT(st.n,st.nn.q,0)}. Các ion trái dấu hút nhau tạo liên kết ion.`:"";}
   function run(){
     if(anim)return; setup(); let last=performance.now();
@@ -803,8 +864,51 @@ const lkh=(()=>{
     const P={cv,ctx:cv.getContext("2d"),key:null,mol:[],sites:[],hb:0};
     return P;
   }
+
+  // Hình biểu diễn hai phân tử: [nhãn, x, y, δ, dx, dy]
+  const GEO={
+    H2O:{at:[["O",150,110,"-",18,-26],["H",90,67,"+",16,-22],["H",90,153,"+",16,30],["H",290,110,"+",2,-30],["O",355,150,"-",20,-24],["H",295,193,"+",16,28]],
+      bd:[[0,1],[0,2],[4,3],[4,5]],hb:[0,3],cap:"Nguyên tử H (δ+) của phân tử H₂O này hút cặp electron chưa liên kết của nguyên tử O (δ-) ở phân tử bên cạnh: liên kết hydrogen O-H···O."},
+    HF:{at:[["H",75,120,"+",-4,-30],["F",145,120,"-",14,-28],["H",285,120,"+",-4,-30],["F",355,120,"-",14,-28]],
+      bd:[[0,1],[2,3]],hb:[1,2],cap:"H (δ+) của phân tử HF này hút nguyên tử F (δ-) của phân tử bên cạnh: liên kết hydrogen F-H···F."},
+    NH3:{at:[["N",150,110,"-",18,-26],["H",95,72,"+",-34,-10],["H",95,150,"+",-34,22],["H",160,178,"+",18,22],["H",290,110,"+",2,-30],["N",355,140,"-",-30,18],["H",410,104,"+",16,-20],["H",370,198,"+",24,6]],
+      bd:[[0,1],[0,2],[0,3],[5,4],[5,6],[5,7]],hb:[0,4],cap:"H (δ+) của phân tử NH₃ này hút cặp electron chưa liên kết của nguyên tử N (δ-) ở phân tử bên cạnh: liên kết hydrogen N-H···N."},
+    C2H5OH:{at:[["O",155,110,"-",18,-26],["C₂H₅",80,70,"",0,0],["H",95,160,"+",-30,18],["H",290,110,"+",2,-30],["O",355,145,"-",22,-22],["C₂H₅",410,195,"",0,0]],
+      bd:[[0,1],[0,2],[4,3],[4,5]],hb:[0,3],cap:"H (δ+) của nhóm O-H trong phân tử ethanol này hút nguyên tử O (δ-) của phân tử bên cạnh: liên kết hydrogen O-H···O."},
+    H2S:{at:[["S",150,110,"",0,0],["H",90,67,"",0,0],["H",90,153,"",0,0],["H",290,110,"",0,0],["S",355,150,"",0,0],["H",295,193,"",0,0]],
+      bd:[[0,1],[0,2],[4,3],[4,5]],vdw:[0,3],cap:"Liên kết S-H gần như không phân cực (Δχ = 0,38 < 0,4) và S không thuộc F, O, N, nên không có liên kết hydrogen. Các phân tử H₂S chỉ hút nhau bằng tương tác van der Waals."},
+    PH3:{at:[["P",150,110,"",0,0],["H",95,72,"",0,0],["H",95,150,"",0,0],["H",160,178,"",0,0],["H",290,110,"",0,0],["P",355,140,"",0,0],["H",410,104,"",0,0],["H",370,198,"",0,0]],
+      bd:[[0,1],[0,2],[0,3],[5,4],[5,6],[5,7]],vdw:[0,4],cap:"Độ âm điện của P (2,19) và H (2,20) gần bằng nhau, liên kết P-H không phân cực, nên không có liên kết hydrogen. Các phân tử PH₃ chỉ có tương tác van der Waals."},
+    HCl:{at:[["H",65,120,"+",-4,-30],["Cl",140,120,"-",20,-28],["H",290,120,"+",-4,-30],["Cl",365,120,"-",20,-28]],
+      bd:[[0,1],[2,3]],vdw:[1,2],cap:"Liên kết H-Cl phân cực (Δχ = 0,96) nhưng Cl không thuộc F, O, N, nên không tạo liên kết hydrogen. Giữa các phân tử HCl là tương tác van der Waals."},
+    CH4:{at:[["C",110,120,"",0,0],["H",110,62,"",0,0],["H",110,178,"",0,0],["H",52,120,"",0,0],["H",168,120,"",0,0],["C",350,120,"",0,0],["H",350,62,"",0,0],["H",350,178,"",0,0],["H",292,120,"",0,0],["H",408,120,"",0,0]],
+      bd:[[0,1],[0,2],[0,3],[0,4],[5,6],[5,7],[5,8],[5,9]],vdw:[4,8],cap:"Liên kết C-H không phân cực (Δχ = 0,35 < 0,4), phân tử CH₄ không có liên kết hydrogen, chỉ có tương tác van der Waals rất yếu."},
+    CH3OCH3:{at:[["O",150,150,"-",-4,34],["CH₃",90,100,"+",-14,-26],["CH₃",210,100,"+",12,-26],["CH₃",280,150,"+",-6,34],["O",340,105,"-",-4,-30],["CH₃",400,150,"+",12,34]],
+      bd:[[0,1],[0,2],[4,3],[4,5]],vdw:[0,3],lab:[215,222],cap:"Phân tử có nguyên tử O (δ-) nhưng không có H liên kết trực tiếp với O (các H đều gắn với C), nên không có liên kết hydrogen giữa các phân tử dimethyl ether, chỉ có tương tác van der Waals. Vì vậy nhiệt độ sôi của nó (-24,8 °C) thấp hơn nhiều so với ethanol (78,4 °C)."}};
+  const rad=l=>l.length>2?30:(l.length>1?20:15);
+  function hbSVG(key){
+    const g=GEO[key],A=g.at,s=SUBS[key];
+    const sh=(i,j,ex)=>{const a=A[i],b=A[j],dx=b[1]-a[1],dy=b[2]-a[2],d=Math.hypot(dx,dy),ra=rad(a[0])+ex,rb=rad(b[0])+ex;
+      return[a[1]+dx/d*ra,a[2]+dy/d*ra,b[1]-dx/d*rb,b[2]-dy/d*rb,dx/d,dy/d]};
+    let o=`<svg viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu diễn liên kết giữa hai phân tử ${s.n}">`;
+    o+=`<defs><marker id="ar-${key}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${g.hb?"#0e7490":"#64748b"}"/></marker></defs>`;
+    g.bd.forEach(([i,j])=>{const[x1,y1,x2,y2]=sh(i,j,4);o+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#111" stroke-width="5" stroke-linecap="butt"/>`});
+    let mid=null;
+    if(g.hb){const[x1,y1,x2,y2,ux,uy]=sh(g.hb[0],g.hb[1],8),L=Math.hypot(x2-x1,y2-y1),n=Math.max(4,Math.round(L/11));
+      for(let i=0;i<n;i++){const t=n>1?i/(n-1):0,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;o+=`<line x1="${(x-uy*11).toFixed(1)}" y1="${(y+ux*11).toFixed(1)}" x2="${(x+uy*11).toFixed(1)}" y2="${(y-ux*11).toFixed(1)}" stroke="#111" stroke-width="3"/>`}
+      mid=[(x1+x2)/2,(y1+y2)/2];}
+    if(g.vdw){const[x1,y1,x2,y2]=sh(g.vdw[0],g.vdw[1],8);o+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#94a3b8" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>`;mid=[(x1+x2)/2,(y1+y2)/2];}
+    A.forEach(a=>{const grp=a[0].length>2;o+=`<text x="${a[1]}" y="${a[2]}" text-anchor="middle" dominant-baseline="central" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="${grp?22:32}" font-weight="${grp?600:500}" fill="#111">${a[0]}</text>`;
+      if(a[3])o+=`<text x="${a[1]+a[4]}" y="${a[2]+a[5]}" text-anchor="middle" dominant-baseline="central" font-family="Times New Roman,Times,serif" font-size="22" fill="#dc2626">δ${a[3]}</text>`});
+    if(mid){const lab=g.hb?"liên kết hydrogen":"tương tác van der Waals",col=g.hb?"#0e7490":"#64748b",lx=g.lab?g.lab[0]:Math.min(Math.max(mid[0]+70,150),330),ly=g.lab?g.lab[1]:26,below=ly>mid[1];
+      o+=`<text x="${lx}" y="${ly}" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="19" font-weight="600" fill="${col}">${lab}</text>`;
+      o+=`<line x1="${below?lx:lx-20}" y1="${below?ly-20:ly+8}" x2="${(mid[0]+(below?0:4)).toFixed(1)}" y2="${(mid[1]+(below?14:-18)).toFixed(1)}" stroke="${col}" stroke-width="2.5" marker-end="url(#ar-${key})"/>`;}
+    return o+"</svg>";
+  }
+  function drawHB(id,key){const el=document.getElementById(id);if(!el||!GEO[key])return;const s=SUBS[key],has=s.don&&s.acc;
+    el.innerHTML=`<div class="kv"><b>${s.n}</b>${has?'<span class="pill p-ok">Có liên kết hydrogen</span>':'<span class="pill p-mid">Không có liên kết hydrogen</span>'}</div>${hbSVG(key)}<p class="hb-cap">${GEO[key].cap}</p>`;}
   function reset(P,key){
-    P.key=key;const s=SUBS[key];P.mol=[];
+    P.key=key;const s=SUBS[key];P.mol=[];drawHB(P.cv.id==="lk-ca"?"lk-da":"lk-db",key);
     for(let i=0;i<N;i++)P.mol.push({x:30+Math.random()*(W-60),y:30+Math.random()*(H-60),vx:(Math.random()-.5)*80,vy:(Math.random()-.5)*80,a:Math.random()*6.28,w:(Math.random()-.5)*2});
     // vị trí mạng tinh thể (rắn): xếp lục giác ở đáy
     P.sites=[];const d=2*R+11,cols=Math.floor((W-40)/d);
