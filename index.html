@@ -97,6 +97,58 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
 .hb-cap{font-size:13.5px;margin:6px 2px 0;line-height:1.5}
 .hb-legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--muted);margin-top:10px;align-items:center}
 .hb-legend svg{vertical-align:middle}
+
+nav{display:block}
+nav .navrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-radius:12px;padding:4px 6px}
+nav .gl{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+nav .g1{background:#eff6ff}nav .g1 .gl{background:#1d4ed8}nav .g1 button.on{background:#1d4ed8;border-color:#1d4ed8}
+nav .g2{background:#ecfdf5}nav .g2 .gl{background:#047857}nav .g2 button.on{background:#047857;border-color:#047857}
+nav .g3{background:#fff7ed}nav .g3 .gl{background:#c2410c}nav .g3 button.on{background:#c2410c;border-color:#c2410c}
+nav button.home{font-weight:700}
+@media(max-width:820px){nav{position:static}.kt-bar{top:0}}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:820px){.phases{grid-template-columns:1fr}}
+.ph{border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.5;border:1px solid}
+.ph p{margin:6px 0 0}
+.ph .pl{display:inline-block;font-weight:700;font-size:12.5px;color:#fff;border-radius:999px;padding:2px 10px}
+.ph.p1{background:#eff6ff;border-color:#bfdbfe}.ph.p1 .pl{background:#1d4ed8}
+.ph.p2{background:#ecfdf5;border-color:#a7f3d0}.ph.p2 .pl{background:#047857}
+.ph.p3{background:#fff7ed;border-color:#fed7aa}.ph.p3 .pl{background:#c2410c}
+.vlink{display:inline-block;margin:4px 6px 0 0;color:#047857;font-weight:600;text-decoration:none;border-bottom:1px dashed #047857}
+.phbar{border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px;border:1px solid}
+.phbar .pl{display:inline-block;font-weight:700;font-size:12.5px;color:#fff;border-radius:999px;padding:2px 10px;margin-right:6px}
+.home3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:820px){.home3{grid-template-columns:1fr}}
+.home3 .ph{font-size:14px}
+.home3 ul{margin:6px 0 0 18px;padding:0}
+.home3 li{margin:3px 0}
+.home3 .go{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.go button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:13px;cursor:pointer}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mi{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:#fff}
+.mi svg{display:block;margin:0 auto 6px}
+.mi b{font-size:17px;font-family:"Times New Roman",Times,serif}
+.mi .nm{font-size:12.5px;color:var(--muted)}
+.mi .cl{font-size:13.5px;font-weight:600;margin-top:4px}
+.mi.wide{grid-column:span 2;text-align:left}
+@media(max-width:500px){.mi.wide{grid-column:span 1}}
+.sw{height:64px;border-radius:10px;border:1px solid #cbd5e1;margin-bottom:6px}
+.sw.metal{background-image:linear-gradient(120deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%,rgba(0,0,0,.12) 70%,rgba(255,255,255,.35))}
+.sw.powder{background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.5px);background-size:6px 6px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.vcard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:box-shadow .3s}
+.vcard.flash{box-shadow:0 0 0 4px #34d399}
+.vthumb{position:relative;aspect-ratio:16/9;background:#0f172a;cursor:pointer}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vthumb iframe{width:100%;height:100%;border:0;display:block}
+.vthumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:42px;border-radius:12px;background:rgba(220,38,38,.92);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
+.vthumb .offmsg{display:none;position:absolute;left:0;right:0;bottom:10px;color:#cbd5e1;font-size:12.5px;justify-content:center;text-align:center;padding:0 10px}
+.vthumb.off img{display:none}.vthumb.off .offmsg{display:flex}.vthumb.on .play{display:none}
+.vbody{padding:10px 12px;font-size:13.5px;line-height:1.5}
+.vbody p{margin:6px 0 0}
+.t.ctab td,.t.ctab th{vertical-align:top;text-align:left}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #94a3b8;vertical-align:-2px;margin-right:4px}
 </style>
 </head>
 <body>
@@ -106,26 +158,60 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
     <div>
       <h1>Phòng thí nghiệm mô phỏng Hóa học 10</h1>
       <div class="gv">GV: Trần Hồng Quang · Tổ Hóa học - Trường THPT Chuyên Bắc Ninh</div>
-      <div class="sub">Chương 3 Liên kết hóa học · Chương 4 Phản ứng oxi hóa - khử</div>
+      <div class="sub">Chương 3 Liên kết hóa học · Chương 4 Phản ứng oxi hóa - khử · Tiến trình dạy học kết hợp 3 pha</div>
     </div>
   </div>
   <div class="who"><label for="who">Họ tên / nhóm:</label><input id="who" type="text" placeholder="không bắt buộc"></div>
 </header>
 <nav id="nav">
+  <div class="navrow"><button data-t="home" class="home">Tiến trình 3 pha</button>
+  <div class="grp g1"><span class="gl">Pha 1 · Trước giờ học</span>
   <button data-t="ion">1. Liên kết ion</button>
   <button data-t="dam">2. Độ âm điện</button>
   <button data-t="lkh">3. Liên kết hydrogen</button>
   <button data-t="soi">4. Nhiệt độ sôi</button>
   <button data-t="soh">5. Số oxi hóa</button>
   <button data-t="fecu">6. Fe + CuSO₄</button>
-  <button data-t="cane">7. Thăng bằng electron</button>
-  <button data-t="kt">8. Kiểm tra</button>
-  <button data-t="log">Nhật kí thí nghiệm</button>
+  <button data-t="cane">7. Thăng bằng electron</button></div>
+  <div class="grp g2"><span class="gl">Pha 2 · Trên lớp</span><button data-t="mau">Màu sắc thực tế và video thí nghiệm</button></div>
+  <div class="grp g3"><span class="gl">Pha 3 · Sau giờ học</span><button data-t="kt">Kiểm tra Chương 4</button><button data-t="log">Nhật kí thí nghiệm</button></div></div>
 </nav>
 <main>
 
 <!-- ===== 1. LIÊN KẾT ION ===== -->
+<section class="sim" id="s-home">
+  <div class="card">
+    <h2>Tiến trình dạy học kết hợp 3 pha với bộ thí nghiệm mô phỏng và trợ lý AI</h2>
+    <p class="hint">Phần mềm được chia theo 3 pha của dạy học kết hợp. Mỗi mô phỏng có dải 3 pha ở đầu trang, cho biết học sinh làm gì ở từng pha. Dữ liệu học sinh để lại ở pha 1 là căn cứ để giáo viên điều chỉnh bài dạy ở pha 2.</p>
+    <div class="home3">
+      <div class="ph p1"><span class="pl">Pha 1 · Trước giờ học</span>
+        <p><b>Ở đâu:</b> tự học trên LMS, ở nhà.<br><b>Mục tiêu:</b> tự khám phá, dự đoán, bộc lộ quan niệm sai.</p>
+        <ul><li>Học sinh xem bài giảng ngắn, làm 1-2 mô phỏng theo phiếu POE (dự đoán, quan sát, giải thích), giải vài bài ngắn.</li>
+        <li>Xuất nhật kí thí nghiệm, nộp lên LMS cùng lời giải.</li>
+        <li>Giáo viên đọc nhật kí, thống kê dự đoán sai phổ biến, kiểm chứng lời giải bằng trợ lý AI, sửa kế hoạch bài dạy.</li></ul>
+        <div class="go"><button data-go="ion">1. Liên kết ion</button><button data-go="dam">2. Độ âm điện</button><button data-go="lkh">3. Liên kết hydrogen</button><button data-go="soi">4. Nhiệt độ sôi</button><button data-go="soh">5. Số oxi hóa</button><button data-go="fecu">6. Fe + CuSO₄</button><button data-go="cane">7. Thăng bằng electron</button></div></div>
+      <div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span>
+        <p><b>Ở đâu:</b> dạy học trực tiếp.<br><b>Mục tiêu:</b> đối chiếu mô phỏng với thực tế, giải thích ở cấp độ hạt, chuẩn hóa kiến thức.</p>
+        <ul><li>Khởi động bằng kết quả pha 1 (ẩn danh).</li>
+        <li>Học sinh làm thí nghiệm thật khi an toàn, hoặc xem video thí nghiệm thật; đối chiếu màu sắc, hiện tượng với mô phỏng.</li>
+        <li>Giải bài theo nhóm; giáo viên chiếu trợ lý AI để cả lớp cùng kiểm chứng và tranh luận.</li></ul>
+        <div class="go"><button data-go="mau">Màu sắc thực tế và video thí nghiệm</button></div></div>
+      <div class="ph p3"><span class="pl">Pha 3 · Sau giờ học</span>
+        <p><b>Ở đâu:</b> luyện tập trên LMS.<br><b>Mục tiêu:</b> củng cố, vận dụng, đánh giá.</p>
+        <ul><li>Học sinh làm nhiệm vụ mở rộng ở mỗi mô phỏng, bài Săn lỗi AI, tự ra một bài tương tự.</li>
+        <li>Làm bài kiểm tra trên phần mềm, nộp nhật kí.</li>
+        <li>Giáo viên kiểm chứng bài tự ra của học sinh, chấm, giao nhiệm vụ pha 1 của bài sau.</li></ul>
+        <div class="go"><button data-go="kt">Kiểm tra Chương 4</button><button data-go="log">Nhật kí thí nghiệm</button></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Mỗi mô phỏng được dùng ở 3 pha như thế nào</h3>
+    <div style="overflow-x:auto"><table class="t ctab"><thead><tr><th style="min-width:120px">Mô phỏng</th><th>Pha 1 · Trước giờ học</th><th>Pha 2 · Trên lớp</th><th>Pha 3 · Sau giờ học</th></tr></thead><tbody><tr><td><b>1. Liên kết ion</b><br><button class="b alt" data-go="ion" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Ghi dự đoán số electron nhường, nhận và công thức hợp chất; chạy chế độ vi mô với ít nhất hai cặp chất; đọc các bước hình thành liên kết qua cấu hình electron; xuất nhật kí nộp lên LMS.</td><td>Làm hoặc xem thí nghiệm thật, đối chiếu màu ngọn lửa, khói trắng với chế độ vĩ mô; giải thích hiện tượng ở cấp độ hạt.<br><a class="vlink" href="#mau" data-v="v-nacl">▶ Sodium cháy trong khí chlorine</a><a class="vlink" href="#mau" data-v="v-likcl">▶ Lithium, sodium, potassium cháy trong khí chlorine</a><a class="vlink" href="#mau" data-v="v-mg">▶ Magnesium cháy trong không khí</a></td><td>Tự viết sự hình thành liên kết ion trong K₂O, MgCl₂, CaF₂ bằng cấu hình electron, rồi chạy mô phỏng với từng cặp chất để tự kiểm tra.</td></tr><tr><td><b>2. Độ âm điện</b><br><button class="b alt" data-go="dam" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Dự đoán loại liên kết của ít nhất 5 cặp nguyên tố trước khi bấm “Kiểm tra”; ghi các cặp dự đoán sai.</td><td>Thảo luận các cặp cả lớp dự đoán sai nhiều nhất ở pha 1; đối chiếu với chất thật: NaCl là chất rắn màu trắng, khó nóng chảy; HCl là chất khí không màu.</td><td>Sắp xếp các liên kết trong NaCl, HF, H₂O, NH₃, CH₄ theo độ phân cực tăng dần và giải thích bằng hiệu độ âm điện.</td></tr><tr><td><b>3. Liên kết hydrogen</b><br><button class="b alt" data-go="lkh" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Dự đoán thể của H₂O và H₂S ở 25 °C rồi kéo thanh nhiệt độ để kiểm tra; quan sát khung biểu diễn liên kết hydrogen.</td><td>Đối chiếu với thực tế: ở nhiệt độ phòng nước là chất lỏng, H₂S là chất khí. Từng nhóm vẽ liên kết hydrogen giữa các phân tử nước theo khung δ+, δ- và trình bày trước lớp.</td><td>Vẽ liên kết hydrogen giữa một phân tử H₂O và một phân tử NH₃; giải thích vì sao ethanol sôi ở nhiệt độ cao hơn nhiều so với dimethyl ether.</td></tr><tr><td><b>4. Nhiệt độ sôi</b><br><button class="b alt" data-go="soi" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Dự đoán nhiệt độ sôi của HF, H₂O, NH₃ theo xu hướng các chất cùng nhóm trước khi bật điểm của chúng.</td><td>So sánh dự đoán với số liệu thật trên biểu đồ; thảo luận vì sao HF, H₂O, NH₃ có nhiệt độ sôi cao bất thường.</td><td>Giải thích vì sao dãy CH₄, SiH₄, GeH₄, SnH₄ không có điểm bất thường như dãy của các nhóm VA, VIA, VIIA.</td></tr><tr><td><b>5. Số oxi hóa</b><br><button class="b alt" data-go="soh" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Xác định số oxi hóa của các chất được giao; ghi lại những chất làm sai và quy tắc đã dùng nhầm.</td><td>Đối chiếu với thí nghiệm thật: Mn có số oxi hóa +7 trong KMnO₄ (dung dịch màu tím) bị khử thành Mn²⁺ (gần như không màu).<br><a class="vlink" href="#mau" data-v="v-kmno4">▶ Dung dịch KMnO₄ bị khử bởi FeSO₄</a></td><td>Bấm “Chất ngẫu nhiên” làm thêm 10 chất, đạt từ 8 chất đúng trở lên; nộp nhật kí lên LMS.</td></tr><tr><td><b>6. Fe + CuSO₄</b><br><button class="b alt" data-go="fecu" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Dự đoán màu dung dịch và màu lớp chất bám trên đinh; chạy mô phỏng, ghi số liệu ở ba thời điểm.</td><td>Làm thí nghiệm thật (đinh sắt và dung dịch CuSO₄) hoặc xem video, so màu với mô phỏng: dung dịch xanh lam nhạt dần, đồng màu đỏ nâu bám trên đinh.<br><a class="vlink" href="#mau" data-v="v-fecu">▶ Đinh sắt trong dung dịch CuSO₄ (tua nhanh 100 lần)</a></td><td>Dự đoán hiện tượng khi nhúng dây đồng vào dung dịch AgNO₃, xem video “cây bạc” để kiểm tra, rồi viết quá trình oxi hóa và quá trình khử.<br><a class="vlink" href="#mau" data-v="v-agtree">▶ “Cây bạc”: dây đồng trong dung dịch AgNO₃ (tua nhanh)</a></td></tr><tr><td><b>7. Thăng bằng electron</b><br><button class="b alt" data-go="cane" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Lập phương trình các phản ứng được giao bằng phương pháp thăng bằng electron; ghi lại bước bị sai.</td><td>Xem video KMnO₄ bị khử bởi FeSO₄; xác định chất khử, chất oxi hóa, rồi cả nhóm lập phương trình phản ứng FeSO₄ + KMnO₄ + H₂SO₄ (có trong danh sách phản ứng).<br><a class="vlink" href="#mau" data-v="v-kmno4">▶ Dung dịch KMnO₄ bị khử bởi FeSO₄</a></td><td>Làm bài Săn lỗi AI: tìm và sửa lỗi trong lời giải mẫu; tự ra một phương trình, nộp lời giải để giáo viên kiểm chứng bằng trợ lý ChemCheck 10.</td></tr></tbody></table></div>
+  </div>
+</section>
+
 <section class="sim" id="s-ion">
+  <div class="phases"><div class="ph p1"><span class="pl">Pha 1 · Trước giờ học</span><p>Ghi dự đoán số electron nhường, nhận và công thức hợp chất; chạy chế độ vi mô với ít nhất hai cặp chất; đọc các bước hình thành liên kết qua cấu hình electron; xuất nhật kí nộp lên LMS.</p></div><div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span><p>Làm hoặc xem thí nghiệm thật, đối chiếu màu ngọn lửa, khói trắng với chế độ vĩ mô; giải thích hiện tượng ở cấp độ hạt.<br><a class="vlink" href="#mau" data-v="v-nacl">▶ Sodium cháy trong khí chlorine</a><a class="vlink" href="#mau" data-v="v-likcl">▶ Lithium, sodium, potassium cháy trong khí chlorine</a><a class="vlink" href="#mau" data-v="v-mg">▶ Magnesium cháy trong không khí</a></p></div><div class="ph p3"><span class="pl">Pha 3 · Sau giờ học</span><p>Tự viết sự hình thành liên kết ion trong K₂O, MgCl₂, CaF₂ bằng cấu hình electron, rồi chạy mô phỏng với từng cặp chất để tự kiểm tra.</p></div></div>
   <div class="card">
     <h2>Mô phỏng 1. Kim loại tác dụng với phi kim: từ vĩ mô đến vi mô</h2>
     <p class="hint">Chọn một kim loại và một phi kim. Ghi dự đoán trước, rồi bấm “Cho phản ứng” để xem hiện tượng và sự chuyển electron.</p>
@@ -145,7 +231,8 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
     </div>
   </div>
   <div class="card"><canvas id="ion-cv" width="960" height="430"></canvas>
-    <p class="note" id="ion-cap" style="margin:8px 0 0"></p></div>
+    <p class="note" id="ion-cap" style="margin:8px 0 0"></p>
+    <p class="note" style="margin:6px 0 0"><b>Màu theo thực tế:</b> nguyên tử tô theo màu của đơn chất (Na, K, Mg, Ca trắng bạc; khí Cl₂ vàng lục; khí F₂ vàng nhạt; khí O₂ không màu). Các ion Na⁺, K⁺, Mg²⁺, Ca²⁺, Cl⁻, O²⁻, F⁻ đều không màu nên vẽ màu trắng (viền đỏ: cation, viền xanh: anion); hợp chất ion tạo thành là chất rắn màu trắng.</p></div>
   <div class="card">
     <h3>Sự hình thành liên kết ion qua cấu hình electron</h3>
     <div id="ion-cfg"></div>
@@ -159,6 +246,7 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
 
 <!-- ===== 2. ĐỘ ÂM ĐIỆN ===== -->
 <section class="sim" id="s-dam">
+  <div class="phases"><div class="ph p1"><span class="pl">Pha 1 · Trước giờ học</span><p>Dự đoán loại liên kết của ít nhất 5 cặp nguyên tố trước khi bấm “Kiểm tra”; ghi các cặp dự đoán sai.</p></div><div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span><p>Thảo luận các cặp cả lớp dự đoán sai nhiều nhất ở pha 1; đối chiếu với chất thật: NaCl là chất rắn màu trắng, khó nóng chảy; HCl là chất khí không màu.</p></div><div class="ph p3"><span class="pl">Pha 3 · Sau giờ học</span><p>Sắp xếp các liên kết trong NaCl, HF, H₂O, NH₃, CH₄ theo độ phân cực tăng dần và giải thích bằng hiệu độ âm điện.</p></div></div>
   <div class="card">
     <h2>Mô phỏng 2. Hiệu độ âm điện và loại liên kết</h2>
     <p class="hint">Chọn hai nguyên tố, dự đoán loại liên kết rồi bấm “Kiểm tra”. Thang độ âm điện Pauling.</p>
@@ -191,6 +279,7 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
 
 <!-- ===== LIÊN KẾT HYDROGEN & VAN DER WAALS ===== -->
 <section class="sim" id="s-lkh">
+  <div class="phases"><div class="ph p1"><span class="pl">Pha 1 · Trước giờ học</span><p>Dự đoán thể của H₂O và H₂S ở 25 °C rồi kéo thanh nhiệt độ để kiểm tra; quan sát khung biểu diễn liên kết hydrogen.</p></div><div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span><p>Đối chiếu với thực tế: ở nhiệt độ phòng nước là chất lỏng, H₂S là chất khí. Từng nhóm vẽ liên kết hydrogen giữa các phân tử nước theo khung δ+, δ- và trình bày trước lớp.</p></div><div class="ph p3"><span class="pl">Pha 3 · Sau giờ học</span><p>Vẽ liên kết hydrogen giữa một phân tử H₂O và một phân tử NH₃; giải thích vì sao ethanol sôi ở nhiệt độ cao hơn nhiều so với dimethyl ether.</p></div></div>
   <div class="card">
     <h2>Mô phỏng 3. Liên kết hydrogen và tương tác van der Waals</h2>
     <p class="hint">Chọn hai chất để so sánh và kéo thanh nhiệt độ. Mỗi khung là các phân tử của một chất ở cùng nhiệt độ. Đường nét đứt màu xanh là liên kết hydrogen; đường chấm xám là tương tác van der Waals giữa các phân tử ở gần nhau.</p>
@@ -230,12 +319,13 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
     <h3>Bảng so sánh</h3>
     <table class="t" id="lk-tab"></table>
     <p id="lk-res" style="margin:10px 0 0"></p>
-    <p class="note">Mô hình minh họa: thể của chất được xác định từ nhiệt độ nóng chảy, nhiệt độ sôi thật ở 1 atm; chuyển động và khoảng cách giữa các phân tử được vẽ gần đúng. Liên kết hydrogen chỉ hình thành khi nguyên tử H liên kết trực tiếp với F, O, N và ở gần một nguyên tử F, O, N còn cặp electron chưa liên kết của phân tử khác.</p>
+    <p class="note">Mô hình minh họa: thể của chất được xác định từ nhiệt độ nóng chảy, nhiệt độ sôi thật ở 1 atm; chuyển động và khoảng cách giữa các phân tử được vẽ gần đúng. Liên kết hydrogen chỉ hình thành khi nguyên tử H liên kết trực tiếp với F, O, N và ở gần một nguyên tử F, O, N còn cặp electron chưa liên kết của phân tử khác. Màu nguyên tử theo quy ước CPK dùng chung cho mô hình phân tử (H trắng, C xám, N xanh lam, O đỏ, F và Cl xanh lục, S vàng, P cam); các chất này thực tế đều không màu.</p>
   </div>
 </section>
 
 <!-- ===== 4. NHIỆT ĐỘ SÔI ===== -->
 <section class="sim" id="s-soi">
+  <div class="phases"><div class="ph p1"><span class="pl">Pha 1 · Trước giờ học</span><p>Dự đoán nhiệt độ sôi của HF, H₂O, NH₃ theo xu hướng các chất cùng nhóm trước khi bật điểm của chúng.</p></div><div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span><p>So sánh dự đoán với số liệu thật trên biểu đồ; thảo luận vì sao HF, H₂O, NH₃ có nhiệt độ sôi cao bất thường.</p></div><div class="ph p3"><span class="pl">Pha 3 · Sau giờ học</span><p>Giải thích vì sao dãy CH₄, SiH₄, GeH₄, SnH₄ không có điểm bất thường như dãy của các nhóm VA, VIA, VIIA.</p></div></div>
   <div class="card">
     <h2>Mô phỏng 4. Nhiệt độ sôi của hợp chất với hydrogen: liên kết hydrogen và tương tác van der Waals</h2>
     <p class="hint">Bật, tắt từng dãy chất. Trước khi xem điểm của HF, H₂O, NH₃, hãy dự đoán theo xu hướng của các chất cùng nhóm.</p>
@@ -256,6 +346,7 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
 
 <!-- ===== XÁC ĐỊNH SỐ OXI HÓA ===== -->
 <section class="sim" id="s-soh">
+  <div class="phases"><div class="ph p1"><span class="pl">Pha 1 · Trước giờ học</span><p>Xác định số oxi hóa của các chất được giao; ghi lại những chất làm sai và quy tắc đã dùng nhầm.</p></div><div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span><p>Đối chiếu với thí nghiệm thật: Mn có số oxi hóa +7 trong KMnO₄ (dung dịch màu tím) bị khử thành Mn²⁺ (gần như không màu).<br><a class="vlink" href="#mau" data-v="v-kmno4">▶ Dung dịch KMnO₄ bị khử bởi FeSO₄</a></p></div><div class="ph p3"><span class="pl">Pha 3 · Sau giờ học</span><p>Bấm “Chất ngẫu nhiên” làm thêm 10 chất, đạt từ 8 chất đúng trở lên; nộp nhật kí lên LMS.</p></div></div>
   <div class="card">
     <h2>Mô phỏng 5. Xác định số oxi hóa</h2>
     <p class="hint">Chọn một chất hoặc ion (hoặc bấm “Chất ngẫu nhiên”), điền số oxi hóa của từng nguyên tố rồi bấm “Kiểm tra”. Thanh tổng điện tích cho biết tổng số oxi hóa đã bằng điện tích của phân tử hay ion chưa. Ghi dấu “+” hoặc “-”; số oxi hóa trung bình có thể ghi dạng phân số, ví dụ 8/3.</p>
@@ -283,6 +374,7 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
 
 <!-- ===== 6. Fe + CuSO4 ===== -->
 <section class="sim" id="s-fecu">
+  <div class="phases"><div class="ph p1"><span class="pl">Pha 1 · Trước giờ học</span><p>Dự đoán màu dung dịch và màu lớp chất bám trên đinh; chạy mô phỏng, ghi số liệu ở ba thời điểm.</p></div><div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span><p>Làm thí nghiệm thật (đinh sắt và dung dịch CuSO₄) hoặc xem video, so màu với mô phỏng: dung dịch xanh lam nhạt dần, đồng màu đỏ nâu bám trên đinh.<br><a class="vlink" href="#mau" data-v="v-fecu">▶ Đinh sắt trong dung dịch CuSO₄ (tua nhanh 100 lần)</a></p></div><div class="ph p3"><span class="pl">Pha 3 · Sau giờ học</span><p>Dự đoán hiện tượng khi nhúng dây đồng vào dung dịch AgNO₃, xem video “cây bạc” để kiểm tra, rồi viết quá trình oxi hóa và quá trình khử.<br><a class="vlink" href="#mau" data-v="v-agtree">▶ “Cây bạc”: dây đồng trong dung dịch AgNO₃ (tua nhanh)</a></p></div></div>
   <div class="card">
     <h2>Mô phỏng 6. Đinh sắt trong dung dịch CuSO₄ ở cấp độ hạt</h2>
     <p class="hint">Bên trái: ống nghiệm (vĩ mô). Bên phải: bề mặt đinh sắt phóng to (vi mô). Quan sát hạt nào nhường electron, hạt nào nhận electron.</p>
@@ -299,13 +391,15 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
       lớp chất bám trên đinh có màu <input id="fe-p2" type="text" style="width:110px"></div>
   </div>
   <div class="card"><canvas id="fe-cv" width="960" height="420"></canvas>
-    <div class="kv" id="fe-kv" style="margin-top:10px"></div></div>
+    <div class="kv" id="fe-kv" style="margin-top:10px"></div>
+    <p class="note" style="margin:8px 0 0"><b>Màu theo thực tế:</b> dung dịch chứa Cu²⁺ màu xanh lam, dung dịch Fe²⁺ màu lục rất nhạt; đồng mới sinh bám trên đinh màu đỏ nâu; ion SO₄²⁻ không màu. Chấm cam là electron (kí hiệu quy ước).</p></div>
   <div class="card"><h3>Số liệu đã ghi</h3>
     <table class="t" id="fe-tab"><thead><tr><th>Thời điểm (s)</th><th>Cu²⁺ còn lại</th><th>Fe²⁺ tạo thành</th><th>Cu bám trên đinh</th><th>Electron đã chuyển</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <!-- ===== 5. CÂN ELECTRON ===== -->
 <section class="sim" id="s-cane">
+  <div class="phases"><div class="ph p1"><span class="pl">Pha 1 · Trước giờ học</span><p>Lập phương trình các phản ứng được giao bằng phương pháp thăng bằng electron; ghi lại bước bị sai.</p></div><div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span><p>Xem video KMnO₄ bị khử bởi FeSO₄; xác định chất khử, chất oxi hóa, rồi cả nhóm lập phương trình phản ứng FeSO₄ + KMnO₄ + H₂SO₄ (có trong danh sách phản ứng).<br><a class="vlink" href="#mau" data-v="v-kmno4">▶ Dung dịch KMnO₄ bị khử bởi FeSO₄</a></p></div><div class="ph p3"><span class="pl">Pha 3 · Sau giờ học</span><p>Làm bài Săn lỗi AI: tìm và sửa lỗi trong lời giải mẫu; tự ra một phương trình, nộp lời giải để giáo viên kiểm chứng bằng trợ lý ChemCheck 10.</p></div></div>
   <div class="card">
     <h2>Mô phỏng 7. Thăng bằng electron: lập phương trình phản ứng oxi hóa - khử</h2>
     <p class="hint">Chọn phản ứng, điền hệ số nguyên tối giản rồi bấm “Kiểm tra”. Cán cân electron cho biết số electron nhường và nhận đã bằng nhau chưa; bảng nguyên tố cho biết từng nguyên tố đã cân chưa.</p>
@@ -329,7 +423,39 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
 </section>
 
 <!-- ===== KIỂM TRA ===== -->
+<section class="sim" id="s-mau">
+  <div class="phbar ph p2"><span class="pl">Pha 2 · Trên lớp</span>Đối chiếu những gì thấy trong mô phỏng với chất và thí nghiệm thật: màu của ion, của đơn chất và hợp chất, màu ngọn lửa, và video thí nghiệm thật.</div>
+  <div class="card">
+    <h2>Màu sắc thực tế và video thí nghiệm thật</h2>
+    <p class="hint">Màu trên màn hình chỉ gần đúng: độ đậm nhạt thật còn phụ thuộc nồng độ, độ dày lớp chất lỏng và ánh sáng. Video cần kết nối mạng.</p>
+  </div>
+  <div class="card"><h3>1. Màu của ion trong dung dịch nước</h3><div class="mgrid"><div class="mi wide"><div style="display:flex;gap:12px;align-items:center"><svg width="44" height="112" viewBox="0 0 44 112"><path d="M9 4 h26 v80 a13 13 0 0 1 -26 0 z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M11 38 h22 v46 a11 11 0 0 1 -22 0 z" fill="#e8f1f8" opacity="0.7"/><rect x="13" y="40" width="4" height="44" rx="2" fill="#fff" opacity=".45"/><rect x="6" y="2" width="32" height="5" rx="2" fill="#cbd5e1"/></svg><div><div class="cl" style="margin-top:0">Không màu</div><div style="font-family:Times New Roman,serif;font-size:16px;line-height:1.6">Na⁺, K⁺, Mg²⁺, Ca²⁺, Al³⁺, Zn²⁺, Ag⁺, H⁺, Cl⁻, F⁻, Br⁻, I⁻, SO₄²⁻, NO₃⁻, OH⁻</div><div class="nm" style="margin-top:4px">Các ion trong mô phỏng Liên kết ion (Na⁺, K⁺, Mg²⁺, Ca²⁺, Cl⁻, F⁻) đều không màu. Ion O²⁻ không tồn tại trong nước, chỉ có trong tinh thể như MgO, CaO.</div></div></div></div><div class="mi"><svg width="44" height="112" viewBox="0 0 44 112"><path d="M9 4 h26 v80 a13 13 0 0 1 -26 0 z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M11 38 h22 v46 a11 11 0 0 1 -22 0 z" fill="#2f8ad8" opacity="0.92"/><rect x="13" y="40" width="4" height="44" rx="2" fill="#fff" opacity=".45"/><rect x="6" y="2" width="32" height="5" rx="2" fill="#cbd5e1"/></svg><b>Cu²⁺</b><div class="nm">ion copper(II) · CuSO₄, CuCl₂</div><div class="cl">xanh lam</div></div><div class="mi"><svg width="44" height="112" viewBox="0 0 44 112"><path d="M9 4 h26 v80 a13 13 0 0 1 -26 0 z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M11 38 h22 v46 a11 11 0 0 1 -22 0 z" fill="#cfe6bf" opacity="0.92"/><rect x="13" y="40" width="4" height="44" rx="2" fill="#fff" opacity=".45"/><rect x="6" y="2" width="32" height="5" rx="2" fill="#cbd5e1"/></svg><b>Fe²⁺</b><div class="nm">ion iron(II) · FeSO₄, FeCl₂</div><div class="cl">lục nhạt</div></div><div class="mi"><svg width="44" height="112" viewBox="0 0 44 112"><path d="M9 4 h26 v80 a13 13 0 0 1 -26 0 z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M11 38 h22 v46 a11 11 0 0 1 -22 0 z" fill="#d9a12e" opacity="0.92"/><rect x="13" y="40" width="4" height="44" rx="2" fill="#fff" opacity=".45"/><rect x="6" y="2" width="32" height="5" rx="2" fill="#cbd5e1"/></svg><b>Fe³⁺</b><div class="nm">ion iron(III) · FeCl₃, Fe₂(SO₄)₃</div><div class="cl">vàng nâu</div></div><div class="mi"><svg width="44" height="112" viewBox="0 0 44 112"><path d="M9 4 h26 v80 a13 13 0 0 1 -26 0 z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M11 38 h22 v46 a11 11 0 0 1 -22 0 z" fill="#7b2389" opacity="0.92"/><rect x="13" y="40" width="4" height="44" rx="2" fill="#fff" opacity=".45"/><rect x="6" y="2" width="32" height="5" rx="2" fill="#cbd5e1"/></svg><b>MnO₄⁻</b><div class="nm">ion permanganate · KMnO₄</div><div class="cl">tím</div></div><div class="mi"><svg width="44" height="112" viewBox="0 0 44 112"><path d="M9 4 h26 v80 a13 13 0 0 1 -26 0 z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M11 38 h22 v46 a11 11 0 0 1 -22 0 z" fill="#f6e3ea" opacity="0.92"/><rect x="13" y="40" width="4" height="44" rx="2" fill="#fff" opacity=".45"/><rect x="6" y="2" width="32" height="5" rx="2" fill="#cbd5e1"/></svg><b>Mn²⁺</b><div class="nm">ion manganese(II) · MnSO₄</div><div class="cl">hồng rất nhạt, gần như không màu</div></div><div class="mi"><svg width="44" height="112" viewBox="0 0 44 112"><path d="M9 4 h26 v80 a13 13 0 0 1 -26 0 z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M11 38 h22 v46 a11 11 0 0 1 -22 0 z" fill="#ee7d1c" opacity="0.92"/><rect x="13" y="40" width="4" height="44" rx="2" fill="#fff" opacity=".45"/><rect x="6" y="2" width="32" height="5" rx="2" fill="#cbd5e1"/></svg><b>Cr₂O₇²⁻</b><div class="nm">ion dichromate · K₂Cr₂O₇</div><div class="cl">da cam</div></div><div class="mi"><svg width="44" height="112" viewBox="0 0 44 112"><path d="M9 4 h26 v80 a13 13 0 0 1 -26 0 z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M11 38 h22 v46 a11 11 0 0 1 -22 0 z" fill="#f2cb1d" opacity="0.92"/><rect x="13" y="40" width="4" height="44" rx="2" fill="#fff" opacity=".45"/><rect x="6" y="2" width="32" height="5" rx="2" fill="#cbd5e1"/></svg><b>CrO₄²⁻</b><div class="nm">ion chromate · K₂CrO₄</div><div class="cl">vàng</div></div><div class="mi"><svg width="44" height="112" viewBox="0 0 44 112"><path d="M9 4 h26 v80 a13 13 0 0 1 -26 0 z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M11 38 h22 v46 a11 11 0 0 1 -22 0 z" fill="#4aa86a" opacity="0.92"/><rect x="13" y="40" width="4" height="44" rx="2" fill="#fff" opacity=".45"/><rect x="6" y="2" width="32" height="5" rx="2" fill="#cbd5e1"/></svg><b>Ni²⁺</b><div class="nm">ion nickel(II) · NiSO₄</div><div class="cl">xanh lục</div></div><div class="mi"><svg width="44" height="112" viewBox="0 0 44 112"><path d="M9 4 h26 v80 a13 13 0 0 1 -26 0 z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M11 38 h22 v46 a11 11 0 0 1 -22 0 z" fill="#e889a6" opacity="0.92"/><rect x="13" y="40" width="4" height="44" rx="2" fill="#fff" opacity=".45"/><rect x="6" y="2" width="32" height="5" rx="2" fill="#cbd5e1"/></svg><b>Co²⁺</b><div class="nm">ion cobalt(II) · CoCl₂</div><div class="cl">hồng</div></div></div>
+    <p class="note" style="margin:10px 0 0">Dung dịch Fe²⁺ để lâu ngoài không khí chuyển dần sang màu vàng vì Fe²⁺ bị oxi hóa thành Fe³⁺. Dung dịch KMnO₄ loãng có màu tím hồng.</p></div>
+  <div class="card"><h3>2. Màu của đơn chất và hợp chất</h3>
+    <p class="hint" style="margin-top:0">Chất khí</p><div class="mgrid"><div class="mi"><svg width="70" height="100" viewBox="0 0 70 100"><rect x="8" y="14" width="54" height="82" rx="10" fill="#cfdc5a" opacity="0.6"/><rect x="8" y="14" width="54" height="82" rx="10" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="18" y="4" width="34" height="12" rx="3" fill="#cbd5e1"/><rect x="14" y="22" width="5" height="64" rx="2.5" fill="#fff" opacity=".5"/></svg><b>Cl₂</b><div class="nm">khí chlorine</div><div class="cl">vàng lục</div></div><div class="mi"><svg width="70" height="100" viewBox="0 0 70 100"><rect x="8" y="14" width="54" height="82" rx="10" fill="#efe7a0" opacity="0.6"/><rect x="8" y="14" width="54" height="82" rx="10" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="18" y="4" width="34" height="12" rx="3" fill="#cbd5e1"/><rect x="14" y="22" width="5" height="64" rx="2.5" fill="#fff" opacity=".5"/></svg><b>F₂</b><div class="nm">khí fluorine</div><div class="cl">vàng nhạt</div></div><div class="mi"><svg width="70" height="100" viewBox="0 0 70 100"><rect x="8" y="14" width="54" height="82" rx="10" fill="#eef6fb" opacity="0.35"/><rect x="8" y="14" width="54" height="82" rx="10" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="18" y="4" width="34" height="12" rx="3" fill="#cbd5e1"/><rect x="14" y="22" width="5" height="64" rx="2.5" fill="#fff" opacity=".5"/></svg><b>O₂</b><div class="nm">khí oxygen</div><div class="cl">không màu</div></div><div class="mi"><svg width="70" height="100" viewBox="0 0 70 100"><rect x="8" y="14" width="54" height="82" rx="10" fill="#b5541f" opacity="0.45"/><rect x="8" y="14" width="54" height="82" rx="10" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="18" y="4" width="34" height="12" rx="3" fill="#cbd5e1"/><rect x="14" y="22" width="5" height="64" rx="2.5" fill="#fff" opacity=".5"/></svg><b>Br₂ (hơi)</b><div class="nm">hơi bromine</div><div class="cl">nâu đỏ</div></div><div class="mi"><svg width="70" height="100" viewBox="0 0 70 100"><rect x="8" y="14" width="54" height="82" rx="10" fill="#8e3fae" opacity="0.45"/><rect x="8" y="14" width="54" height="82" rx="10" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="18" y="4" width="34" height="12" rx="3" fill="#cbd5e1"/><rect x="14" y="22" width="5" height="64" rx="2.5" fill="#fff" opacity=".5"/></svg><b>I₂ (hơi)</b><div class="nm">hơi iodine</div><div class="cl">tím</div></div></div>
+    <p class="hint" style="margin-top:12px">Chất rắn và chất lỏng</p><div class="mgrid"><div class="mi"><div class="sw powder" style="background-color:#fbfbfa"></div><b style="font-size:15px">NaCl, KCl, MgO, CaO, CaF₂, MgCl₂</b><div class="nm">hợp chất ion trong Chương 3</div><div class="cl">trắng</div></div><div class="mi"><div class="sw " style="background-color:#2a7fd4"></div><b style="font-size:15px">CuSO₄·5H₂O</b><div class="nm">tinh thể copper(II) sulfate</div><div class="cl">xanh lam</div></div><div class="mi"><div class="sw powder" style="background-color:#f3f3ee"></div><b style="font-size:15px">CuSO₄ khan</b><div class="nm">copper(II) sulfate khan</div><div class="cl">trắng</div></div><div class="mi"><div class="sw metal" style="background-color:#b8673d"></div><b style="font-size:15px">Cu</b><div class="nm">kim loại đồng</div><div class="cl">đỏ cam, ánh kim</div></div><div class="mi"><div class="sw powder" style="background-color:#94452a"></div><b style="font-size:15px">Cu mới sinh</b><div class="nm">lớp đồng bám trên đinh sắt</div><div class="cl">đỏ nâu</div></div><div class="mi"><div class="sw metal" style="background-color:#9a9ea3"></div><b style="font-size:15px">Fe</b><div class="nm">kim loại sắt (đinh sắt)</div><div class="cl">xám trắng, ánh kim</div></div><div class="mi"><div class="sw metal" style="background-color:#c9cbce"></div><b style="font-size:15px">Ag</b><div class="nm">kim loại bạc</div><div class="cl">trắng bạc, ánh kim</div></div><div class="mi"><div class="sw " style="background-color:#3b1046"></div><b style="font-size:15px">KMnO₄</b><div class="nm">tinh thể potassium permanganate</div><div class="cl">tím đen</div></div><div class="mi"><div class="sw powder" style="background-color:#262626"></div><b style="font-size:15px">MnO₂</b><div class="nm">manganese(IV) oxide</div><div class="cl">đen</div></div><div class="mi"><div class="sw powder" style="background-color:#f2d02f"></div><b style="font-size:15px">S</b><div class="nm">lưu huỳnh (sulfur)</div><div class="cl">vàng</div></div><div class="mi"><div class="sw metal" style="background-color:#3a2747"></div><b style="font-size:15px">I₂</b><div class="nm">tinh thể iodine</div><div class="cl">tím đen, ánh kim</div></div><div class="mi"><div class="sw " style="background-color:#7a2210"></div><b style="font-size:15px">Br₂</b><div class="nm">bromine lỏng</div><div class="cl">nâu đỏ</div></div></div></div>
+  <div class="card"><h3>3. Màu ngọn lửa của ion kim loại</h3><div class="mgrid"><div class="mi"><svg width="54" height="96" viewBox="0 0 54 96"><defs><radialGradient id="gd6175e" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#d6175e"/><stop offset="1" stop-color="#d6175e" stop-opacity=".15"/></radialGradient></defs><path d="M27 4 C42 30 48 50 27 90 C6 50 12 30 27 4 Z" fill="url(#gd6175e)"/><rect x="21" y="88" width="12" height="6" rx="2" fill="#64748b"/></svg><b>Li⁺</b><div class="nm">lithium</div><div class="cl">đỏ tía</div></div><div class="mi"><svg width="54" height="96" viewBox="0 0 54 96"><defs><radialGradient id="gffb300" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#ffb300"/><stop offset="1" stop-color="#ffb300" stop-opacity=".15"/></radialGradient></defs><path d="M27 4 C42 30 48 50 27 90 C6 50 12 30 27 4 Z" fill="url(#gffb300)"/><rect x="21" y="88" width="12" height="6" rx="2" fill="#64748b"/></svg><b>Na⁺</b><div class="nm">sodium</div><div class="cl">vàng</div></div><div class="mi"><svg width="54" height="96" viewBox="0 0 54 96"><defs><radialGradient id="gc58ee0" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#c58ee0"/><stop offset="1" stop-color="#c58ee0" stop-opacity=".15"/></radialGradient></defs><path d="M27 4 C42 30 48 50 27 90 C6 50 12 30 27 4 Z" fill="url(#gc58ee0)"/><rect x="21" y="88" width="12" height="6" rx="2" fill="#64748b"/></svg><b>K⁺</b><div class="nm">potassium</div><div class="cl">tím hồng nhạt</div></div><div class="mi"><svg width="54" height="96" viewBox="0 0 54 96"><defs><radialGradient id="gff5a1f" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ff5a1f" stop-opacity=".15"/></radialGradient></defs><path d="M27 4 C42 30 48 50 27 90 C6 50 12 30 27 4 Z" fill="url(#gff5a1f)"/><rect x="21" y="88" width="12" height="6" rx="2" fill="#64748b"/></svg><b>Ca²⁺</b><div class="nm">calcium</div><div class="cl">đỏ cam (đỏ gạch)</div></div><div class="mi"><svg width="54" height="96" viewBox="0 0 54 96"><defs><radialGradient id="ge3122b" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#e3122b"/><stop offset="1" stop-color="#e3122b" stop-opacity=".15"/></radialGradient></defs><path d="M27 4 C42 30 48 50 27 90 C6 50 12 30 27 4 Z" fill="url(#ge3122b)"/><rect x="21" y="88" width="12" height="6" rx="2" fill="#64748b"/></svg><b>Sr²⁺</b><div class="nm">strontium</div><div class="cl">đỏ thẫm</div></div><div class="mi"><svg width="54" height="96" viewBox="0 0 54 96"><defs><radialGradient id="ga5d36a" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#a5d36a"/><stop offset="1" stop-color="#a5d36a" stop-opacity=".15"/></radialGradient></defs><path d="M27 4 C42 30 48 50 27 90 C6 50 12 30 27 4 Z" fill="url(#ga5d36a)"/><rect x="21" y="88" width="12" height="6" rx="2" fill="#64748b"/></svg><b>Ba²⁺</b><div class="nm">barium</div><div class="cl">lục nhạt</div></div><div class="mi"><svg width="54" height="96" viewBox="0 0 54 96"><defs><radialGradient id="g20bf8d" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#20bf8d"/><stop offset="1" stop-color="#20bf8d" stop-opacity=".15"/></radialGradient></defs><path d="M27 4 C42 30 48 50 27 90 C6 50 12 30 27 4 Z" fill="url(#g20bf8d)"/><rect x="21" y="88" width="12" height="6" rx="2" fill="#64748b"/></svg><b>Cu²⁺</b><div class="nm">copper</div><div class="cl">xanh lục</div></div><div class="mi"><svg width="54" height="96" viewBox="0 0 54 96"><defs><radialGradient id="gfff8e6" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff8e6"/><stop offset="1" stop-color="#fff8e6" stop-opacity=".15"/></radialGradient></defs><path d="M27 4 C42 30 48 50 27 90 C6 50 12 30 27 4 Z" fill="url(#gfff8e6)" style="filter:drop-shadow(0 0 8px #fde68a)"/><rect x="21" y="88" width="12" height="6" rx="2" fill="#64748b"/></svg><b>Mg cháy</b><div class="nm">magnesium trong không khí</div><div class="cl">ánh sáng trắng chói</div></div></div>
+    <p class="note" style="margin:10px 0 0">Màu ngọn lửa của Na⁺ rất mạnh, dễ lấn át màu của ion khác; khi thử K⁺ thường quan sát qua kính màu xanh cobalt để lọc màu vàng của Na⁺.</p></div>
+  <div class="card"><h3>4. Video thí nghiệm thật</h3><p class="hint">Bấm vào ảnh để phát video ngay trong trang.</p><div class="vgrid"><div class="vcard" id="v-nacl"><div class="vthumb" data-id="gpQCgCHc0Nw" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/gpQCgCHc0Nw/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div>
+<div class="vbody"><b>Sodium cháy trong khí chlorine</b><p>Khí chlorine trong bình có màu vàng lục. Mẩu sodium cháy sáng với ngọn lửa màu vàng, tạo khói trắng là các hạt NaCl rắn. Đối chiếu với chế độ vĩ mô của MP1.</p><p class="note">Dùng với: MP1 · Video YouTube của kênh Basco36 · <a href="https://www.youtube.com/watch?v=gpQCgCHc0Nw" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div><div class="vcard" id="v-likcl"><div class="vthumb" data-id="4kXuSJtJ-HI" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/4kXuSJtJ-HI/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div>
+<div class="vbody"><b>Lithium, sodium, potassium cháy trong khí chlorine</b><p>So sánh màu ngọn lửa: lithium đỏ tía, sodium vàng, potassium tím. Cả ba đều tạo khói trắng là muối chloride (LiCl, NaCl, KCl).</p><p class="note">Dùng với: MP1 · Video YouTube của kênh Nigel Baldwin · <a href="https://www.youtube.com/watch?v=4kXuSJtJ-HI" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div><div class="vcard" id="v-mg"><div class="vthumb" data-id="Cb4c-c0KsYk" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/Cb4c-c0KsYk/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div>
+<div class="vbody"><b>Magnesium cháy trong không khí</b><p>Magnesium cháy với ánh sáng trắng chói, tạo khói và bột màu trắng là MgO. Khi làm thật, không nhìn thẳng vào ánh sáng.</p><p class="note">Dùng với: MP1 · Video YouTube của kênh Philip Russell · <a href="https://www.youtube.com/watch?v=Cb4c-c0KsYk" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div><div class="vcard" id="v-fecu"><div class="vthumb" data-id="tv8FchQ4LSU" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/tv8FchQ4LSU/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div>
+<div class="vbody"><b>Đinh sắt trong dung dịch CuSO₄ (tua nhanh 100 lần)</b><p>Lớp đồng màu đỏ nâu bám dần trên đinh sắt; màu xanh lam của dung dịch nhạt dần vì Cu²⁺ bị khử, đồng thời tạo Fe²⁺ có màu lục rất nhạt.</p><p class="note">Dùng với: MP6 · Video YouTube của kênh Jeremy Krug (krugslist) · <a href="https://www.youtube.com/watch?v=tv8FchQ4LSU" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div><div class="vcard" id="v-flame"><div class="vthumb" data-id="1EXr_L7Ojqg" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/1EXr_L7Ojqg/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div>
+<div class="vbody"><b>Màu ngọn lửa của các ion kim loại (có ghi tên)</b><p>Mỗi ion kim loại cho ngọn lửa một màu riêng. Đối chiếu với bảng màu ngọn lửa ở mục 3.</p><p class="note">Dùng với: Mục 3 · Video YouTube của kênh North Carolina School of Science and Mathematics · <a href="https://www.youtube.com/watch?v=1EXr_L7Ojqg" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div><div class="vcard" id="v-flame2"><div class="vthumb" data-id="NDgu4MrqAAA" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/NDgu4MrqAAA/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div>
+<div class="vbody"><b>Thử màu ngọn lửa Li⁺, Na⁺, K⁺, Cu²⁺</b><p>Li⁺ cho ngọn lửa đỏ, Na⁺ vàng cam, K⁺ tím hồng nhạt, Cu²⁺ xanh lục.</p><p class="note">Dùng với: Mục 3 · Video YouTube của kênh ChemJungle · <a href="https://www.youtube.com/watch?v=NDgu4MrqAAA" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div><div class="vcard" id="v-kmno4"><div class="vthumb" data-id="84fUlwbzKxY" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/84fUlwbzKxY/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div>
+<div class="vbody"><b>Dung dịch KMnO₄ bị khử bởi FeSO₄</b><p>Dung dịch KMnO₄ màu tím mất màu khi gặp chất khử FeSO₄: Mn⁺⁷ (trong MnO₄⁻, màu tím) bị khử thành Mn⁺² (gần như không màu), còn Fe⁺² bị oxi hóa thành Fe⁺³.</p><p class="note">Dùng với: MP5, MP7 · Video YouTube của kênh Ling Lee · <a href="https://www.youtube.com/watch?v=84fUlwbzKxY" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div><div class="vcard" id="v-agtree"><div class="vthumb" data-id="9JvJl_U6_S8" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/9JvJl_U6_S8/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div>
+<div class="vbody"><b>“Cây bạc”: dây đồng trong dung dịch AgNO₃ (tua nhanh)</b><p>Tinh thể bạc màu trắng xám mọc dần trên dây đồng; dung dịch chuyển dần sang màu xanh lam do tạo ion Cu²⁺. Cu là chất khử, Ag⁺ là chất oxi hóa.</p><p class="note">Dùng với: MP6 · Video YouTube của kênh Because We Can - The Channel · <a href="https://www.youtube.com/watch?v=9JvJl_U6_S8" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div></div></div>
+  <div class="card"><h3>5. Màu dùng trong các mô hình của phần mềm</h3>
+    <table class="t ctab"><thead><tr><th>Mô phỏng</th><th>Cách tô màu</th></tr></thead><tbody>
+    <tr><td><b>1. Liên kết ion</b></td><td>Nguyên tử tô theo màu thật của đơn chất: <span class="dot" style="background:#cfd4da"></span>Na, K, Mg, Ca trắng bạc; <span class="dot" style="background:#cfdc5a"></span>Cl (khí Cl₂) vàng lục; <span class="dot" style="background:#efe7a0"></span>F (khí F₂) vàng nhạt; <span class="dot" style="background:#eef6fb"></span>O (khí O₂) không màu. Sau phản ứng, các ion không màu nên vẽ màu trắng, viền đỏ là cation, viền xanh là anion. Hợp chất tạo thành là chất rắn màu trắng.</td></tr>
+    <tr><td><b>6. Fe + CuSO₄</b></td><td>Theo màu thật: <span class="dot" style="background:#2f8ad8"></span>Cu²⁺ xanh lam; <span class="dot" style="background:#cfe6bf"></span>Fe²⁺ lục nhạt; <span class="dot" style="background:#fff"></span>SO₄²⁻ không màu; <span class="dot" style="background:#9a9ea3"></span>Fe xám; <span class="dot" style="background:#94452a"></span>Cu mới sinh đỏ nâu. Dung dịch chuyển từ xanh lam sang lục rất nhạt.</td></tr>
+    <tr><td><b>3, 4. Liên kết hydrogen, nhiệt độ sôi</b></td><td>Nguyên tử trong phân tử tô theo quy ước màu CPK dùng chung cho mô hình phân tử: <span class="dot" style="background:#fff"></span>H trắng, <span class="dot" style="background:#64748b"></span>C xám, <span class="dot" style="background:#3b82f6"></span>N xanh lam, <span class="dot" style="background:#ef4444"></span>O đỏ, <span class="dot" style="background:#22c55e"></span>F, Cl xanh lục, <span class="dot" style="background:#eab308"></span>S vàng, <span class="dot" style="background:#f97316"></span>P cam. Đây là màu quy ước để phân biệt nguyên tố; các chất H₂O, NH₃, HF, CH₄... thực tế không màu.</td></tr>
+    <tr><td><b>Electron</b></td><td>Chấm xanh, chấm cam là kí hiệu quy ước; electron không có màu.</td></tr>
+    </tbody></table></div>
+</section>
+
 <section class="sim" id="s-kt">
+  <div class="phbar ph p3"><span class="pl">Pha 3 · Sau giờ học</span>Bài kiểm tra Chương 4 dùng để đánh giá sau khi thực hiện biện pháp. Phần mềm tự chấm, hiện đáp án và lời giải sau khi nộp.</div>
   <div class="card">
     <h2>Kiểm tra Chương 4 - Phản ứng oxi hóa - khử</h2>
     <p class="hint">Hai đề đối chứng dùng sau khi thực hiện biện pháp. Mỗi đề gồm 18 câu nhiều lựa chọn (0,25 điểm/câu), 4 câu đúng - sai (tối đa 1 điểm/câu) và 6 câu trả lời ngắn (0,25 điểm/câu). Phần mềm tự chấm và hiện lời giải sau khi nộp bài.</p>
@@ -340,6 +466,7 @@ footer{max-width:1100px;margin:0 auto;padding:6px 16px 24px;color:var(--muted);f
 
 <!-- ===== NHẬT KÍ ===== -->
 <section class="sim" id="s-log">
+  <div class="phbar ph p3"><span class="pl">Pha 1 và Pha 3</span>Sau mỗi lần làm mô phỏng ở nhà (pha 1) và sau nhiệm vụ mở rộng (pha 3), em xuất nhật kí và nộp lên LMS. Giáo viên dùng nhật kí pha 1 để điều chỉnh bài dạy trên lớp.</div>
   <div class="card">
     <h2>Nhật kí thí nghiệm</h2>
     <p class="hint">Mọi kết quả em làm trong các mô phỏng được ghi ở đây. Bấm “Xuất nhật kí” để tải file CSV (mở bằng Excel) hoặc “Sao chép nhật kí” rồi dán vào bài nộp trên LMS. Dữ liệu chỉ nằm trên máy của em.</p>
@@ -398,17 +525,27 @@ function fit(cv){const r=cv.getBoundingClientRect();return cv.width/r.width||1}
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 
 /* ---------- điều hướng ---------- */
-const TABS=["ion","dam","lkh","soi","soh","fecu","cane","kt","log"];
-function show(t){if(!TABS.includes(t))t="ion";$$("section.sim").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);if(t==="fecu")fe.draw();if(t==="lkh")lkh.run();if(t==="ion")ion.draw();if(t==="dam")dam.draw();if(t==="cane")ce.drawScale();}
+const TABS=["home","ion","dam","lkh","soi","soh","fecu","cane","mau","kt","log"];
+function show(t){if(!TABS.includes(t))t="home";$$("section.sim").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);if(t==="fecu")fe.draw();if(t==="lkh")lkh.run();if(t==="ion")ion.draw();if(t==="dam")dam.draw();if(t==="cane")ce.drawScale();}
 $$("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+/* ---------- 3 pha: nút chuyển mục, video ---------- */
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){show(g.dataset.go);window.scrollTo({top:0,behavior:"smooth"});return}
+  const th=e.target.closest(".vthumb");
+  if(th&&!th.classList.contains("on")){th.classList.add("on");th.classList.remove("off");
+    th.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${th.dataset.id}?autoplay=1&rel=0" title="Video thí nghiệm" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return}
+  const vl=e.target.closest(".vlink");
+  if(vl){e.preventDefault();show("mau");const c=document.getElementById(vl.dataset.v);if(c){setTimeout(()=>{c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),2500)},60)}}
+});
+
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 /* =====================================================================
    1. LIÊN KẾT ION
    ===================================================================== */
 const ion=(()=>{
-  const M={Na:{sh:[2,8,1],q:1,ng:"Ne",col:"#a78bfa"},K:{sh:[2,8,8,1],q:1,ng:"Ar",col:"#c084fc"},Mg:{sh:[2,8,2],q:2,ng:"Ne",col:"#94a3b8"},Ca:{sh:[2,8,8,2],q:2,ng:"Ar",col:"#cbd5e1"}};
-  const N={Cl:{sh:[2,8,7],q:1,ng:"Ar",col:"#86efac"},O:{sh:[2,6],q:2,ng:"Ne",col:"#fca5a5"},F:{sh:[2,7],q:1,ng:"Ne",col:"#fde68a"}};
+  const M={Na:{sh:[2,8,1],q:1,ng:"Ne",col:"#cfd4da"},K:{sh:[2,8,8,1],q:1,ng:"Ar",col:"#c9ced6"},Mg:{sh:[2,8,2],q:2,ng:"Ne",col:"#dde1e6"},Ca:{sh:[2,8,8,2],q:2,ng:"Ar",col:"#e4e2da"}};
+  const N={Cl:{sh:[2,8,7],q:1,ng:"Ar",col:"#cfdc5a"},O:{sh:[2,6],q:2,ng:"Ne",col:"#eef6fb"},F:{sh:[2,7],q:1,ng:"Ne",col:"#efe7a0"}};
   const cv=$("#ion-cv"),ctx=cv.getContext("2d");
   let st=null,anim=null;
   const gcd=(a,b)=>b?gcd(b,a%b):a;
@@ -438,7 +575,7 @@ const ion=(()=>{
     }
     ctx.setLineDash([]);
     // hạt nhân
-    ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.fillStyle=a.d.col;ctx.fill();ctx.strokeStyle="#475569";ctx.stroke();
+    ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.fillStyle=ionDone?"#ffffff":a.d.col;ctx.fill();ctx.strokeStyle=ionDone?(a.met?"#b91c1c":"#1d4ed8"):"#475569";ctx.lineWidth=ionDone?2.2:1;ctx.stroke();ctx.lineWidth=1;
     ctx.fillStyle="#111";ctx.font="bold 14px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(a.el,0,1);
     // electron
     for(let i=0;i<sh.length;i++){
@@ -460,7 +597,7 @@ const ion=(()=>{
       ctx.beginPath();ctx.moveTo(-R+8,-R);ctx.lineTo(-R,-R);ctx.lineTo(-R,R);ctx.lineTo(-R+8,R);ctx.stroke();
       ctx.beginPath();ctx.moveTo(R-8,-R);ctx.lineTo(R,-R);ctx.lineTo(R,R);ctx.lineTo(R-8,R);ctx.stroke();
       ctx.font="bold 16px system-ui";ctx.textAlign="left";ctx.fillStyle=a.met?"#b91c1c":"#1d4ed8";ctx.fillText(s,R+3,-R+4);
-      ctx.font="12px system-ui";ctx.fillStyle="#475569";ctx.textAlign="center";ctx.fillText("giống "+a.d.ng,0,R+16);
+      ctx.font="12px system-ui";ctx.fillStyle="#475569";ctx.textAlign="center";ctx.fillText("giống "+a.d.ng+" · không màu",0,R+16);
     }
     ctx.restore();
   }
@@ -491,21 +628,21 @@ const ion=(()=>{
     ctx.clearRect(0,0,cv.width,cv.height);
     const k=st.m+"-"+st.n;
     ctx.textAlign="left";ctx.font="14px system-ui";ctx.fillStyle="#0f172a";
-    if(k!=="Na-Cl"&&k!=="Mg-O"){ctx.fillText("Cặp "+st.m+" - "+st.n+": không có thí nghiệm tương ứng trong SGK. Chuyển sang chế độ vi mô để quan sát sự chuyển electron.",16,30);return}
+    if(k!=="Na-Cl"&&k!=="K-Cl"&&k!=="Mg-O"){ctx.fillText("Cặp "+st.m+" - "+st.n+": không có thí nghiệm tương ứng trong SGK. Chuyển sang chế độ vi mô để quan sát sự chuyển electron.",16,30);return}
     const t=anim?Math.min(st.t/ (st.trans.length||1),1):(st.done?1:0);
-    if(k==="Na-Cl"){
-      ctx.fillText("Bình đựng khí chlorine (màu vàng lục). Đưa muỗng chứa sodium đang nóng chảy vào bình.",16,26);
+    if(k==="Na-Cl"||k==="K-Cl"){const isK=st.m==="K";
+      ctx.fillText("Bình đựng khí chlorine (màu vàng lục). Đưa muỗng chứa "+(isK?"potassium":"sodium")+" đang nóng chảy vào bình.",16,26);
       // bình
-      rr(ctx,330,70,300,320,24);ctx.fillStyle=`rgba(190,230,120,${0.55-0.4*t})`;ctx.fill();ctx.strokeStyle="#64748b";ctx.lineWidth=3;ctx.stroke();
+      rr(ctx,330,70,300,320,24);ctx.fillStyle=`rgba(205,222,95,${0.55-0.4*t})`;ctx.fill();ctx.strokeStyle="#64748b";ctx.lineWidth=3;ctx.stroke();
       // muỗng
       ctx.strokeStyle="#475569";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(480,40);ctx.lineTo(480,250);ctx.stroke();
       ctx.beginPath();ctx.ellipse(480,258,26,12,0,0,Math.PI*2);ctx.fillStyle="#94a3b8";ctx.fill();
       if(t>0&&t<1||anim){// lửa vàng
-        for(let i=0;i<6;i++){ctx.beginPath();ctx.ellipse(480+Math.sin(st.t*9+i)*6,232-i*7,18-i*2,26-i*3,0,0,Math.PI*2);ctx.fillStyle=`rgba(253,${200-i*12},40,${0.55-i*0.07})`;ctx.fill();}
+        for(let i=0;i<6;i++){ctx.beginPath();ctx.ellipse(480+Math.sin(st.t*9+i)*6,232-i*7,18-i*2,26-i*3,0,0,Math.PI*2);ctx.fillStyle=isK?`rgba(${196-i*3},${140-i*4},${232-i*3},${0.6-i*0.07})`:`rgba(253,${200-i*12},40,${0.55-i*0.07})`;ctx.fill();}
       }
       // khói trắng
       const nS=Math.floor(160*t),rg=prng(7);for(let i=0;i<nS;i++){const x=350+rg()*260,y=100+rg()*270;ctx.beginPath();ctx.arc(x,y,4+(i%3),0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,0.85)";ctx.fill();ctx.strokeStyle="rgba(200,200,200,.6)";ctx.stroke();}
-      ctx.fillStyle="#0f172a";ctx.fillText(st.done?"Hiện tượng: sodium cháy sáng với ngọn lửa màu vàng, tạo khói trắng là các hạt NaCl; màu vàng lục của khí nhạt dần.":"",16,415);
+      ctx.fillStyle="#0f172a";ctx.fillText(st.done?(isK?"Hiện tượng: potassium cháy mạnh với ngọn lửa màu tím, tạo khói trắng là các hạt KCl; màu vàng lục của khí nhạt dần.":"Hiện tượng: sodium cháy sáng với ngọn lửa màu vàng, tạo khói trắng là các hạt NaCl; màu vàng lục của khí nhạt dần."):"",16,415);
     }else{
       ctx.fillText("Đốt nóng dải magnesium trên ngọn lửa đèn cồn rồi đưa ra ngoài không khí.",16,26);
       ctx.strokeStyle="#475569";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(250,320);ctx.lineTo(470,220);ctx.stroke();
@@ -715,38 +852,38 @@ const fe=(()=>{
     // ống nghiệm
     rr(ctx,120,70,150,320,40);ctx.strokeStyle="#64748b";ctx.lineWidth=3;ctx.stroke();
     ctx.save();rr(ctx,120,140,150,250,40);ctx.clip();
-    const b=Math.round(235-frac*115),g=Math.round(240-frac*60),r=Math.round(220-frac*170);
+    const r=Math.round(212+(47-212)*frac),g=Math.round(233+(138-233)*frac),b=Math.round(203+(216-203)*frac);
     ctx.fillStyle=`rgb(${r},${g},${b})`;ctx.fillRect(120,140,150,250);ctx.restore();
     // đinh
     const cuF=Math.min(S.nCu/14,1);
     ctx.fillStyle="#6b7280";ctx.fillRect(186,60,18,300);ctx.fillRect(170,52,50,12);
-    ctx.fillStyle=`rgba(180,83,9,${Math.min(cuF*1.1,0.95)})`;ctx.fillRect(186,150,18,210);
+    ctx.fillStyle=`rgba(148,69,42,${Math.min(cuF*1.1,0.95)})`;ctx.fillRect(186,150,18,210);
     ctx.fillStyle="#0f172a";ctx.font="12.5px system-ui";
-    ctx.fillText("màu dung dịch: "+(frac>0.8?"xanh lam":frac>0.4?"xanh nhạt dần":"xanh rất nhạt"),40,410);
+    ctx.fillText("màu dung dịch: "+(frac>0.8?"xanh lam":frac>0.4?"xanh lam nhạt dần":frac>0.1?"xanh rất nhạt":"lục rất nhạt (Fe²⁺)"),40,410);
     // khung phóng to
     ctx.strokeStyle="#94a3b8";ctx.setLineDash([5,4]);ctx.strokeRect(180,300,30,40);ctx.beginPath();ctx.moveTo(210,300);ctx.lineTo(MX,MY);ctx.moveTo(210,340);ctx.lineTo(MX,MY+MH);ctx.stroke();ctx.setLineDash([]);
   }
   function drawMicro(){
-    rr(ctx,MX,MY,MW,MH,12);ctx.fillStyle=`rgba(219,234,254,${0.35+0.5*S.ions.length/S.n0})`;ctx.fill();ctx.strokeStyle="#94a3b8";ctx.stroke();
+    rr(ctx,MX,MY,MW,MH,12);{const f=S.ions.length/S.n0;ctx.fillStyle=`rgba(${Math.round(212+(47-212)*f)},${Math.round(233+(138-233)*f)},${Math.round(203+(216-203)*f)},${0.18+0.3*f})`;}ctx.fill();ctx.strokeStyle="#94a3b8";ctx.stroke();
     // bề mặt đinh
     ctx.fillStyle="#9ca3af";ctx.fillRect(MX+2,SURF+4,MW-4,MY+MH-SURF-6);
     for(let i=0;i<14;i++)for(let j=1;j<3;j++){ctx.beginPath();ctx.arc(MX+20+i*31,SURF+16+j*20,11,0,Math.PI*2);ctx.fillStyle="#6b7280";ctx.fill()}
     S.sites.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,12,0,Math.PI*2);
-      ctx.fillStyle=s.st==="leaving"?"#a3e635":(s.cu>0?"#b45309":"#6b7280");ctx.fill();ctx.strokeStyle="#374151";ctx.stroke();
+      ctx.fillStyle=s.st==="leaving"?"#bfe3b0":(s.cu>0?"#94452a":"#6b7280");ctx.fill();ctx.strokeStyle="#374151";ctx.stroke();
       ctx.fillStyle="#fff";ctx.font="bold 10px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(s.cu>0&&s.st!=="leaving"?"Cu":"Fe",s.x,s.y);
-      for(let k=1;k<Math.min(s.cu,4);k++){ctx.beginPath();ctx.arc(s.x+(k%2?6:-6),s.y-14-k*7,6,0,Math.PI*2);ctx.fillStyle="#c2410c";ctx.fill();ctx.strokeStyle="#7c2d12";ctx.stroke()}});
+      for(let k=1;k<Math.min(s.cu,4);k++){ctx.beginPath();ctx.arc(s.x+(k%2?6:-6),s.y-14-k*7,6,0,Math.PI*2);ctx.fillStyle="#a24c2c";ctx.fill();ctx.strokeStyle="#6b2a15";ctx.stroke()}});
     ctx.textBaseline="alphabetic";
-    if($("#fe-so4").checked)S.so4.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,7,0,Math.PI*2);ctx.fillStyle="rgba(250,204,21,.55)";ctx.fill();ctx.fillStyle="#713f12";ctx.font="8px system-ui";ctx.textAlign="center";ctx.fillText("SO₄²⁻",p.x,p.y+3)});
-    S.ions.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,11,0,Math.PI*2);ctx.fillStyle="#3b82f6";ctx.fill();ctx.strokeStyle="#1e3a8a";ctx.stroke();
+    if($("#fe-so4").checked)S.so4.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,7,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,.95)";ctx.fill();ctx.strokeStyle="#94a3b8";ctx.stroke();ctx.fillStyle="#475569";ctx.font="8px system-ui";ctx.textAlign="center";ctx.fillText("SO₄²⁻",p.x,p.y+3)});
+    S.ions.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,11,0,Math.PI*2);ctx.fillStyle="#2f8ad8";ctx.fill();ctx.strokeStyle="#1e3a8a";ctx.stroke();
       ctx.fillStyle="#fff";ctx.font="bold 9px system-ui";ctx.textAlign="center";ctx.fillText("Cu²⁺",p.x,p.y+3)});
-    S.fe2.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,10,0,Math.PI*2);ctx.fillStyle="#86efac";ctx.fill();ctx.strokeStyle="#166534";ctx.stroke();
+    S.fe2.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,10,0,Math.PI*2);ctx.fillStyle="#cfe6bf";ctx.fill();ctx.strokeStyle="#4d7c44";ctx.stroke();
       ctx.fillStyle="#14532d";ctx.font="bold 9px system-ui";ctx.textAlign="center";ctx.fillText("Fe²⁺",p.x,p.y+3)});
     S.rx.forEach(r=>{[0,0.15].forEach((off,k)=>{const t=Math.max(0,Math.min(1,(r.t-off)/0.9));if(r.t<off)return;
       const x0=r.site.x+(k?5:-5),y0=r.site.y,x1=r.p.x+(k?5:-5),y1=r.p.y;const x=x0+(x1-x0)*t,y=y0+(y1-y0)*t;
       ctx.beginPath();ctx.arc(x,y,4.5,0,Math.PI*2);ctx.fillStyle="#f59e0b";ctx.fill();ctx.fillStyle="#92400e";ctx.font="10px system-ui";ctx.textAlign="left";ctx.fillText("e",x+7,y-4)})});
     ctx.fillStyle="rgba(255,255,255,.85)";ctx.fillRect(MX+6,MY+5,262,20);ctx.fillStyle="#0f172a";ctx.font="13px system-ui";ctx.textAlign="left";ctx.fillText("Vi mô: bề mặt đinh sắt trong dung dịch",MX+10,MY+20);
     // chú thích
-    const lg=[["#3b82f6","Cu²⁺"],["#86efac","Fe²⁺"],["#6b7280","Fe"],["#b45309","Cu"],["#f59e0b","electron"]];
+    const lg=[["#2f8ad8","Cu²⁺"],["#cfe6bf","Fe²⁺"],["#6b7280","Fe"],["#94452a","Cu"],["#f59e0b","electron"]];
     lg.forEach((l,i)=>{ctx.beginPath();ctx.arc(MX+20+i*88,MY+MH+12-6,6,0,Math.PI*2);ctx.fillStyle=l[0];ctx.fill();ctx.fillStyle="#374151";ctx.font="12px system-ui";ctx.fillText(l[1],MX+30+i*88,MY+MH+12-2)});
   }
   function draw(){if(!S)init();ctx.clearRect(0,0,cv.width,cv.height);drawMacro();drawMicro();
@@ -779,6 +916,8 @@ const ce=(()=>{
     sol:["Mn⁺⁴ + 2e → Mn⁺²  | × 1","2Cl⁻¹ → Cl₂⁰ + 2e  | × 1","Điền 1MnO₂, 1MnCl₂, 1Cl₂.","Cl vế phải: 2 + 2 = 4 → 4HCl.","H: 4 → 2H₂O; kiểm tra O: 2 = 2.","MnO₂ + 4HCl → MnCl₂ + Cl₂ + 2H₂O"]},
    {n:"KMnO₄ + HCl (đặc)",sp:["KMnO4","HCl","KCl","MnCl2","Cl2","H2O"],nl:2,ans:[2,16,2,2,5,8],lose:[4,2],gain:[0,5],ox:"Mn: +7 → +2 (nhận 5e); Cl: -1 → 0 (mỗi Cl₂ nhường 2e)",
     sol:["Mn⁺⁷ + 5e → Mn⁺²  | × 2","2Cl⁻¹ → Cl₂⁰ + 2e  | × 5","Điền 2KMnO₄, 2MnCl₂, 5Cl₂, 2KCl.","Cl vế phải: 2 + 4 + 10 = 16 → 16HCl.","H: 16 → 8H₂O; kiểm tra O: 8 = 8.","2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 5Cl₂ + 8H₂O"]},
+   {n:"FeSO₄ + KMnO₄ + H₂SO₄",sp:["FeSO4","KMnO4","H2SO4","Fe2(SO4)3","MnSO4","K2SO4","H2O"],nl:3,ans:[10,2,8,5,2,1,8],lose:[0,1],gain:[1,5],ox:"Fe: +2 → +3 (nhường 1e); Mn: +7 → +2 (nhận 5e)",
+    sol:["2Fe⁺² → 2Fe⁺³ + 2e  | × 5","Mn⁺⁷ + 5e → Mn⁺²  | × 2","Điền 10FeSO₄, 5Fe₂(SO₄)₃, 2KMnO₄, 2MnSO₄, 1K₂SO₄.","S vế phải: 15 + 2 + 1 = 18; vế trái FeSO₄ đã có 10 → 8H₂SO₄.","H: 16 → 8H₂O; kiểm tra O: 80 = 80.","10FeSO₄ + 2KMnO₄ + 8H₂SO₄ → 5Fe₂(SO₄)₃ + 2MnSO₄ + K₂SO₄ + 8H₂O"]},
    {n:"NH₃ + O₂ (xúc tác Pt, t°)",sp:["NH3","O2","NO","H2O"],nl:2,ans:[4,5,4,6],lose:[0,5],gain:[1,4],ox:"N: -3 → +2 (nhường 5e); O: 0 → -2 (mỗi O₂ nhận 4e)",
     sol:["N⁻³ → N⁺² + 5e  | × 4","O₂⁰ + 4e → 2O⁻²  | × 5","Điền 4NH₃, 5O₂, 4NO.","H: 12 → 6H₂O.","Kiểm tra O: 10 = 4 + 6.","4NH₃ + 5O₂ → 4NO + 6H₂O"]},
    {n:"Zn + HNO₃ → NH₄NO₃",sp:["Zn","HNO3","Zn(NO3)2","NH4NO3","H2O"],nl:2,ans:[4,10,4,1,3],lose:[0,2],gain:[3,8],ox:"Zn: 0 → +2 (nhường 2e); N: +5 → -3 (nhận 8e)",
@@ -1183,7 +1322,7 @@ const kt=(()=>{
 })();
 
 {const nv=$("#nav"),setH=()=>document.documentElement.style.setProperty("--navh",nv.offsetHeight+"px");setH();window.addEventListener("resize",setH);}
-show(location.hash.slice(1)||"ion");
+show(location.hash.slice(1)||"home");
 </script>
 </body>
 </html>
