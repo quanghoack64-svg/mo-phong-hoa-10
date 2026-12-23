@@ -149,6 +149,26 @@ nav button.home{font-weight:700}
 .vbody p{margin:6px 0 0}
 .t.ctab td,.t.ctab th{vertical-align:top;text-align:left}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #94a3b8;vertical-align:-2px;margin-right:4px}
+
+.cnt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:#fff;font-size:14px}
+.cnt button{width:28px;height:28px;border-radius:50%;border:1px solid #cbd5e1;background:#f8fafc;font-size:16px;cursor:pointer;line-height:1}
+.cnt b{min-width:24px;text-align:center;font-size:17px}
+.pdot{display:inline-block;width:12px;height:12px;border-radius:50%}
+.nuc{font-family:"Times New Roman",Times,serif;font-size:1.1em;white-space:nowrap}
+.nuc .ms{display:inline-flex;flex-direction:column;line-height:.95;font-size:.62em;text-align:right;vertical-align:middle;margin-right:1px}
+.nuc .sy{font-weight:600}
+.nuc sup{font-size:.62em}
+.nucbig .nuc{font-size:44px}
+.orbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.og{text-align:center}
+.obx{display:flex}
+.ob{width:26px;height:28px;border:1.5px solid #475569;margin-left:-1.5px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#1d4ed8;font-weight:700;letter-spacing:-2px;background:#fff}
+.og .ob:first-child{margin-left:0}
+.onm{font-size:12.5px;color:var(--muted);margin-top:2px}
+nav .ch{font-size:11px;font-weight:700;color:#1d4ed8;border:1px solid #93c5fd;background:#fff;border-radius:6px;padding:1px 5px;margin-left:4px}
+.chrow td{background:#f1f5f9;font-weight:700;text-align:left}
+.chrow td .note{font-weight:400}
+.st-ok{color:#15803d;font-weight:600}.st-next{color:#b45309;font-weight:600}.st-rev{color:#1d4ed8;font-weight:600}
 </style>
 </head>
 <body>
@@ -158,7 +178,7 @@ nav button.home{font-weight:700}
     <div>
       <h1>Phòng thí nghiệm mô phỏng Hóa học 10</h1>
       <div class="gv">GV: Trần Hồng Quang · Tổ Hóa học - Trường THPT Chuyên Bắc Ninh</div>
-      <div class="sub">Chương 3 Liên kết hóa học · Chương 4 Phản ứng oxi hóa - khử · Tiến trình dạy học kết hợp 3 pha</div>
+      <div class="sub">Hóa học 10 (Kết nối tri thức): 12 mô phỏng cho cả 7 chương · Tiến trình dạy học kết hợp 3 pha</div>
     </div>
   </div>
   <div class="who"><label for="who">Họ tên / nhóm:</label><input id="who" type="text" placeholder="không bắt buộc"></div>
@@ -166,13 +186,18 @@ nav button.home{font-weight:700}
 <nav id="nav">
   <div class="navrow"><button data-t="home" class="home">Tiến trình 3 pha</button>
   <div class="grp g1"><span class="gl">Pha 1 · Trước giờ học</span>
-  <button data-t="ion">1. Liên kết ion</button>
+  <span class="ch" title="Chương 1. Cấu tạo nguyên tử">C1</span><button data-t="nt">8. Cấu tạo nguyên tử</button>
+  <span class="ch" title="Chương 2. Bảng tuần hoàn và định luật tuần hoàn">C2</span><button data-t="bth">9. Bảng tuần hoàn</button>
+  <span class="ch" title="Chương 3. Liên kết hóa học">C3</span><button data-t="ion">1. Liên kết ion</button>
   <button data-t="dam">2. Độ âm điện</button>
   <button data-t="lkh">3. Liên kết hydrogen</button>
   <button data-t="soi">4. Nhiệt độ sôi</button>
-  <button data-t="soh">5. Số oxi hóa</button>
+  <span class="ch" title="Chương 4. Phản ứng oxi hóa - khử">C4</span><button data-t="soh">5. Số oxi hóa</button>
   <button data-t="fecu">6. Fe + CuSO₄</button>
-  <button data-t="cane">7. Thăng bằng electron</button></div>
+  <button data-t="cane">7. Thăng bằng electron</button>
+  <span class="ch" title="Chương 5. Năng lượng hóa học">C5</span><button data-t="en">10. Enthalpy</button>
+  <span class="ch" title="Chương 6. Tốc độ phản ứng">C6</span><button data-t="td">11. Tốc độ phản ứng</button>
+  <span class="ch" title="Chương 7. Nguyên tố nhóm halogen">C7</span><button data-t="hal">12. Halogen</button></div>
   <div class="grp g2"><span class="gl">Pha 2 · Trên lớp</span><button data-t="tn">Thí nghiệm thật đối chiếu</button></div>
   <div class="grp g3"><span class="gl">Pha 3 · Sau giờ học</span><button data-t="kt">Kiểm tra Chương 4</button><button data-t="log">Nhật kí thí nghiệm</button></div></div>
 </nav>
@@ -189,7 +214,7 @@ nav button.home{font-weight:700}
         <ul><li>Học sinh xem bài giảng ngắn, làm 1-2 mô phỏng theo phiếu POE (dự đoán, quan sát, giải thích), giải vài bài ngắn.</li>
         <li>Xuất nhật kí thí nghiệm, nộp lên LMS cùng lời giải.</li>
         <li>Giáo viên đọc nhật kí, thống kê dự đoán sai phổ biến, kiểm chứng lời giải bằng trợ lý AI, sửa kế hoạch bài dạy.</li></ul>
-        <div class="go"><button data-go="ion">1. Liên kết ion</button><button data-go="dam">2. Độ âm điện</button><button data-go="lkh">3. Liên kết hydrogen</button><button data-go="soi">4. Nhiệt độ sôi</button><button data-go="soh">5. Số oxi hóa</button><button data-go="fecu">6. Fe + CuSO₄</button><button data-go="cane">7. Thăng bằng electron</button></div></div>
+        <div class="go"><button data-go="nt">8. Cấu tạo nguyên tử</button><button data-go="bth">9. Bảng tuần hoàn</button><button data-go="ion">1. Liên kết ion</button><button data-go="dam">2. Độ âm điện</button><button data-go="lkh">3. Liên kết hydrogen</button><button data-go="soi">4. Nhiệt độ sôi</button><button data-go="soh">5. Số oxi hóa</button><button data-go="fecu">6. Fe + CuSO₄</button><button data-go="cane">7. Thăng bằng electron</button><button data-go="en">10. Enthalpy</button><button data-go="td">11. Tốc độ phản ứng</button><button data-go="hal">12. Halogen</button></div></div>
       <div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span>
         <p><b>Ở đâu:</b> dạy học trực tiếp.<br><b>Mục tiêu:</b> đối chiếu mô phỏng với thực tế, giải thích ở cấp độ hạt, chuẩn hóa kiến thức.</p>
         <ul><li>Khởi động bằng kết quả pha 1 (ẩn danh).</li>
@@ -204,10 +229,82 @@ nav button.home{font-weight:700}
         <div class="go"><button data-go="kt">Kiểm tra Chương 4</button><button data-go="log">Nhật kí thí nghiệm</button></div></div>
     </div>
   </div>
+    <div class="card">
+    <h3>Bộ mô phỏng phủ cả 7 chương Hóa học 10</h3>
+    <p class="hint">Mỗi chương có ít nhất một mô phỏng dùng theo đủ 3 pha, một thí nghiệm thật hoặc video thí nghiệm thật để đối chiếu ở pha 2, và bài tập kiểm chứng bằng trợ lý AI ChemCheck 10 ở pha 3. Chương 3 và Chương 4 là phần đã thực nghiệm sư phạm ở học kì I.</p>
+    <div style="overflow-x:auto"><table class="t ctab"><thead><tr><th>Chương</th><th>Mô phỏng</th><th>Thí nghiệm thật ở pha 2</th><th>Tình trạng sử dụng</th></tr></thead><tbody>
+      <tr><td><b>1.</b> Cấu tạo nguyên tử</td><td><a href="#nt" data-go="nt">8. Cấu tạo nguyên tử</a></td><td>Lắp mô hình nguyên tử bằng hạt xốp ba màu, tính nguyên tử khối trung bình</td><td><span class="st-rev">bổ sung sau thực nghiệm: dùng ôn tập học kì, áp dụng đầy đủ từ năm học sau</span></td></tr>
+      <tr><td><b>2.</b> Bảng tuần hoàn</td><td><a href="#bth" data-go="bth">9. Bảng tuần hoàn</a></td><td>Video Li, Na, K tác dụng với nước</td><td><span class="st-rev">bổ sung sau thực nghiệm: dùng ôn tập học kì, áp dụng đầy đủ từ năm học sau</span></td></tr>
+      <tr><td><b>3.</b> Liên kết hóa học</td><td><a href="#ion" data-go="ion">1. Liên kết ion</a>, <a href="#dam" data-go="dam">2. Độ âm điện</a>, <a href="#lkh" data-go="lkh">3. Liên kết hydrogen</a>, <a href="#soi" data-go="soi">4. Nhiệt độ sôi</a></td><td>Video sodium cháy trong chlorine, magnesium cháy trong không khí</td><td><span class="st-ok">đã dùng trong đợt thực nghiệm học kì I</span></td></tr>
+      <tr><td><b>4.</b> Phản ứng oxi hóa - khử</td><td><a href="#soh" data-go="soh">5. Số oxi hóa</a>, <a href="#fecu" data-go="fecu">6. Fe + CuSO₄</a>, <a href="#cane" data-go="cane">7. Thăng bằng electron</a></td><td>Đinh sắt trong dung dịch CuSO₄ (làm thật), KMnO₄ bị khử bởi FeSO₄</td><td><span class="st-ok">đã dùng trong đợt thực nghiệm học kì I</span></td></tr>
+      <tr><td><b>5.</b> Năng lượng hóa học</td><td><a href="#en" data-go="en">10. Enthalpy</a></td><td>Hòa tan CaO vào nước, đo nhiệt độ (làm thật); video phản ứng thu nhiệt làm đóng băng cốc</td><td><span class="st-next">bổ sung sau thực nghiệm: áp dụng khi dạy ở học kì II</span></td></tr>
+      <tr><td><b>6.</b> Tốc độ phản ứng</td><td><a href="#td" data-go="td">11. Tốc độ phản ứng</a></td><td>Đá vôi viên và bột với HCl; H₂O₂ có và không có MnO₂ (làm thật)</td><td><span class="st-next">bổ sung sau thực nghiệm: áp dụng khi dạy ở học kì II</span></td></tr>
+      <tr><td><b>7.</b> Nguyên tố nhóm halogen</td><td><a href="#hal" data-go="hal">12. Halogen</a></td><td>Nhận biết ion halide bằng AgNO₃ (làm thật); video halogen đẩy halogen</td><td><span class="st-next">bổ sung sau thực nghiệm: áp dụng khi dạy ở học kì II</span></td></tr>
+    </tbody></table></div>
+  </div>
   <div class="card">
     <h3>Mỗi mô phỏng được dùng ở 3 pha như thế nào</h3>
-    <div style="overflow-x:auto"><table class="t ctab"><thead><tr><th style="min-width:120px">Mô phỏng</th><th>Pha 1 · Trước giờ học</th><th>Pha 2 · Trên lớp</th><th>Pha 3 · Sau giờ học</th></tr></thead><tbody><tr><td><b>1. Liên kết ion</b><br><button class="b alt" data-go="ion" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Ghi dự đoán số electron nhường, nhận và công thức hợp chất; chạy chế độ vi mô với ít nhất hai cặp chất; đọc các bước hình thành liên kết qua cấu hình electron; xuất nhật kí nộp lên LMS.</td><td>Làm hoặc xem thí nghiệm thật, đối chiếu màu ngọn lửa, khói trắng với chế độ vĩ mô; giải thích hiện tượng ở cấp độ hạt.<br><a class="vlink" href="#" data-v="v-nacl">▶ Sodium cháy trong khí chlorine</a><a class="vlink" href="#" data-v="v-likcl">▶ Lithium, sodium, potassium cháy trong khí chlorine</a><a class="vlink" href="#" data-v="v-mg">▶ Magnesium cháy trong không khí</a></td><td>Tự viết sự hình thành liên kết ion trong K₂O, MgCl₂, CaF₂ bằng cấu hình electron, rồi chạy mô phỏng với từng cặp chất để tự kiểm tra.</td></tr><tr><td><b>2. Độ âm điện</b><br><button class="b alt" data-go="dam" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Dự đoán loại liên kết của ít nhất 5 cặp nguyên tố trước khi bấm “Kiểm tra”; ghi các cặp dự đoán sai.</td><td>Thảo luận các cặp cả lớp dự đoán sai nhiều nhất ở pha 1; đối chiếu với chất thật: NaCl là chất rắn màu trắng, khó nóng chảy; HCl là chất khí không màu.</td><td>Sắp xếp các liên kết trong NaCl, HF, H₂O, NH₃, CH₄ theo độ phân cực tăng dần và giải thích bằng hiệu độ âm điện.</td></tr><tr><td><b>3. Liên kết hydrogen</b><br><button class="b alt" data-go="lkh" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Dự đoán thể của H₂O và H₂S ở 25 °C rồi kéo thanh nhiệt độ để kiểm tra; quan sát khung biểu diễn liên kết hydrogen.</td><td>Đối chiếu với thực tế: ở nhiệt độ phòng nước là chất lỏng, H₂S là chất khí. Từng nhóm vẽ liên kết hydrogen giữa các phân tử nước theo khung δ+, δ- và trình bày trước lớp.</td><td>Vẽ liên kết hydrogen giữa một phân tử H₂O và một phân tử NH₃; giải thích vì sao ethanol sôi ở nhiệt độ cao hơn nhiều so với dimethyl ether.</td></tr><tr><td><b>4. Nhiệt độ sôi</b><br><button class="b alt" data-go="soi" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Dự đoán nhiệt độ sôi của HF, H₂O, NH₃ theo xu hướng các chất cùng nhóm trước khi bật điểm của chúng.</td><td>So sánh dự đoán với số liệu thật trên biểu đồ; thảo luận vì sao HF, H₂O, NH₃ có nhiệt độ sôi cao bất thường.</td><td>Giải thích vì sao dãy CH₄, SiH₄, GeH₄, SnH₄ không có điểm bất thường như dãy của các nhóm VA, VIA, VIIA.</td></tr><tr><td><b>5. Số oxi hóa</b><br><button class="b alt" data-go="soh" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Xác định số oxi hóa của các chất được giao; ghi lại những chất làm sai và quy tắc đã dùng nhầm.</td><td>Đối chiếu với thí nghiệm thật: Mn có số oxi hóa +7 trong KMnO₄ (dung dịch màu tím) bị khử thành Mn²⁺ (gần như không màu).<br><a class="vlink" href="#" data-v="v-kmno4">▶ Dung dịch KMnO₄ bị khử bởi FeSO₄</a></td><td>Bấm “Chất ngẫu nhiên” làm thêm 10 chất, đạt từ 8 chất đúng trở lên; nộp nhật kí lên LMS.</td></tr><tr><td><b>6. Fe + CuSO₄</b><br><button class="b alt" data-go="fecu" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Dự đoán màu dung dịch và màu lớp chất bám trên đinh; chạy mô phỏng, ghi số liệu ở ba thời điểm.</td><td>Làm thí nghiệm thật (đinh sắt và dung dịch CuSO₄) hoặc xem video, so màu với mô phỏng: dung dịch xanh lam nhạt dần, đồng màu đỏ nâu bám trên đinh.<br><a class="vlink" href="#" data-v="v-fecu">▶ Đinh sắt trong dung dịch CuSO₄ (tua nhanh 100 lần)</a></td><td>Dự đoán hiện tượng khi nhúng dây đồng vào dung dịch AgNO₃, xem video “cây bạc” để kiểm tra, rồi viết quá trình oxi hóa và quá trình khử.<br><a class="vlink" href="#" data-v="v-agtree">▶ “Cây bạc”: dây đồng trong dung dịch AgNO₃ (tua nhanh)</a></td></tr><tr><td><b>7. Thăng bằng electron</b><br><button class="b alt" data-go="cane" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Lập phương trình các phản ứng được giao bằng phương pháp thăng bằng electron; ghi lại bước bị sai.</td><td>Xem video KMnO₄ bị khử bởi FeSO₄; xác định chất khử, chất oxi hóa, rồi cả nhóm lập phương trình phản ứng FeSO₄ + KMnO₄ + H₂SO₄ (có trong danh sách phản ứng).<br><a class="vlink" href="#" data-v="v-kmno4">▶ Dung dịch KMnO₄ bị khử bởi FeSO₄</a></td><td>Làm bài Săn lỗi AI: tìm và sửa lỗi trong lời giải mẫu; tự ra một phương trình, nộp lời giải để giáo viên kiểm chứng bằng trợ lý ChemCheck 10.</td></tr></tbody></table></div>
+    <div style="overflow-x:auto"><table class="t ctab"><thead><tr><th style="min-width:120px">Mô phỏng</th><th>Pha 1 · Trước giờ học</th><th>Pha 2 · Trên lớp</th><th>Pha 3 · Sau giờ học</th></tr></thead><tbody><tr class="chrow"><td colspan="4">Chương 1. Cấu tạo nguyên tử <span class="note">· <span class="st-rev">bổ sung sau thực nghiệm: dùng ôn tập học kì, áp dụng đầy đủ từ năm học sau</span></span></td></tr><tr><td><b>8. Cấu tạo nguyên tử</b><br><button class="b alt" data-go="nt" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Ghi dự đoán ở ô “Dự đoán” rồi kiểm tra bằng mô phỏng; làm ít nhất 5 yêu cầu ở phần Thử thách (lắp nguyên tử, ion; viết cấu hình electron); xuất nhật kí nộp lên LMS.</td><td>Thảo luận các lỗi cả lớp mắc nhiều ở pha 1 (nhầm số khối với nguyên tử khối, nhầm số electron của ion). Các nhóm lắp mô hình nguyên tử bằng hạt xốp ba màu (proton, neutron, electron), đối chiếu với mô hình trên mô phỏng; tính nguyên tử khối trung bình của chlorine từ bảng đồng vị.</td><td>Giải 3 bài toán tổng số hạt (có trong phần Thử thách) và tự ra một bài tương tự; lắp nguyên tử trên mô phỏng để tự kiểm tra; nộp lời giải để giáo viên kiểm chứng bằng trợ lý ChemCheck 10.</td></tr><tr class="chrow"><td colspan="4">Chương 2. Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn <span class="note">· <span class="st-rev">bổ sung sau thực nghiệm: dùng ôn tập học kì, áp dụng đầy đủ từ năm học sau</span></span></td></tr><tr><td><b>9. Bảng tuần hoàn</b><br><button class="b alt" data-go="bth" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Trước khi tô màu bảng, dự đoán xu hướng bán kính, độ âm điện trong một chu kì và trong một nhóm; làm ít nhất 6 cặp so sánh (bấm “Cặp ngẫu nhiên”), ghi các cặp dự đoán sai.</td><td>Xem video lithium, sodium, potassium tác dụng với nước, đối chiếu với phần vĩ mô: phản ứng mạnh dần từ Li đến K. Giải thích bằng bán kính nguyên tử và lực hút của hạt nhân với electron lớp ngoài cùng.<br><a class="vlink" href="#" data-v="v-alkali">▶ Kim loại nhóm IA tác dụng với nước</a></td><td>Sắp xếp Na, Mg, Al, K theo tính kim loại tăng dần; so sánh tính acid của H₂SiO₃, H₃PO₄, H₂SO₄, HClO₄ (chế độ “Oxide, hydroxide chu kì 3”); nộp lời giải để giáo viên kiểm chứng bằng trợ lý ChemCheck 10.</td></tr><tr class="chrow"><td colspan="4">Chương 3. Liên kết hóa học <span class="note">· <span class="st-ok">đã dùng trong đợt thực nghiệm học kì I</span></span></td></tr><tr><td><b>1. Liên kết ion</b><br><button class="b alt" data-go="ion" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Ghi dự đoán số electron nhường, nhận và công thức hợp chất; chạy chế độ vi mô với ít nhất hai cặp chất; đọc các bước hình thành liên kết qua cấu hình electron; xuất nhật kí nộp lên LMS.</td><td>Làm hoặc xem thí nghiệm thật, đối chiếu màu ngọn lửa, khói trắng với chế độ vĩ mô; giải thích hiện tượng ở cấp độ hạt.<br><a class="vlink" href="#" data-v="v-nacl">▶ Sodium cháy trong khí chlorine</a><a class="vlink" href="#" data-v="v-likcl">▶ Lithium, sodium, potassium cháy trong khí chlorine</a><a class="vlink" href="#" data-v="v-mg">▶ Magnesium cháy trong không khí</a></td><td>Tự viết sự hình thành liên kết ion trong K₂O, MgCl₂, CaF₂ bằng cấu hình electron, rồi chạy mô phỏng với từng cặp chất để tự kiểm tra.</td></tr><tr><td><b>2. Độ âm điện</b><br><button class="b alt" data-go="dam" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Dự đoán loại liên kết của ít nhất 5 cặp nguyên tố trước khi bấm “Kiểm tra”; ghi các cặp dự đoán sai.</td><td>Thảo luận các cặp cả lớp dự đoán sai nhiều nhất ở pha 1; đối chiếu với chất thật: NaCl là chất rắn màu trắng, khó nóng chảy; HCl là chất khí không màu.</td><td>Sắp xếp các liên kết trong NaCl, HF, H₂O, NH₃, CH₄ theo độ phân cực tăng dần và giải thích bằng hiệu độ âm điện.</td></tr><tr><td><b>3. Liên kết hydrogen</b><br><button class="b alt" data-go="lkh" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Dự đoán thể của H₂O và H₂S ở 25 °C rồi kéo thanh nhiệt độ để kiểm tra; quan sát khung biểu diễn liên kết hydrogen.</td><td>Đối chiếu với thực tế: ở nhiệt độ phòng nước là chất lỏng, H₂S là chất khí. Từng nhóm vẽ liên kết hydrogen giữa các phân tử nước theo khung δ+, δ- và trình bày trước lớp.</td><td>Vẽ liên kết hydrogen giữa một phân tử H₂O và một phân tử NH₃; giải thích vì sao ethanol sôi ở nhiệt độ cao hơn nhiều so với dimethyl ether.</td></tr><tr><td><b>4. Nhiệt độ sôi</b><br><button class="b alt" data-go="soi" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Dự đoán nhiệt độ sôi của HF, H₂O, NH₃ theo xu hướng các chất cùng nhóm trước khi bật điểm của chúng.</td><td>So sánh dự đoán với số liệu thật trên biểu đồ; thảo luận vì sao HF, H₂O, NH₃ có nhiệt độ sôi cao bất thường.</td><td>Giải thích vì sao dãy CH₄, SiH₄, GeH₄, SnH₄ không có điểm bất thường như dãy của các nhóm VA, VIA, VIIA.</td></tr><tr class="chrow"><td colspan="4">Chương 4. Phản ứng oxi hóa - khử <span class="note">· <span class="st-ok">đã dùng trong đợt thực nghiệm học kì I</span></span></td></tr><tr><td><b>5. Số oxi hóa</b><br><button class="b alt" data-go="soh" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Xác định số oxi hóa của các chất được giao; ghi lại những chất làm sai và quy tắc đã dùng nhầm.</td><td>Đối chiếu với thí nghiệm thật: Mn có số oxi hóa +7 trong KMnO₄ (dung dịch màu tím) bị khử thành Mn²⁺ (gần như không màu).<br><a class="vlink" href="#" data-v="v-kmno4">▶ Dung dịch KMnO₄ bị khử bởi FeSO₄</a></td><td>Bấm “Chất ngẫu nhiên” làm thêm 10 chất, đạt từ 8 chất đúng trở lên; nộp nhật kí lên LMS.</td></tr><tr><td><b>6. Fe + CuSO₄</b><br><button class="b alt" data-go="fecu" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Dự đoán màu dung dịch và màu lớp chất bám trên đinh; chạy mô phỏng, ghi số liệu ở ba thời điểm.</td><td>Làm thí nghiệm thật (đinh sắt và dung dịch CuSO₄) hoặc xem video, so màu với mô phỏng: dung dịch xanh lam nhạt dần, đồng màu đỏ nâu bám trên đinh.<br><a class="vlink" href="#" data-v="v-fecu">▶ Đinh sắt trong dung dịch CuSO₄ (tua nhanh 100 lần)</a></td><td>Dự đoán hiện tượng khi nhúng dây đồng vào dung dịch AgNO₃, xem video “cây bạc” để kiểm tra, rồi viết quá trình oxi hóa và quá trình khử.<br><a class="vlink" href="#" data-v="v-agtree">▶ “Cây bạc”: dây đồng trong dung dịch AgNO₃ (tua nhanh)</a></td></tr><tr><td><b>7. Thăng bằng electron</b><br><button class="b alt" data-go="cane" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Lập phương trình các phản ứng được giao bằng phương pháp thăng bằng electron; ghi lại bước bị sai.</td><td>Xem video KMnO₄ bị khử bởi FeSO₄; xác định chất khử, chất oxi hóa, rồi cả nhóm lập phương trình phản ứng FeSO₄ + KMnO₄ + H₂SO₄ (có trong danh sách phản ứng).<br><a class="vlink" href="#" data-v="v-kmno4">▶ Dung dịch KMnO₄ bị khử bởi FeSO₄</a></td><td>Làm bài Săn lỗi AI: tìm và sửa lỗi trong lời giải mẫu; tự ra một phương trình, nộp lời giải để giáo viên kiểm chứng bằng trợ lý ChemCheck 10.</td></tr><tr class="chrow"><td colspan="4">Chương 5. Năng lượng hóa học <span class="note">· <span class="st-next">bổ sung sau thực nghiệm: áp dụng khi dạy ở học kì II</span></span></td></tr><tr><td><b>10. Enthalpy</b><br><button class="b alt" data-go="en" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Với ít nhất 5 phản ứng: dự đoán tỏa nhiệt hay thu nhiệt, tính ΔrH theo enthalpy tạo thành chuẩn, nhập kết quả rồi mới bấm “Tiến hành”; ghi các phản ứng dự đoán sai.</td><td>Làm thí nghiệm thật: cho vôi sống (CaO) vào nước, đo nhiệt độ (tỏa nhiệt). Xem video Ba(OH)₂·8H₂O với NH₄Cl làm cốc đóng băng dính vào miếng gỗ (thu nhiệt). Đối chiếu với nhiệt kế và giản đồ năng lượng trong mô phỏng.<br><a class="vlink" href="#" data-v="v-endo">▶ Phản ứng thu nhiệt làm đóng băng nước dưới đáy cốc</a></td><td>Tính nhiệt lượng cần cung cấp để nung 1 tấn đá vôi (CaCO₃) và giải thích vì sao lò nung vôi phải được cấp nhiệt liên tục; nộp lời giải để giáo viên kiểm chứng bằng trợ lý ChemCheck 10.</td></tr><tr class="chrow"><td colspan="4">Chương 6. Tốc độ phản ứng hóa học <span class="note">· <span class="st-next">bổ sung sau thực nghiệm: áp dụng khi dạy ở học kì II</span></span></td></tr><tr><td><b>11. Tốc độ phản ứng</b><br><button class="b alt" data-go="td" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Với mỗi yếu tố (nồng độ, nhiệt độ, diện tích bề mặt, chất xúc tác): dự đoán bình nào thu khí nhanh hơn, chạy mô phỏng, ghi số liệu thể tích khí ở 30 s và 60 s, tính tốc độ trung bình.</td><td>Các nhóm làm thí nghiệm thật: đá vôi dạng viên và dạng bột với dung dịch HCl loãng; dung dịch H₂O₂ có và không có MnO₂ (thử khí bằng tàn đóm). Đối chiếu với video và với đồ thị trên mô phỏng.<br><a class="vlink" href="#" data-v="v-caco3">▶ Đá vôi dạng viên và dạng bột với HCl</a><a class="vlink" href="#" data-v="v-mno2">▶ H₂O₂ phân hủy khi có MnO₂</a></td><td>Vận dụng hệ số nhiệt độ Van't Hoff: tính tốc độ tăng bao nhiêu lần khi tăng từ 25 °C lên 55 °C (γ = 2) rồi kiểm tra trên mô phỏng; giải thích vì sao bảo quản thực phẩm trong tủ lạnh, vì sao than đá được nghiền thành bột trước khi đốt.</td></tr><tr class="chrow"><td colspan="4">Chương 7. Nguyên tố nhóm halogen <span class="note">· <span class="st-next">bổ sung sau thực nghiệm: áp dụng khi dạy ở học kì II</span></span></td></tr><tr><td><b>12. Halogen</b><br><button class="b alt" data-go="hal" style="margin-top:4px;padding:4px 10px;font-size:12.5px">Mở</button></td><td>Dự đoán ống nào có phản ứng khi nhỏ nước chlorine, nước bromine, dung dịch iodine vào dung dịch NaCl, NaBr, NaI; dự đoán màu kết tủa của AgNO₃ với từng muối; chạy mô phỏng và ghi các dự đoán sai.</td><td>Các nhóm làm thí nghiệm thật nhận biết ion halide bằng dung dịch AgNO₃ (lượng nhỏ, đeo găng). Phản ứng của nước chlorine, nước bromine do giáo viên biểu diễn trong tủ hút hoặc xem video. Đối chiếu màu với mô phỏng.<br><a class="vlink" href="#" data-v="v-halact">▶ Halogen đẩy halogen ra khỏi dung dịch muối</a><a class="vlink" href="#" data-v="v-agx">▶ Nhận biết ion halide bằng AgNO₃</a></td><td>Trình bày cách nhận biết 4 lọ mất nhãn NaF, NaCl, NaBr, NaI; viết quá trình oxi hóa, quá trình khử để chứng minh tính oxi hóa giảm dần từ Cl₂ đến I₂; nộp lời giải để giáo viên kiểm chứng bằng trợ lý ChemCheck 10.</td></tr></tbody></table></div>
   </div>
+</section>
+
+<!-- ===== 8, 9. CHƯƠNG 1, 2 ===== -->
+<section class="sim" id="s-nt">
+  <div class="phases"><div class="ph p1"><span class="pl">Pha 1 · Trước giờ học</span><p>Ghi dự đoán ở ô “Dự đoán” rồi kiểm tra bằng mô phỏng; làm ít nhất 5 yêu cầu ở phần Thử thách (lắp nguyên tử, ion; viết cấu hình electron); xuất nhật kí nộp lên LMS.</p></div><div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span><p>Thảo luận các lỗi cả lớp mắc nhiều ở pha 1 (nhầm số khối với nguyên tử khối, nhầm số electron của ion). Các nhóm lắp mô hình nguyên tử bằng hạt xốp ba màu (proton, neutron, electron), đối chiếu với mô hình trên mô phỏng; tính nguyên tử khối trung bình của chlorine từ bảng đồng vị.</p></div><div class="ph p3"><span class="pl">Pha 3 · Sau giờ học</span><p>Giải 3 bài toán tổng số hạt (có trong phần Thử thách) và tự ra một bài tương tự; lắp nguyên tử trên mô phỏng để tự kiểm tra; nộp lời giải để giáo viên kiểm chứng bằng trợ lý ChemCheck 10.</p></div></div>
+  <div class="card">
+    <h2>Mô phỏng 8. Cấu tạo nguyên tử: hạt nhân, vỏ electron và cấu hình electron</h2>
+    <p class="hint">Chương 1 (Bài 1-3). Thêm, bớt proton, neutron, electron. Phần mềm cho biết nguyên tố, số khối, điện tích, kí hiệu nguyên tử, cấu hình electron và đồng vị có trong tự nhiên.</p>
+    <div class="row">
+      <div class="cnt"><span class="pdot" style="background:#dc2626"></span>Proton<button data-nt="p" data-d="-1">-</button><b id="nt-p">11</b><button data-nt="p" data-d="1">+</button></div>
+      <div class="cnt"><span class="pdot" style="background:#94a3b8"></span>Neutron<button data-nt="n" data-d="-1">-</button><b id="nt-n">12</b><button data-nt="n" data-d="1">+</button></div>
+      <div class="cnt"><span class="pdot" style="background:#2563eb"></span>Electron<button data-nt="e" data-d="-1">-</button><b id="nt-e">11</b><button data-nt="e" data-d="1">+</button></div>
+      <button class="b alt" id="nt-neu">Cho e = p (nguyên tử trung hòa)</button>
+    </div>
+    <div class="poe" style="margin-top:10px"><b>Dự đoán:</b> thêm 1 neutron vào hạt nhân thì
+      <select id="nt-pq"><option value="">- chọn -</option><option value="0">nguyên tố không đổi, số khối tăng 1</option><option value="1">biến thành nguyên tố khác</option><option value="2">nguyên tử mang điện tích +1</option></select>
+      <button class="b alt" id="nt-pchk" style="padding:5px 10px">Thêm 1 neutron để kiểm tra</button> <span id="nt-pres"></span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><canvas id="nt-cv" width="560" height="440"></canvas><p class="note" style="margin:6px 0 0">Hình không theo tỉ lệ: thực tế đường kính hạt nhân nhỏ hơn đường kính nguyên tử khoảng 10 000 đến 100 000 lần. Chấm đỏ: proton, chấm xám: neutron, chấm xanh: electron.</p></div>
+    <div class="card">
+      <div id="nt-id"></div>
+      <div id="nt-cf" style="margin-top:10px"></div>
+      <div id="nt-iso" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="card"><h3>Thử thách: lắp đúng nguyên tử, ion theo yêu cầu</h3>
+    <div class="row"><span id="nt-task" style="font-size:16px"></span></div>
+    <div class="row" style="margin-top:8px"><button class="b" id="nt-chk">Kiểm tra</button><button class="b alt" id="nt-next">Yêu cầu khác</button><span id="nt-cnt" class="note"></span></div>
+    <p id="nt-tres" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+<section class="sim" id="s-bth">
+  <div class="phases"><div class="ph p1"><span class="pl">Pha 1 · Trước giờ học</span><p>Trước khi tô màu bảng, dự đoán xu hướng bán kính, độ âm điện trong một chu kì và trong một nhóm; làm ít nhất 6 cặp so sánh (bấm “Cặp ngẫu nhiên”), ghi các cặp dự đoán sai.</p></div><div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span><p>Xem video lithium, sodium, potassium tác dụng với nước, đối chiếu với phần vĩ mô: phản ứng mạnh dần từ Li đến K. Giải thích bằng bán kính nguyên tử và lực hút của hạt nhân với electron lớp ngoài cùng.<br><a class="vlink" href="#" data-v="v-alkali">▶ Kim loại nhóm IA tác dụng với nước</a></p></div><div class="ph p3"><span class="pl">Pha 3 · Sau giờ học</span><p>Sắp xếp Na, Mg, Al, K theo tính kim loại tăng dần; so sánh tính acid của H₂SiO₃, H₃PO₄, H₂SO₄, HClO₄ (chế độ “Oxide, hydroxide chu kì 3”); nộp lời giải để giáo viên kiểm chứng bằng trợ lý ChemCheck 10.</p></div></div>
+  <div class="card">
+    <h2>Mô phỏng 9. Xu hướng biến đổi tính chất trong bảng tuần hoàn</h2>
+    <p class="hint">Chương 2 (Bài 5-8). Bảng 20 nguyên tố đầu, dạng 8 nhóm A. Chọn tính chất để tô bảng; chọn hai nguyên tố để dự đoán rồi kiểm tra.</p>
+    <div class="row">
+      <label>Tô bảng theo <select id="bt-prop"><option value="r">Bán kính nguyên tử</option><option value="en">Độ âm điện</option><option value="km">Kim loại, phi kim, khí hiếm</option><option value="ox">Oxide, hydroxide chu kì 3</option></select></label>
+      <label><input type="checkbox" id="bt-arrow" checked> Hiện mũi tên xu hướng</label>
+    </div>
+  </div>
+  <div class="card"><canvas id="bt-cv" width="960" height="450"></canvas><p class="note" id="bt-src" style="margin:6px 0 0"></p></div>
+  <div class="grid2">
+    <div class="card"><h3>So sánh hai nguyên tố</h3>
+      <div class="row"><label>So sánh <select id="bt-cp"><option value="r">bán kính nguyên tử</option><option value="en">độ âm điện</option><option value="km">tính kim loại</option></select></label></div>
+      <div class="row" style="margin-top:8px"><label>A <select id="bt-a"></select></label><label>B <select id="bt-b"></select></label><button class="b alt" id="bt-rnd">Cặp ngẫu nhiên</button></div>
+      <div class="poe" style="margin-top:10px"><b>Dự đoán:</b> nguyên tố có <span id="bt-qp">bán kính lớn hơn</span> là
+        <label><input type="radio" name="bt-p" value="a"> <span id="bt-la">A</span></label>
+        <label><input type="radio" name="bt-p" value="b"> <span id="bt-lb">B</span></label>
+        <button class="b" id="bt-go" style="padding:6px 12px;margin-left:6px">Kiểm tra</button></div>
+      <p id="bt-res" style="margin:10px 0 0"></p>
+    </div>
+    <div class="card"><h3>Vĩ mô: kim loại nhóm IA tác dụng với nước</h3><canvas id="bt-mv" width="480" height="292"></canvas>
+      <div class="row" style="margin-top:8px"><button class="b" id="bt-drop">Thả Li, Na, K vào nước</button><button class="b alt" id="bt-mreset">Đặt lại</button></div>
+      <p class="note" style="margin:6px 0 0">Nước có vài giọt phenolphthalein: chỗ tạo thành base chuyển màu hồng. Li phản ứng êm, sủi bọt chậm; Na nóng chảy thành giọt tròn chạy trên mặt nước; K phản ứng mãnh liệt, bốc cháy với ngọn lửa màu tím nhạt.</p></div>
+  </div>
+  <div class="card vreal"><h3>Đối chiếu với thí nghiệm thật</h3><p class="hint">Xem video và so với phần vĩ mô: mức độ phản ứng của Li, Na, K với nước, màu hồng của phenolphthalein, ngọn lửa của K. Bấm vào ảnh để phát video (cần kết nối mạng).</p><div class="vgrid"><div class="vcard" id="v-alkali"><div class="vthumb" data-id="jI__JY7pqOM" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/jI__JY7pqOM/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div><div class="vbody"><b>Lithium, sodium, potassium tác dụng với nước</b><p>Đối chiếu với phần vĩ mô: Li sủi bọt êm, Na chạy nhanh trên mặt nước, K bốc cháy với ngọn lửa tím nhạt; phenolphthalein hóa hồng do tạo base. Phản ứng mạnh dần từ Li đến K: tính kim loại tăng trong nhóm IA.</p><p class="note">Video YouTube của kênh Scott Milam · <a href="https://www.youtube.com/watch?v=jI__JY7pqOM" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div></div></div>
 </section>
 
 <section class="sim" id="s-ion">
@@ -426,6 +523,70 @@ nav button.home{font-weight:700}
   <div class="card vreal"><h3>Thí nghiệm thật: KMnO₄ bị khử bởi FeSO₄</h3><p class="hint">Dùng ở pha 2 cho MP5 và MP7: quan sát sự mất màu của dung dịch KMnO₄, xác định chất khử, chất oxi hóa rồi lập phương trình. Bấm vào ảnh để phát video (cần kết nối mạng).</p><div class="vgrid"><div class="vcard" id="v-kmno4"><div class="vthumb" data-id="84fUlwbzKxY" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/84fUlwbzKxY/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div><div class="vbody"><b>Dung dịch KMnO₄ bị khử bởi FeSO₄</b><p>Dung dịch KMnO₄ màu tím mất màu khi thêm từ từ chất khử FeSO₄: Mn⁺⁷ bị khử thành Mn⁺², Fe⁺² bị oxi hóa thành Fe⁺³. Sau khi xem, lập phương trình FeSO₄ + KMnO₄ + H₂SO₄ ở danh sách phản ứng phía trên.</p><p class="note">Video YouTube của kênh Ling Lee · <a href="https://www.youtube.com/watch?v=84fUlwbzKxY" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div></div></div>
 </section>
 
+<!-- ===== 10, 11, 12. CHƯƠNG 5, 6, 7 ===== -->
+<section class="sim" id="s-en">
+  <div class="phases"><div class="ph p1"><span class="pl">Pha 1 · Trước giờ học</span><p>Với ít nhất 5 phản ứng: dự đoán tỏa nhiệt hay thu nhiệt, tính ΔrH theo enthalpy tạo thành chuẩn, nhập kết quả rồi mới bấm “Tiến hành”; ghi các phản ứng dự đoán sai.</p></div><div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span><p>Làm thí nghiệm thật: cho vôi sống (CaO) vào nước, đo nhiệt độ (tỏa nhiệt). Xem video Ba(OH)₂·8H₂O với NH₄Cl làm cốc đóng băng dính vào miếng gỗ (thu nhiệt). Đối chiếu với nhiệt kế và giản đồ năng lượng trong mô phỏng.<br><a class="vlink" href="#" data-v="v-endo">▶ Phản ứng thu nhiệt làm đóng băng nước dưới đáy cốc</a></p></div><div class="ph p3"><span class="pl">Pha 3 · Sau giờ học</span><p>Tính nhiệt lượng cần cung cấp để nung 1 tấn đá vôi (CaCO₃) và giải thích vì sao lò nung vôi phải được cấp nhiệt liên tục; nộp lời giải để giáo viên kiểm chứng bằng trợ lý ChemCheck 10.</p></div></div>
+  <div class="card">
+    <h2>Mô phỏng 10. Biến thiên enthalpy của phản ứng</h2>
+    <p class="hint">Chương 5 (Bài 17). Chọn phản ứng, dự đoán, tính ΔrH theo enthalpy tạo thành chuẩn rồi bấm “Tiến hành” để xem hiện tượng và giản đồ năng lượng.</p>
+    <div class="row">
+      <label>Phản ứng <select id="en-r"></select></label>
+    </div>
+    <div class="eq" id="en-eq"></div>
+    <div class="poe"><b>Dự đoán:</b> phản ứng này
+      <label><input type="radio" name="en-p" value="-1"> tỏa nhiệt (ΔrH &lt; 0)</label>
+      <label><input type="radio" name="en-p" value="1"> thu nhiệt (ΔrH &gt; 0)</label></div>
+    <div class="row" style="margin-top:10px"><button class="b" id="en-go">Tiến hành</button><button class="b alt" id="en-stop" style="display:none">Ngừng đun nóng</button><button class="b alt" id="en-reset">Đặt lại</button></div>
+  </div>
+  <div class="card"><canvas id="en-cv" width="960" height="420"></canvas><p class="note" id="en-note" style="margin:6px 0 0"></p></div>
+  <div class="card"><h3>Tính ΔrH theo enthalpy tạo thành chuẩn</h3>
+    <div id="en-tab"></div>
+    <p style="margin:8px 0 0">Công thức: Δ<sub>r</sub>H°<sub>298</sub> = Σ Δ<sub>f</sub>H°<sub>298</sub>(sản phẩm) - Σ Δ<sub>f</sub>H°<sub>298</sub>(chất đầu)</p>
+    <div class="row" style="margin-top:8px"><label>Em tính được Δ<sub>r</sub>H°<sub>298</sub> = <input type="text" id="en-in" style="width:110px"> kJ</label><button class="b green" id="en-chk">Kiểm tra lời giải</button></div>
+    <div id="en-sol" style="margin-top:8px"></div>
+  </div>
+  <div class="card vreal"><h3>Đối chiếu với thí nghiệm thật</h3><p class="hint">Chọn phản ứng Ba(OH)₂·8H₂O + NH₄Cl trong danh sách, bấm “Tiến hành”, rồi xem video để so: nhiệt độ hạ xuống dưới 0 °C, lớp nước dưới đáy cốc đóng băng làm cốc dính vào miếng gỗ. Bấm vào ảnh để phát video (cần kết nối mạng).</p><div class="vgrid"><div class="vcard" id="v-endo"><div class="vthumb" data-id="peTn2Y5zVyM" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/peTn2Y5zVyM/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div><div class="vbody"><b>Phản ứng thu nhiệt làm đóng băng nước dưới đáy cốc</b><p>Trộn Ba(OH)₂·8H₂O với NH₄Cl trong cốc đặt trên miếng gỗ có ít nước: hỗn hợp lạnh dưới 0 °C, nước đóng băng làm cốc dính vào miếng gỗ. So với nhiệt kế và giản đồ năng lượng trong mô phỏng (ΔrH &gt; 0).</p><p class="note">Video YouTube của kênh BAMChem · <a href="https://www.youtube.com/watch?v=peTn2Y5zVyM" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div></div></div>
+</section>
+
+<section class="sim" id="s-td">
+  <div class="phases"><div class="ph p1"><span class="pl">Pha 1 · Trước giờ học</span><p>Với mỗi yếu tố (nồng độ, nhiệt độ, diện tích bề mặt, chất xúc tác): dự đoán bình nào thu khí nhanh hơn, chạy mô phỏng, ghi số liệu thể tích khí ở 30 s và 60 s, tính tốc độ trung bình.</p></div><div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span><p>Các nhóm làm thí nghiệm thật: đá vôi dạng viên và dạng bột với dung dịch HCl loãng; dung dịch H₂O₂ có và không có MnO₂ (thử khí bằng tàn đóm). Đối chiếu với video và với đồ thị trên mô phỏng.<br><a class="vlink" href="#" data-v="v-caco3">▶ Đá vôi dạng viên và dạng bột với HCl</a><a class="vlink" href="#" data-v="v-mno2">▶ H₂O₂ phân hủy khi có MnO₂</a></p></div><div class="ph p3"><span class="pl">Pha 3 · Sau giờ học</span><p>Vận dụng hệ số nhiệt độ Van't Hoff: tính tốc độ tăng bao nhiêu lần khi tăng từ 25 °C lên 55 °C (γ = 2) rồi kiểm tra trên mô phỏng; giải thích vì sao bảo quản thực phẩm trong tủ lạnh, vì sao than đá được nghiền thành bột trước khi đốt.</p></div></div>
+  <div class="card">
+    <h2>Mô phỏng 11. Các yếu tố ảnh hưởng đến tốc độ phản ứng</h2>
+    <p class="hint">Chương 6 (Bài 19). Hai bình A và B chỉ nên khác nhau một yếu tố. Khí sinh ra được thu vào xi lanh; đồ thị cho biết thể tích khí theo thời gian.</p>
+    <div class="row">
+      <label>Yếu tố khảo sát <select id="td-f"><option value="c">Nồng độ</option><option value="t">Nhiệt độ</option><option value="s">Diện tích bề mặt</option><option value="x">Chất xúc tác</option></select></label>
+      <label>Tốc độ chạy <input id="td-v" type="range" min="1" max="5" value="3"></label>
+    </div>
+    <div style="overflow-x:auto;margin-top:8px"><table class="t" id="td-set" style="max-width:640px"><thead><tr><th style="text-align:left">Điều kiện</th><th style="color:#1d4ed8">Bình A</th><th style="color:#c2410c">Bình B</th></tr></thead><tbody></tbody></table></div>
+    <p id="td-fair" class="note" style="margin:6px 0 0"></p>
+    <div class="poe" style="margin-top:8px"><b>Dự đoán:</b> bình thu khí nhanh hơn là
+      <label><input type="radio" name="td-p" value="A"> A</label> <label><input type="radio" name="td-p" value="B"> B</label> <label><input type="radio" name="td-p" value="="> như nhau</label></div>
+    <div class="row" style="margin-top:10px"><button class="b" id="td-go">Bắt đầu</button><button class="b alt" id="td-reset">Đặt lại</button><button class="b green" id="td-rec">Ghi số liệu</button></div>
+  </div>
+  <div class="card"><canvas id="td-cv" width="960" height="440"></canvas><div class="kv" id="td-kv" style="margin-top:10px"></div></div>
+  <div class="card"><h3>Số liệu đã ghi</h3>
+    <table class="t" id="td-tab"><thead><tr><th>Thời điểm (s)</th><th>V khí bình A (mL)</th><th>V khí bình B (mL)</th><th>Tốc độ trung bình A (mL/s)</th><th>Tốc độ trung bình B (mL/s)</th></tr></thead><tbody></tbody></table>
+    <p class="note" style="margin:6px 0 0">Tốc độ trung bình từ lúc bắt đầu đến thời điểm t: v = V/t. Thể tích khí đo ở điều kiện chuẩn (25 °C, 1 bar): 1 mol khí chiếm 24,79 L.</p></div>
+  <div class="card vreal"><h3>Đối chiếu với thí nghiệm thật</h3><p class="hint">Hai video dùng ở pha 2. So mức độ sủi bọt của đá vôi viên và bột, của H₂O₂ khi có và không có MnO₂ với hai bình trên mô phỏng. Bấm vào ảnh để phát video (cần kết nối mạng).</p><div class="vgrid"><div class="vcard" id="v-caco3"><div class="vthumb" data-id="gtD9TL_ZYoY" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/gtD9TL_ZYoY/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div><div class="vbody"><b>Đá vôi dạng viên và dạng bột với dung dịch HCl</b><p>Cùng khối lượng đá vôi, dạng bột sủi bọt mạnh hơn và hết nhanh hơn dạng viên: diện tích bề mặt tiếp xúc lớn hơn thì tốc độ phản ứng lớn hơn. So với bình A, bình B ở chế độ “Diện tích bề mặt”.</p><p class="note">Video YouTube của kênh Caroline Osborne · <a href="https://www.youtube.com/watch?v=gtD9TL_ZYoY" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div><div class="vcard" id="v-mno2"><div class="vthumb" data-id="yAZRR8eShR8" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/yAZRR8eShR8/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div><div class="vbody"><b>H₂O₂ phân hủy khi có MnO₂</b><p>Không có MnO₂, dung dịch H₂O₂ gần như không sủi bọt; thêm MnO₂ (bột màu đen), khí O₂ thoát ra mạnh. MnO₂ là chất xúc tác, không bị tiêu hao sau phản ứng. So với chế độ “Chất xúc tác”.</p><p class="note">Video YouTube của kênh Lab Hamster · <a href="https://www.youtube.com/watch?v=yAZRR8eShR8" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div></div></div>
+</section>
+
+<section class="sim" id="s-hal">
+  <div class="phases"><div class="ph p1"><span class="pl">Pha 1 · Trước giờ học</span><p>Dự đoán ống nào có phản ứng khi nhỏ nước chlorine, nước bromine, dung dịch iodine vào dung dịch NaCl, NaBr, NaI; dự đoán màu kết tủa của AgNO₃ với từng muối; chạy mô phỏng và ghi các dự đoán sai.</p></div><div class="ph p2"><span class="pl">Pha 2 · Trên lớp</span><p>Các nhóm làm thí nghiệm thật nhận biết ion halide bằng dung dịch AgNO₃ (lượng nhỏ, đeo găng). Phản ứng của nước chlorine, nước bromine do giáo viên biểu diễn trong tủ hút hoặc xem video. Đối chiếu màu với mô phỏng.<br><a class="vlink" href="#" data-v="v-halact">▶ Halogen đẩy halogen ra khỏi dung dịch muối</a><a class="vlink" href="#" data-v="v-agx">▶ Nhận biết ion halide bằng AgNO₃</a></p></div><div class="ph p3"><span class="pl">Pha 3 · Sau giờ học</span><p>Trình bày cách nhận biết 4 lọ mất nhãn NaF, NaCl, NaBr, NaI; viết quá trình oxi hóa, quá trình khử để chứng minh tính oxi hóa giảm dần từ Cl₂ đến I₂; nộp lời giải để giáo viên kiểm chứng bằng trợ lý ChemCheck 10.</p></div></div>
+  <div class="card">
+    <h2>Mô phỏng 12. Halogen: tính oxi hóa và nhận biết ion halide</h2>
+    <p class="hint">Chương 7 (Bài 21-22). Chọn thí nghiệm, ghi dự đoán cho từng ống rồi bấm “Nhỏ thuốc thử”.</p>
+    <div class="row">
+      <label>Thí nghiệm <select id="hl-m"><option value="d">1. Halogen tác dụng với dung dịch muối halide</option><option value="a">2. Nhận biết ion halide bằng AgNO₃</option></select></label>
+      <label id="hl-rl">Thuốc thử <select id="hl-r"><option value="Cl">Nước chlorine (Cl₂)</option><option value="Br">Nước bromine (Br₂)</option><option value="I">Dung dịch iodine (I₂)</option></select></label>
+    </div>
+    <div class="poe" style="margin-top:10px" id="hl-pred"></div>
+    <div class="row" style="margin-top:10px"><button class="b" id="hl-go">Nhỏ thuốc thử</button><button class="b alt" id="hl-st">Thêm hồ tinh bột</button><button class="b alt" id="hl-hx">Thêm hexane, lắc</button><button class="b alt" id="hl-reset">Đặt lại</button></div>
+  </div>
+  <div class="card"><canvas id="hl-cv" width="960" height="430"></canvas><div id="hl-res" style="margin-top:10px"></div>
+    <p class="note" id="hl-note" style="margin:6px 0 0"></p></div>
+  <div class="card vreal"><h3>Đối chiếu với thí nghiệm thật</h3><p class="hint">So màu dung dịch, màu lớp dung môi hữu cơ và màu kết tủa trong video với các ống nghiệm trên mô phỏng. Bấm vào ảnh để phát video (cần kết nối mạng).</p><div class="vgrid"><div class="vcard" id="v-halact"><div class="vthumb" data-id="1pfcoYnbeo0" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/1pfcoYnbeo0/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div><div class="vbody"><b>Halogen đẩy halogen ra khỏi dung dịch muối</b><p>Nhỏ nước chlorine, nước bromine vào dung dịch muối bromide, iodide; thêm dung môi hữu cơ để thấy rõ màu bromine (cam) và iodine (tím). Rút ra thứ tự tính oxi hóa Cl₂ &gt; Br₂ &gt; I₂.</p><p class="note">Video YouTube của kênh North Carolina School of Science and Mathematics · <a href="https://www.youtube.com/watch?v=1pfcoYnbeo0" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div><div class="vcard" id="v-agx"><div class="vthumb" data-id="7F4JhrBWdY4" title="Bấm để phát"><img loading="lazy" src="https://i.ytimg.com/vi/7F4JhrBWdY4/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off')"><span class="play">▶</span><span class="offmsg">Bấm để phát (cần kết nối mạng)</span></div><div class="vbody"><b>Nhận biết ion halide bằng AgNO₃</b><p>Nhỏ dung dịch AgNO₃ vào dung dịch chứa ion Cl⁻, Br⁻, I⁻: AgCl kết tủa trắng, AgBr kết tủa vàng nhạt, AgI kết tủa vàng. So với thí nghiệm 2 trên mô phỏng.</p><p class="note">Video YouTube của kênh FranklyChemistry · <a href="https://www.youtube.com/watch?v=7F4JhrBWdY4" target="_blank" rel="noopener">Mở trên YouTube</a></p></div></div></div></div>
+</section>
+
 <!-- ===== KIỂM TRA ===== -->
 <section class="sim" id="s-tn">
   <div class="phbar ph p2"><span class="pl">Pha 2 · Trên lớp</span>Đối chiếu mô phỏng với thí nghiệm thật. Video thí nghiệm thật được đặt ngay dưới mô phỏng tương ứng để học sinh so sánh trực tiếp.</div>
@@ -438,6 +599,13 @@ nav button.home{font-weight:700}
       <tr><td><b>Đinh sắt trong dung dịch CuSO₄</b></td><td>Các nhóm làm thí nghiệm thật, đối chiếu với video tua nhanh</td><td>MP6, ống nghiệm (vĩ mô) và bề mặt đinh sắt (vi mô)</td><td><a class="vlink" href="#fecu" data-v="v-fecu">▶ Mở mô phỏng và video</a></td></tr>
       <tr><td><b>KMnO₄ bị khử bởi FeSO₄</b></td><td>Giáo viên biểu diễn hoặc xem video</td><td>MP5 (số oxi hóa của Mn), MP7 (lập phương trình)</td><td><a class="vlink" href="#cane" data-v="v-kmno4">▶ Mở mô phỏng và video</a></td></tr>
       <tr><td><b>Dây đồng trong dung dịch AgNO₃</b></td><td>Xem video (nhiệm vụ pha 3)</td><td>MP6</td><td><a class="vlink" href="#fecu" data-v="v-agtree">▶ Mở mô phỏng và video</a></td></tr>
+          <tr><td><b>Lithium, sodium, potassium tác dụng với nước</b></td><td>Xem video (kim loại kiềm nguy hiểm)</td><td>MP9, phần vĩ mô</td><td><a class="vlink" href="#bth" data-v="v-alkali">▶ Mở mô phỏng và video</a></td></tr>
+      <tr><td><b>Hòa tan vôi sống (CaO) vào nước, đo nhiệt độ</b></td><td>Các nhóm làm thí nghiệm thật (lượng nhỏ, đeo kính)</td><td>MP10, phản ứng tôi vôi</td><td><a class="vlink" href="#en" data-go="en">▶ Mở mô phỏng</a></td></tr>
+      <tr><td><b>Ba(OH)₂·8H₂O với NH₄Cl làm đóng băng cốc</b></td><td>Giáo viên biểu diễn hoặc xem video</td><td>MP10, nhiệt kế và giản đồ năng lượng</td><td><a class="vlink" href="#en" data-v="v-endo">▶ Mở mô phỏng và video</a></td></tr>
+      <tr><td><b>Đá vôi dạng viên và dạng bột với dung dịch HCl</b></td><td>Các nhóm làm thí nghiệm thật, đối chiếu với video</td><td>MP11, chế độ “Diện tích bề mặt”</td><td><a class="vlink" href="#td" data-v="v-caco3">▶ Mở mô phỏng và video</a></td></tr>
+      <tr><td><b>H₂O₂ phân hủy khi có MnO₂</b></td><td>Các nhóm làm thí nghiệm thật, thử khí bằng tàn đóm</td><td>MP11, chế độ “Chất xúc tác”</td><td><a class="vlink" href="#td" data-v="v-mno2">▶ Mở mô phỏng và video</a></td></tr>
+      <tr><td><b>Nước chlorine, nước bromine với dung dịch muối halide</b></td><td>Giáo viên biểu diễn trong tủ hút hoặc xem video</td><td>MP12, thí nghiệm 1</td><td><a class="vlink" href="#hal" data-v="v-halact">▶ Mở mô phỏng và video</a></td></tr>
+      <tr><td><b>Nhận biết ion halide bằng AgNO₃</b></td><td>Các nhóm làm thí nghiệm thật (lượng nhỏ, đeo găng)</td><td>MP12, thí nghiệm 2</td><td><a class="vlink" href="#hal" data-v="v-agx">▶ Mở mô phỏng và video</a></td></tr>
     </tbody></table></div>
   </div>
 </section>
@@ -513,8 +681,8 @@ function fit(cv){const r=cv.getBoundingClientRect();return cv.width/r.width||1}
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 
 /* ---------- điều hướng ---------- */
-const TABS=["home","ion","dam","lkh","soi","soh","fecu","cane","tn","kt","log"];
-function show(t){if(!TABS.includes(t))t="home";$$("section.sim").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);if(t==="fecu")fe.draw();if(t==="lkh")lkh.run();if(t==="ion")ion.draw();if(t==="dam")dam.draw();if(t==="cane")ce.drawScale();}
+const TABS=["home","nt","bth","ion","dam","lkh","soi","soh","fecu","cane","en","td","hal","tn","kt","log"];
+function show(t){if(!TABS.includes(t))t="home";$$("section.sim").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);if(t==="fecu")fe.draw();if(t==="lkh")lkh.run();if(t==="ion")ion.draw();if(t==="dam")dam.draw();if(t==="cane")ce.drawScale();if(t==="nt")NT.start();if(t==="bth")BT.draw();if(t==="en")EN.draw();if(t==="td")TD.draw();if(t==="hal")HL.draw();}
 $$("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
 
 /* ---------- vẽ dụng cụ thủy tinh, ngọn lửa, khói như thật ---------- */
@@ -1411,6 +1579,713 @@ const kt=(()=>{
   }
   pick();intro(0);
   return {submit,start,intro};
+})();
+
+
+/* =====================================================================
+   8. CẤU TẠO NGUYÊN TỬ (Chương 1)
+   ===================================================================== */
+const EL20=[null,["H","Hydrogen"],["He","Helium"],["Li","Lithium"],["Be","Beryllium"],["B","Boron"],["C","Carbon"],["N","Nitrogen"],["O","Oxygen"],["F","Fluorine"],["Ne","Neon"],["Na","Sodium"],["Mg","Magnesium"],["Al","Aluminium"],["Si","Silicon"],["P","Phosphorus"],["S","Sulfur"],["Cl","Chlorine"],["Ar","Argon"],["K","Potassium"],["Ca","Calcium"]];
+function nucHTML(A,Z,sym,q){
+  const qs=q?((Math.abs(q)>1?Math.abs(q):"")+(q>0?"+":"-")):"";
+  return `<span class="nuc"><span class="ms"><span>${A}</span><span>${Z}</span></span><span class="sy">${sym}</span>${qs?`<sup>${qs}</sup>`:""}</span>`;
+}
+const NT=(()=>{
+  const ISO={1:[[1,99.9885],[2,0.0115]],2:[[3,0.0001],[4,99.9999]],3:[[6,7.59],[7,92.41]],4:[[9,100]],5:[[10,19.9],[11,80.1]],6:[[12,98.93],[13,1.07]],7:[[14,99.636],[15,0.364]],8:[[16,99.757],[17,0.038],[18,0.205]],9:[[19,100]],10:[[20,90.48],[21,0.27],[22,9.25]],11:[[23,100]],12:[[24,78.99],[25,10.00],[26,11.01]],13:[[27,100]],14:[[28,92.223],[29,4.685],[30,3.092]],15:[[31,100]],16:[[32,94.99],[33,0.75],[34,4.25],[36,0.01]],17:[[35,75.76],[37,24.24]],18:[[36,0.3365],[38,0.0629],[40,99.6036]],19:[[39,93.2581],[40,0.0117],[41,6.7302]],20:[[40,96.941],[42,0.647],[43,0.135],[44,2.086],[46,0.004],[48,0.187]]};
+  const TRACE={"1-3":"tritium: đồng vị phóng xạ, chỉ có vết trong tự nhiên","6-14":"carbon-14: đồng vị phóng xạ, có vết trong tự nhiên, dùng để xác định niên đại cổ vật"};
+  const SUBL=[["1s",2],["2s",2],["2p",6],["3s",2],["3p",6],["4s",2]];
+  const st={p:11,n:12,e:11};
+  const LIM={p:[1,20],n:[0,30],e:[0,20]};
+  const TASKS=[
+    {h:()=>"Lắp nguyên tử "+nucHTML(1,1,"H",0),p:1,n:0,e:1},
+    {h:()=>"Lắp nguyên tử deuterium "+nucHTML(2,1,"H",0),p:1,n:1,e:1},
+    {h:()=>"Lắp nguyên tử "+nucHTML(12,6,"C",0),p:6,n:6,e:6},
+    {h:()=>"Lắp nguyên tử "+nucHTML(14,7,"N",0),p:7,n:7,e:7},
+    {h:()=>"Lắp ion "+nucHTML(19,9,"F",-1),p:9,n:10,e:10},
+    {h:()=>"Lắp ion "+nucHTML(23,11,"Na",1),p:11,n:12,e:10},
+    {h:()=>"Lắp ion "+nucHTML(24,12,"Mg",2),p:12,n:12,e:10},
+    {h:()=>"Lắp ion "+nucHTML(27,13,"Al",3),p:13,n:14,e:10},
+    {h:()=>"Lắp ion "+nucHTML(32,16,"S",-2),p:16,n:16,e:18},
+    {h:()=>"Lắp ion "+nucHTML(35,17,"Cl",-1),p:17,n:18,e:18},
+    {h:()=>"Lắp nguyên tử "+nucHTML(37,17,"Cl",0),p:17,n:20,e:17},
+    {h:()=>"Lắp ion "+nucHTML(39,19,"K",1),p:19,n:20,e:18},
+    {h:()=>"Lắp ion "+nucHTML(40,20,"Ca",2),p:20,n:20,e:18},
+    {h:()=>"<b>Bài toán:</b> nguyên tử X có tổng số hạt là 34, trong đó số hạt mang điện nhiều hơn số hạt không mang điện là 10. Lắp nguyên tử X.",p:11,n:12,e:11,bt:1},
+    {h:()=>"<b>Bài toán:</b> nguyên tử Y có tổng số hạt là 52 và số neutron nhiều hơn số proton là 1. Lắp nguyên tử Y.",p:17,n:18,e:17,bt:1},
+    {h:()=>"<b>Bài toán:</b> ion M²⁺ có 10 electron và số khối của M là 24. Lắp ion M²⁺.",p:12,n:12,e:10,bt:1},
+    {h:()=>"<b>Bài toán:</b> nguyên tử Z có cấu hình electron lớp ngoài cùng 3s²3p⁵ và có 18 neutron. Lắp nguyên tử Z.",p:17,n:18,e:17,bt:1}
+  ];
+  let ti=0,done=new Set();
+  const cv=$("#nt-cv"),ctx=cv.getContext("2d");
+  function conf(e){const r=[];let left=e;for(const [nm,c] of SUBL){if(left<=0)break;const k=Math.min(c,left);r.push([nm,k,c]);left-=k}return r}
+  function shells(e){const s=[Math.min(2,e),Math.min(8,Math.max(0,e-2)),Math.min(8,Math.max(0,e-10)),Math.max(0,e-18)];while(s.length&&!s[s.length-1])s.pop();return s}
+  const supN=x=>String(x).split("").map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("");
+  function confStr(e){return conf(e).map(([nm,k])=>nm+supN(k)).join("")||"(không có electron)"}
+  function orbHTML(e){
+    return '<div class="orbs">'+conf(e).map(([nm,k,c])=>{const nb=c/2;let bx=[];for(let i=0;i<nb;i++){const up=k>i,dn=k>nb+i;bx.push(`<span class="ob">${up?"↑":""}${dn?"↓":""}</span>`)}
+      return `<div class="og"><div class="obx">${bx.join("")}</div><div class="onm">${nm}</div></div>`}).join("")+'</div>';
+  }
+  function kind(){
+    const {p,e}=st,q=p-e,sh=shells(e),out=sh[sh.length-1]||0;
+    if(q!==0)return null;
+    if(p===2||out===8)return "khí hiếm";
+    if(p===1||p===5)return "phi kim";
+    if(out<=3)return "kim loại";
+    if(out===4)return "phi kim (nhóm có 4 electron lớp ngoài cùng có thể là kim loại hoặc phi kim)";
+    return "phi kim";
+  }
+  function info(){
+    const {p,n,e}=st,A=p+n,q=p-e,[sym,name]=EL20[p];
+    let ty=q===0?"nguyên tử trung hòa về điện":q>0?`ion dương (cation) ${sym}${q>1?supN(q):""}⁺`:`ion âm (anion) ${sym}${-q>1?supN(-q):""}⁻`;
+    let h=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="nucbig">${nucHTML(A,p,sym,q)}</div><div class="kv" style="flex-direction:column;gap:3px">
+      <span>Nguyên tố: <b>${name} (${sym})</b>, số hiệu nguyên tử Z = ${p}</span>
+      <span>Số khối A = Z + N = ${p} + ${n} = <b>${A}</b></span>
+      <span>Điện tích: <b>${q===0?"0":(q>0?"+":"-")+Math.abs(q)}</b> → ${ty}</span>
+      <span>Khối lượng ≈ ${A} amu (khối lượng electron rất nhỏ, bỏ qua)</span></div></div>`;
+    const warn=[];
+    if(Math.abs(q)>3)warn.push("Ion mang điện tích lớn như vậy không bền, không gặp trong chương trình.");
+    if(q!==0&&(e===2||e===10||e===18))warn.push(`Ion có ${e} electron, cấu hình electron giống khí hiếm ${e===2?"He":e===10?"Ne":"Ar"} (bền).`);
+    const kd=kind();if(kd)warn.push(`Nguyên tử có ${shells(e).slice(-1)[0]||0} electron lớp ngoài cùng → thường là <b>${kd}</b>.`);
+    if(warn.length)h+=`<p class="note" style="margin:6px 0 0;font-size:13.5px;color:#334155">${warn.join("<br>")}</p>`;
+    $("#nt-id").innerHTML=h;
+    $("#nt-cf").innerHTML=`<div style="font-weight:600;margin-bottom:4px">Cấu hình electron${q!==0?" của ion":""}: <span class="cf-l">${conf(e).map(([nm,k])=>nm+"<sup>"+k+"</sup>").join("")||"-"}</span></div>${e?orbHTML(e):""}
+      <div class="note" style="margin-top:4px">Số electron trên các lớp (K, L, M, N): ${shells(e).join(", ")||"0"}. Thứ tự mức năng lượng: 1s 2s 2p 3s 3p 4s. Mỗi ô lượng tử chứa tối đa 2 electron có chiều tự quay ngược nhau; trên cùng phân lớp, electron chiếm mỗi ô một electron trước (quy tắc Hund).</div>`;
+    const iso=ISO[p],hit=iso.find(x=>x[0]===A),tr=TRACE[p+"-"+A];
+    const avg=iso.reduce((s,[a,x])=>s+a*x/100,0);
+    let ih=`<div style="font-weight:600;margin-bottom:4px">Đồng vị của ${sym} có trong tự nhiên</div><table class="t" style="font-size:13px"><tr><th>Đồng vị</th>${iso.map(([a])=>`<th${a===A?' style="background:#dbeafe"':""}>${nucHTML(a,p,sym,0)}</th>`).join("")}</tr><tr><td>Tỉ lệ (%)</td>${iso.map(([a,x])=>`<td${a===A?' style="background:#eff6ff"':""}>${String(x).replace(".",",")}</td>`).join("")}</tr></table>`;
+    ih+=`<p class="note" style="margin:4px 0 0">Nguyên tử khối trung bình (tính theo số khối): ${iso.map(([a,x])=>a+" × "+String(x).replace(".",",")+"%").join(" + ")} ≈ <b>${avg.toFixed(2).replace(".",",")}</b>.</p>`;
+    ih+=`<p style="margin:4px 0 0;font-size:13.5px">${hit?`Hạt nhân đang lắp là đồng vị <b>${sym}-${A}</b>, chiếm ${String(hit[1]).replace(".",",")}% số nguyên tử ${sym} trong tự nhiên.`:tr?`Hạt nhân đang lắp là ${tr}.`:`${sym}-${A} không phải đồng vị có trong tự nhiên (đồng vị nhân tạo, không bền, hoặc không tồn tại).`}</p>`;
+    $("#nt-iso").innerHTML=ih;
+    $("#nt-p").textContent=p;$("#nt-n").textContent=n;$("#nt-e").textContent=e;
+  }
+  // vẽ mô hình nguyên tử
+  let pos=[],key="";
+  function nucleus(){
+    const {p,n}=st,k=p+"-"+n;if(k===key)return;key=k;
+    const arr=[];for(let i=0;i<p;i++)arr.push("p");for(let i=0;i<n;i++)arr.push("n");
+    const rd=prng(p*97+n*13+7);for(let i=arr.length-1;i>0;i--){const j=Math.floor(rd()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
+    pos=arr.map((t,i)=>{const r=7.4*Math.sqrt(i+0.5),a=i*2.39996;return {t,x:r*Math.cos(a),y:r*Math.sin(a)}}).reverse();
+  }
+  function draw(){
+    const W=cv.width,H=cv.height,cx=W/2,cy=H/2-6,ph=performance.now()/1000;
+    ctx.clearRect(0,0,W,H);ctx.fillStyle="#fbfdff";ctx.fillRect(0,0,W,H);
+    nucleus();
+    const sh=shells(st.e),N=st.p+st.n,Rn=7.4*Math.sqrt(N)+8;
+    const R0=Math.max(Rn+20,64),dR=Math.min(44,(H/2-26-R0)/3);
+    const names="KLMN";
+    for(let i=0;i<Math.max(sh.length,1);i++){const R=R0+i*dR;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.strokeStyle="#cbd5e1";ctx.lineWidth=1.3;ctx.stroke();
+      ctx.fillStyle="#64748b";ctx.font="12px system-ui";ctx.textAlign="left";ctx.fillText(names[i],cx+R*Math.cos(-0.9)+4,cy+R*Math.sin(-0.9)-2);}
+    // hạt nhân
+    RL.glow(ctx,cx,cy,Rn+10,[[0,"rgba(254,226,226,.55)"],[1,"rgba(254,226,226,0)"]]);
+    pos.forEach(q=>{const x=cx+q.x,y=cy+q.y,g=ctx.createRadialGradient(x-2,y-2,1,x,y,7);
+      if(q.t==="p"){g.addColorStop(0,"#fca5a5");g.addColorStop(1,"#b91c1c")}else{g.addColorStop(0,"#e2e8f0");g.addColorStop(1,"#64748b")}
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,6.6,0,Math.PI*2);ctx.fill();});
+    // electron
+    sh.forEach((k,i)=>{const R=R0+i*dR,w=0.5/(i+1);
+      for(let j=0;j<k;j++){const a=Math.PI*2*j/k+ph*w+i*0.6,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+        const g=ctx.createRadialGradient(x-1.5,y-1.5,0.5,x,y,6);g.addColorStop(0,"#93c5fd");g.addColorStop(1,"#1d4ed8");ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,5.2,0,Math.PI*2);ctx.fill();}});
+    ctx.fillStyle="#0f172a";ctx.font="13px system-ui";ctx.textAlign="left";
+    ctx.fillText(`Hạt nhân: ${st.p} proton, ${st.n} neutron`,14,22);ctx.fillText(`Vỏ: ${st.e} electron`,14,40);
+    ctx.textAlign="right";ctx.fillText(EL20[st.p][1]+" ("+EL20[st.p][0]+")",W-14,22);
+  }
+  let raf=null;
+  function loop(){draw();raf=$("#s-nt").classList.contains("on")?requestAnimationFrame(loop):null}
+  function start(){info();if(!raf)raf=requestAnimationFrame(loop)}
+  function set(k,v){st[k]=Math.max(LIM[k][0],Math.min(LIM[k][1],v));info();draw()}
+  $$("[data-nt]").forEach(b=>b.onclick=()=>set(b.dataset.nt,st[b.dataset.nt]+(+b.dataset.d)));
+  $("#nt-neu").onclick=()=>set("e",st.p);
+  $("#nt-pchk").onclick=()=>{
+    const v=$("#nt-pq").value,b={...st};if(st.n>=LIM.n[1])st.n--;
+    set("n",st.n+1);
+    const ok=v==="0";
+    $("#nt-pres").innerHTML=(v===""?'<span class="pill p-mid">chưa chọn dự đoán</span> ':ok?'<span class="pill p-ok">Đúng</span> ':'<span class="pill p-bad">Chưa đúng</span> ')+
+      `Số proton vẫn là ${st.p} nên vẫn là nguyên tố ${EL20[st.p][0]}; số khối tăng từ ${b.p+b.n} lên ${st.p+st.n}; điện tích không đổi vì neutron không mang điện. Hai nguyên tử cùng số proton, khác số neutron là hai đồng vị.`;
+    addLog("Cấu tạo nguyên tử",`dự đoán khi thêm 1 neutron: ${v===""?"chưa chọn":$("#nt-pq").selectedOptions[0].text}`,v===""?"chưa dự đoán":ok?"đúng":"sai");
+  };
+  function task(){const t=TASKS[ti];$("#nt-task").innerHTML=t.h();$("#nt-tres").innerHTML="";$("#nt-cnt").textContent=`Đã làm đúng ${done.size}/${TASKS.length} yêu cầu`}
+  $("#nt-next").onclick=()=>{let k=ti;if(TASKS.length>1)while(k===ti)k=Math.floor(Math.random()*TASKS.length);ti=k;task()};
+  $("#nt-chk").onclick=()=>{
+    const t=TASKS[ti],ok=st.p===t.p&&st.n===t.n&&st.e===t.e;
+    let msg;
+    if(ok){done.add(ti);msg=`<span class="pill p-ok">Đúng</span> ${nucHTML(t.p+t.n,t.p,EL20[t.p][0],t.p-t.e)}: ${t.p} proton, ${t.n} neutron, ${t.e} electron. Cấu hình electron: ${confStr(t.e)}.`}
+    else{const d=[];if(st.p!==t.p)d.push("số proton (quyết định nguyên tố)");if(st.n!==t.n)d.push("số neutron (N = A - Z)");if(st.e!==t.e)d.push("số electron (ion dương: e = Z - điện tích; ion âm: e = Z + điện tích)");
+      msg=`<span class="pill p-bad">Chưa đúng</span> Xem lại ${d.join("; ")}.`+(t.bt?" Gợi ý: lập hệ phương trình với ẩn số proton Z và số neutron N.":"");}
+    $("#nt-tres").innerHTML=msg;$("#nt-cnt").textContent=`Đã làm đúng ${done.size}/${TASKS.length} yêu cầu`;
+    addLog("Cấu tạo nguyên tử",(t.bt?"bài toán ":"")+`${EL20[t.p][0]}: lắp p = ${st.p}, n = ${st.n}, e = ${st.e}`,ok?"đúng":"sai");
+  };
+  info();task();
+  return {start,draw};
+})();
+
+/* =====================================================================
+   9. XU HƯỚNG BIẾN ĐỔI TRONG BẢNG TUẦN HOÀN (Chương 2)
+   ===================================================================== */
+const BT=(()=>{
+  // [kí hiệu, chu kì, nhóm, bán kính (pm), độ âm điện, loại]
+  const D=[null,["H",1,1,53,2.20,"nm"],["He",1,8,31,null,"ng"],["Li",2,1,167,0.98,"m"],["Be",2,2,112,1.57,"m"],["B",2,3,87,2.04,"nm"],["C",2,4,67,2.55,"nm"],["N",2,5,56,3.04,"nm"],["O",2,6,48,3.44,"nm"],["F",2,7,42,3.98,"nm"],["Ne",2,8,38,null,"ng"],
+    ["Na",3,1,190,0.93,"m"],["Mg",3,2,145,1.31,"m"],["Al",3,3,118,1.61,"m"],["Si",3,4,111,1.90,"nm"],["P",3,5,98,2.19,"nm"],["S",3,6,88,2.58,"nm"],["Cl",3,7,79,3.16,"nm"],["Ar",3,8,71,null,"ng"],["K",4,1,243,0.82,"m"],["Ca",4,2,194,1.00,"m"]];
+  const OX={11:["Na₂O","NaOH","base mạnh",-3],12:["MgO","Mg(OH)₂","base yếu",-1.6],13:["Al₂O₃","Al(OH)₃","lưỡng tính",0],14:["SiO₂","H₂SiO₃","acid yếu",1],15:["P₂O₅","H₃PO₄","acid trung bình",1.8],16:["SO₃","H₂SO₄","acid mạnh",2.6],17:["Cl₂O₇","HClO₄","acid rất mạnh",3.2]};
+  const GR=["IA","IIA","IIIA","IVA","VA","VIA","VIIA","VIIIA"];
+  const TXT={r:["Trong một chu kì, theo chiều Z tăng: bán kính giảm dần","Trong một nhóm A: bán kính tăng dần"],
+    en:["Trong một chu kì, theo chiều Z tăng: độ âm điện tăng dần","Trong một nhóm A: độ âm điện giảm dần"],
+    km:["Trong một chu kì: tính kim loại giảm, tính phi kim tăng","Trong một nhóm A: tính kim loại tăng, tính phi kim giảm"],
+    ox:["Chu kì 3, từ Na đến Cl: tính base của oxide, hydroxide giảm dần, tính acid tăng dần",""]};
+  const SRC={r:"Bán kính nguyên tử: giá trị tính toán theo E. Clementi (1967), đơn vị pm (1 pm = 10⁻¹² m). Tài liệu khác có thể dùng số liệu thực nghiệm khác, nhưng xu hướng biến đổi như nhau.",
+    en:"Độ âm điện theo thang Pauling. Khí hiếm không có giá trị độ âm điện trong thang này.",
+    km:"Phân loại theo SGK: B và Si là phi kim, Al là kim loại; He, Ne, Ar là khí hiếm.",
+    ox:"Oxide cao nhất và hydroxide tương ứng của các nguyên tố chu kì 3 (Bài 7). Màu xanh: tính base, màu xám: lưỡng tính, màu cam: tính acid."};
+  const cv=$("#bt-cv"),ctx=cv.getContext("2d");
+  const X0=110,Y0=86,CW=100,CH=84;
+  const cell=z=>({x:X0+(D[z][2]-1)*CW,y:Y0+(D[z][1]-1)*CH});
+  const lerp=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const rgb=a=>`rgb(${a.join(",")})`;
+  const lum=a=>(0.299*a[0]+0.587*a[1]+0.114*a[2]);
+  let sel={a:11,b:17};
+  function arrow(x1,y1,x2,y2,col){ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    const a=Math.atan2(y2-y1,x2-x1);ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-12*Math.cos(a-0.4),y2-12*Math.sin(a-0.4));ctx.lineTo(x2-12*Math.cos(a+0.4),y2-12*Math.sin(a+0.4));ctx.closePath();ctx.fill();}
+  function draw(){
+    const W=cv.width,H=cv.height,m=$("#bt-prop").value;ctx.clearRect(0,0,W,H);ctx.fillStyle="#fbfdff";ctx.fillRect(0,0,W,H);
+    ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillStyle="#475569";
+    GR.forEach((g,i)=>ctx.fillText(g,X0+i*CW+CW/2,Y0-8));
+    ctx.textAlign="right";for(let p=1;p<=4;p++)ctx.fillText("Chu kì "+p,X0-10,Y0+(p-1)*CH+CH/2+4);
+    for(let z=1;z<=20;z++){
+      const [s,per,g,r,en,ty]=D[z],{x,y}=cell(z),cx=x+CW/2,cy=y+CH/2;let fill="#ffffff",txt="#0f172a";
+      if(m==="en"){if(en==null){fill="#f1f5f9";txt="#94a3b8"}else{const c=lerp(hex("#fff7ed"),hex("#c2410c"),(en-0.8)/3.2);fill=rgb(c);txt=lum(c)<140?"#fff":"#0f172a"}}
+      if(m==="km"){fill=ty==="m"?"#bfdbfe":ty==="nm"?"#fed7aa":"#e5e7eb"}
+      if(m==="ox"){if(per!==3){fill="#f8fafc";txt="#cbd5e1"}else if(OX[z]){const v=OX[z][3],c=v<0?lerp(hex("#e5e7eb"),hex("#1d4ed8"),-v/3):lerp(hex("#e5e7eb"),hex("#c2410c"),v/3.2);fill=rgb(c);txt=lum(c)<140?"#fff":"#0f172a"}else{fill="#f1f5f9";txt="#94a3b8"}}
+      rr(ctx,x+3,y+3,CW-6,CH-6,8);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle="#cbd5e1";ctx.lineWidth=1;ctx.stroke();
+      ctx.textAlign="left";ctx.font="11px system-ui";ctx.fillStyle=m==="ox"&&per!==3?"#cbd5e1":(txt==="#fff"?"#fff":"#64748b");ctx.fillText(z,x+9,y+18);
+      if(m==="r"){
+        const c=lerp(hex("#dbeafe"),hex("#1e40af"),(r-31)/212),rad=4+r*0.098;
+        const g2=ctx.createRadialGradient(cx-rad*.35,cy-5-rad*.35,rad*.1,cx,cy-5,rad);g2.addColorStop(0,rgb(lerp(c,[255,255,255],.45)));g2.addColorStop(1,rgb(c));
+        ctx.fillStyle=g2;ctx.beginPath();ctx.arc(cx,cy-5,rad,0,Math.PI*2);ctx.fill();
+        ctx.textAlign="center";ctx.font="bold 15px system-ui";ctx.fillStyle=lum(c)<140?"#fff":"#0f172a";ctx.fillText(s,cx,cy);
+        ctx.textAlign="right";ctx.font="11px system-ui";ctx.fillStyle="#334155";ctx.fillText(r+" pm",x+CW-9,y+CH-10);
+      }else if(m==="ox"&&per===3&&OX[z]){
+        ctx.textAlign="center";ctx.fillStyle=txt;ctx.font="bold 15px system-ui";ctx.fillText(s,cx,y+24);
+        ctx.font="12.5px system-ui";ctx.fillText(OX[z][0],cx,y+42);ctx.fillText(OX[z][1],cx,y+58);ctx.font="11.5px system-ui";ctx.fillText(OX[z][2],cx,y+73);
+      }else{
+        ctx.textAlign="center";ctx.font="bold 22px system-ui";ctx.fillStyle=txt;ctx.fillText(s,cx,cy+6);
+        ctx.font="12px system-ui";
+        if(m==="en")ctx.fillText(en==null?"-":String(en.toFixed(2)).replace(".",","),cx,cy+26);
+        if(m==="km")ctx.fillText(ty==="m"?"kim loại":ty==="nm"?"phi kim":"khí hiếm",cx,cy+26);
+      }
+    }
+    // cặp đang so sánh
+    [["a","#1d4ed8"],["b","#c2410c"]].forEach(([k,col])=>{const z=sel[k];if(!z)return;const {x,y}=cell(z);rr(ctx,x+1,y+1,CW-2,CH-2,9);ctx.strokeStyle=col;ctx.lineWidth=3.5;ctx.stroke();
+      ctx.fillStyle=col;ctx.beginPath();ctx.arc(x+CW-13,y+15,10,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.font="bold 12px system-ui";ctx.textAlign="center";ctx.fillText(k.toUpperCase(),x+CW-13,y+19);});
+    if($("#bt-arrow").checked){
+      const [t1,t2]=TXT[m];ctx.font="13.5px system-ui";ctx.textAlign="center";ctx.fillStyle="#0f172a";
+      arrow(X0+10,44,X0+8*CW-10,44,"#0f766e");ctx.fillStyle="#0f172a";ctx.fillText(t1,X0+4*CW,30);
+      if(t2){arrow(26,Y0+6,26,Y0+4*CH-6,"#0f766e");ctx.save();ctx.translate(13,Y0+2*CH);ctx.rotate(-Math.PI/2);ctx.fillStyle="#0f172a";ctx.fillText(t2,0,0);ctx.restore();}
+    }
+    if(m==="ox"){ctx.fillStyle="#475569";ctx.font="12.5px system-ui";ctx.textAlign="left";ctx.fillText("Chỉ các nguyên tố chu kì 3 được tô màu.",X0,H-10);}
+    $("#bt-src").textContent=SRC[m];
+  }
+  // so sánh
+  const CHO=[1,3,4,5,6,7,8,9,11,12,13,14,15,16,17,19,20];
+  function rel(a,b){const A=D[a],B=D[b];if(A[1]===B[1])return "per";if(A[2]===B[2])return "grp";if(A[2]<B[2]&&A[1]>B[1])return "a";if(B[2]<A[2]&&B[1]>A[1])return "b";return "none"}
+  const zAt=(per,g)=>{for(let z=1;z<=20;z++)if(D[z][1]===per&&D[z][2]===g)return z;return 0};
+  function fill(){
+    const o=CHO.map(z=>`<option value="${z}">${D[z][0]}</option>`).join("");$("#bt-a").innerHTML=o;$("#bt-b").innerHTML=o;$("#bt-a").value=sel.a;$("#bt-b").value=sel.b;lab();
+  }
+  function lab(){sel.a=+$("#bt-a").value;sel.b=+$("#bt-b").value;$("#bt-la").textContent=D[sel.a][0];$("#bt-lb").textContent=D[sel.b][0];
+    const cp=$("#bt-cp").value;$("#bt-qp").textContent=cp==="r"?"bán kính nguyên tử lớn hơn":cp==="en"?"độ âm điện lớn hơn":"tính kim loại mạnh hơn";
+    $$('input[name="bt-p"]').forEach(x=>x.checked=false);$("#bt-res").innerHTML="";draw()}
+  function judge(){
+    const cp=$("#bt-cp").value,a=sel.a,b=sel.b,A=D[a],B=D[b],rl=rel(a,b),pr=($('input[name="bt-p"]:checked')||{}).value;
+    if(a===b){$("#bt-res").innerHTML='<span class="pill p-mid">Chọn hai nguyên tố khác nhau.</span>';return}
+    const nm={r:"bán kính",en:"độ âm điện",km:"tính kim loại"}[cp];
+    let win=null,why="";
+    const sp=rl==="per"?`Cùng chu kì ${A[1]}`:rl==="grp"?`Cùng nhóm ${GR[A[2]-1]}`:"";
+    if(cp==="km"){
+      if(rl==="none"){$("#bt-res").innerHTML=`<span class="pill p-mid">Không so sánh trực tiếp</span> ${A[0]} và ${B[0]} không cùng chu kì, không cùng nhóm, và không có nguyên tố nào nằm “bên trái, phía dưới” nguyên tố kia, nên không so sánh tính kim loại chỉ bằng xu hướng trong SGK. Hãy chọn cặp khác.`;return}
+      if(rl==="per")win=A[2]<B[2]?a:b;else if(rl==="grp")win=A[1]>B[1]?a:b;else win=rl==="a"?a:b;
+    }else{
+      const va=cp==="r"?A[3]:A[4],vb=cp==="r"?B[3]:B[4];win=va>vb?a:b;
+      why=` Số liệu: ${A[0]} ${String(va).replace(".",",")}${cp==="r"?" pm":""}; ${B[0]} ${String(vb).replace(".",",")}${cp==="r"?" pm":""}.`;
+    }
+    const W=D[win][0],L=D[win===a?b:a][0];
+    let ex="";
+    if(rl==="per")ex=`${sp}: theo chiều Z tăng, ${cp==="r"?"bán kính giảm":cp==="en"?"độ âm điện tăng":"tính kim loại giảm"}.`;
+    else if(rl==="grp")ex=`${sp}: theo chiều Z tăng, ${cp==="r"?"bán kính tăng":cp==="en"?"độ âm điện giảm":"tính kim loại tăng"}.`;
+    else if(rl==="a"||rl==="b"){const lo=rl==="a"?a:b,hi=rl==="a"?b:a,m1=zAt(D[lo][1],D[hi][2]),m2=zAt(D[hi][1],D[lo][2]);
+      ex=m1?`Dùng nguyên tố trung gian ${D[m1][0]} (cùng chu kì với ${D[lo][0]}, cùng nhóm với ${D[hi][0]}): so ${D[lo][0]} với ${D[m1][0]} trong chu kì, rồi ${D[m1][0]} với ${D[hi][0]} trong nhóm.`
+        :`Dùng nguyên tố trung gian ${D[m2][0]} (cùng nhóm với ${D[lo][0]}, cùng chu kì với ${D[hi][0]}): so ${D[lo][0]} với ${D[m2][0]} trong nhóm, rồi ${D[m2][0]} với ${D[hi][0]} trong chu kì.`}
+    else ex="Hai nguyên tố không so sánh được chỉ bằng xu hướng, phải dựa vào số liệu.";
+    const ok=pr&&+({a,b}[pr])===win;
+    $("#bt-res").innerHTML=(pr?ok?'<span class="pill p-ok">Đúng</span> ':'<span class="pill p-bad">Chưa đúng</span> ':'<span class="pill p-mid">Chưa chọn dự đoán</span> ')+
+      `<b>${W}</b> có ${nm} ${cp==="km"?"mạnh":"lớn"} hơn ${L}. ${ex}${why}`;
+    addLog("Bảng tuần hoàn",`${nm}: ${A[0]} - ${B[0]}, dự đoán ${pr?D[{a,b}[pr]][0]:"chưa chọn"}`,pr?(ok?"đúng":"sai"):"chưa dự đoán");
+  }
+  function rnd(){let a,b,k=0;do{a=CHO[Math.floor(Math.random()*CHO.length)];b=CHO[Math.floor(Math.random()*CHO.length)];k++}while((a===b||rel(a,b)==="none")&&k<200);
+    $("#bt-a").value=a;$("#bt-b").value=b;lab()}
+  ["#bt-a","#bt-b","#bt-cp"].forEach(s=>$(s).onchange=lab);
+  $("#bt-prop").onchange=draw;$("#bt-arrow").onchange=draw;$("#bt-go").onclick=judge;$("#bt-rnd").onclick=rnd;
+  fill();
+  /* ---- vĩ mô: Li, Na, K + nước ---- */
+  const mv=$("#bt-mv"),mx=mv.getContext("2d");
+  const MS=[{s:"Li",x0:20,sp:9,life:18,col:["#c9cdd2","#9aa0a6","#eef0f2"],shape:"cube",tag:"phản ứng êm, sủi bọt chậm"},{s:"Na",x0:175,sp:46,life:7,col:["#c7ccd3","#8e959d","#f1f3f5"],shape:"ball",tag:"chạy nhanh trên mặt nước"},{s:"K",x0:330,sp:78,life:3.6,col:["#c3c8cf","#8a9198","#eef0f3"],shape:"ball",fire:1,tag:"bốc cháy, lửa tím nhạt"}];
+  let M=null,mraf=null,mlast=0;
+  const BW=130,TOPW=118,BOTW=236,BX=k=>MS[k].x0;
+  function mreset(){M={t:0,run:false,m:MS.map((d,k)=>({x:BX(k)+BW/2,dir:k===1?1:-1,alive:true,size:1,trail:[],bub:[],sp:[],pop:0}))};mdraw()}
+  function mdraw(){
+    const W=mv.width,H=mv.height;RL.bench(mx,0,W,H,BOTW+2);
+    MS.forEach((d,k)=>{const x=BX(k),S=M.m[k],wy=TOPW+28,ph=performance.now()/1000;
+      const bas=()=>{mx.beginPath();mx.moveTo(x,TOPW);mx.lineTo(x+4,BOTW-10);mx.quadraticCurveTo(x+6,BOTW,x+16,BOTW);mx.lineTo(x+BW-16,BOTW);mx.quadraticCurveTo(x+BW-6,BOTW,x+BW-4,BOTW-10);mx.lineTo(x+BW,TOPW)};
+      mx.save();bas();mx.closePath();mx.clip();
+      const wg=mx.createLinearGradient(0,wy,0,BOTW);wg.addColorStop(0,"rgba(205,228,240,.55)");wg.addColorStop(1,"rgba(185,215,232,.7)");mx.fillStyle=wg;mx.fillRect(x,wy,BW,BOTW-wy);
+      S.trail.forEach(p=>{const g=mx.createRadialGradient(p.x,wy+6+p.d,0,p.x,wy+6+p.d,p.r);g.addColorStop(0,`rgba(236,72,153,${0.32*p.a})`);g.addColorStop(1,"rgba(236,72,153,0)");mx.fillStyle=g;mx.beginPath();mx.arc(p.x,wy+6+p.d,p.r,0,Math.PI*2);mx.fill();});
+      mx.strokeStyle="rgba(120,160,190,.8)";mx.lineWidth=1.5;mx.beginPath();for(let xx=x;xx<=x+BW;xx+=4)mx.lineTo(xx,wy+Math.sin(xx*0.15+ph*3)*(M.run&&S.alive?1.2:0.4));mx.stroke();
+      S.bub.forEach(b=>{mx.strokeStyle=`rgba(255,255,255,${b.a})`;mx.lineWidth=1;mx.beginPath();mx.arc(b.x,b.y,b.r,0,Math.PI*2);mx.stroke();});
+      mx.restore();
+      RL.glass(mx,bas);mx.save();bas();mx.closePath();mx.clip();RL.shine(mx,x+8,TOPW,10,BOTW-TOPW,.5);mx.restore();
+      // kim loại
+      if(S.alive&&(M.run||M.t===0)){
+        const sz=(d.shape==="cube"?11:10)*Math.sqrt(S.size),my=M.t===0?TOPW-22:wy-sz*0.55+Math.sin(ph*9+k)*1.2,mxp=M.t===0?x+BW/2:S.x;
+        if(d.fire&&M.run){RL.glow(mx,mxp,my-6,26,[[0,"rgba(216,180,254,.55)"],[1,"rgba(216,180,254,0)"]]);RL.flame(mx,mxp,my-2,30+6*Math.sin(ph*13),9,["#fbf5ff","#d8b4fe","#a78bfa"],ph);}
+        mx.fillStyle=RL.metal(mx,mxp-sz,mxp+sz,d.col[1],d.col[0],d.col[2]);
+        if(d.shape==="cube"&&M.t===0||d.shape==="cube"){mx.fillRect(mxp-sz,my-sz*0.8,sz*2,sz*1.5)}else{mx.beginPath();mx.arc(mxp,my,sz,0,Math.PI*2);mx.fill()}
+      }
+      if(S.pop>0){RL.glow(mx,S.x,wy-8,40*S.pop,[[0,`rgba(255,240,255,${S.pop})`],[1,"rgba(216,180,254,0)"]]);}
+      S.sp.forEach(p=>{mx.fillStyle=`rgba(255,220,150,${p.a})`;mx.beginPath();mx.arc(p.x,p.y,1.6,0,Math.PI*2);mx.fill();});
+      mx.fillStyle="#0f172a";mx.font="bold 15px system-ui";mx.textAlign="center";mx.fillText(d.s,x+BW/2,BOTW+20);
+      if(M.t>0.3){mx.font="11.5px system-ui";mx.fillStyle="#334155";mx.fillText(d.tag,x+BW/2,BOTW+34);}
+    });
+    if(M.t===0){mx.fillStyle="#334155";mx.font="12.5px system-ui";mx.textAlign="left";mx.fillText("Ba chậu nước có phenolphthalein; mẩu kim loại cùng kích thước.",10,18);}
+    else{mx.fillStyle="#334155";mx.font="12.5px system-ui";mx.textAlign="left";mx.fillText("2M + 2H₂O → 2MOH + H₂↑   (M: Li, Na, K)",10,18);}
+  }
+  function mstep(dt){
+    M.t+=dt;
+    MS.forEach((d,k)=>{const S=M.m[k],x=BX(k);if(S.alive){
+      S.x+=S.dir*d.sp*dt*(0.6+0.4*Math.sin(M.t*2+k));if(S.x<x+16){S.x=x+16;S.dir=1}if(S.x>x+BW-16){S.x=x+BW-16;S.dir=-1}
+      if(Math.random()<dt*8)S.dir*=Math.random()<0.15?-1:1;
+      S.size=Math.max(0,1-M.t/d.life);
+      if(Math.random()<dt*(k===0?6:14))S.trail.push({x:S.x,r:6,d:0,a:1});
+      const nb=k===0?dt*14:k===1?dt*40:dt*60;for(let i=0;i<nb;i++)S.bub.push({x:S.x+(Math.random()-.5)*14,y:TOPW+26+Math.random()*6,r:1+Math.random()*1.6,a:.9});
+      if(d.fire&&Math.random()<dt*25)for(let i=0;i<3;i++)S.sp.push({x:S.x,y:TOPW+20,vx:(Math.random()-.5)*80,vy:-40-Math.random()*60,a:1});
+      if(S.size<=0){S.alive=false;if(d.fire)S.pop=1}}
+      S.trail.forEach(p=>{p.r=Math.min(46,p.r+dt*(k===0?4:9));p.d=Math.min(40,p.d+dt*3)});if(S.trail.length>70)S.trail.shift();
+      S.bub.forEach(b=>{b.y-=dt*12;b.a-=dt*1.6});S.bub=S.bub.filter(b=>b.a>0);
+      S.sp.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=160*dt;p.a-=dt*1.5});S.sp=S.sp.filter(p=>p.a>0);
+      if(S.pop>0)S.pop=Math.max(0,S.pop-dt*2.5);
+    });
+  }
+  function mloop(ts){const dt=Math.min(0.05,(ts-mlast)/1000||0);mlast=ts;mstep(dt);mdraw();
+    if(M.run&&M.t<20&&$("#s-bth").classList.contains("on"))mraf=requestAnimationFrame(mloop);else{mraf=null}}
+  $("#bt-drop").onclick=()=>{mreset();M.run=true;M.t=0.001;mlast=performance.now();if(!mraf)mraf=requestAnimationFrame(mloop);
+    addLog("Bảng tuần hoàn","vĩ mô: Li, Na, K tác dụng với nước","mức độ phản ứng tăng dần từ Li đến K")};
+  $("#bt-mreset").onclick=()=>{if(mraf)cancelAnimationFrame(mraf);mraf=null;mreset()};
+  mreset();
+  return {draw:()=>{draw();mdraw()}};
+})();
+
+/* =====================================================================
+   10. BIẾN THIÊN ENTHALPY (Chương 5)
+   ===================================================================== */
+const EN=(()=>{
+  const RX=[
+    {n:"Nung đá vôi",r:[["CaCO₃(s)",1,-1206.9]],p:[["CaO(s)",1,-635.1],["CO₂(g)",1,-393.5]],k:"heat",note:"Phản ứng chỉ xảy ra khi được đốt nóng liên tục; ngừng đun thì phản ứng dừng, khí CO₂ không thoát ra nữa (nước vôi trong ngừng đục thêm)."},
+    {n:"Nhiệt phân baking soda",r:[["NaHCO₃(s)",2,-950.8]],p:[["Na₂CO₃(s)",1,-1130.7],["CO₂(g)",1,-393.5],["H₂O(g)",1,-241.8]],k:"heat",note:"Phải đun nóng liên tục. Hơi nước ngưng tụ thành giọt ở phần trên ống nghiệm; khí CO₂ làm đục nước vôi trong."},
+    {n:"Đốt khí methane (khí thiên nhiên)",r:[["CH₄(g)",1,-74.8],["O₂(g)",2,0]],p:[["CO₂(g)",1,-393.5],["H₂O(l)",2,-285.8]],k:"burn",note:"Ngọn lửa màu xanh của bếp gas; nhiệt tỏa ra làm nước trong cốc nóng lên."},
+    {n:"Tôi vôi (CaO + nước)",r:[["CaO(s)",1,-635.1],["H₂O(l)",1,-285.8]],p:[["Ca(OH)₂(s)",1,-985.2]],k:"beaker",dT:55,note:"Vôi sống tan, hỗn hợp nóng lên rất nhanh, có thể bốc hơi nước. Đây là thí nghiệm thật làm được trên lớp ở pha 2."},
+    {n:"Đốt hydrogen trong chlorine",r:[["H₂(g)",1,0],["Cl₂(g)",1,0]],p:[["HCl(g)",2,-92.3]],k:"cl2",eb:"Tính theo năng lượng liên kết: E(H-H) + E(Cl-Cl) - 2E(H-Cl) = 436 + 243 - 2 × 432 = -185 kJ, gần với kết quả tính theo enthalpy tạo thành.",note:"Hydrogen cháy trong khí chlorine với ngọn lửa màu trắng nhạt; màu vàng lục của chlorine nhạt dần, khí HCl gặp hơi ẩm tạo khói mù."},
+    {n:"Phản ứng nhiệt nhôm",r:[["Fe₂O₃(s)",1,-825.5],["Al(s)",2,0]],p:[["Al₂O₃(s)",1,-1675.7],["Fe(s)",2,0]],k:"thermite",note:"Phản ứng tỏa nhiệt rất mạnh, sắt tạo thành ở trạng thái nóng chảy (dùng hàn đường ray). Chỉ xem video, không làm trên lớp."},
+    {n:"Tổng hợp NO khi có tia lửa điện",r:[["N₂(g)",1,0],["O₂(g)",1,0]],p:[["NO(g)",2,90.3]],k:"spark",note:"Phản ứng thu nhiệt, chỉ xảy ra ở nhiệt độ rất cao, ví dụ khi có sét trong không khí."},
+    {n:"Quang hợp",r:[["CO₂(g)",6,-393.5],["H₂O(l)",6,-285.8]],p:[["C₆H₁₂O₆(s)",1,-1273.3],["O₂(g)",6,0]],k:"leaf",note:"Cây xanh hấp thụ năng lượng ánh sáng để tạo glucose; khí oxygen thoát ra thành bọt nhỏ trên lá rong."},
+    {n:"Ba(OH)₂·8H₂O + NH₄Cl (thí nghiệm video)",r:[["Ba(OH)₂·8H₂O(s)",1,null],["NH₄Cl(s)",2,null]],p:[["BaCl₂(aq)",1,null],["NH₃(g)",2,null],["H₂O(l)",10,null]],k:"beaker",dT:-32,qual:1,note:"Phản ứng thu nhiệt mạnh: cốc lạnh xuống dưới 0 °C, lớp nước dưới đáy cốc đóng băng làm cốc dính vào miếng gỗ; có mùi khai của NH₃. Chỉ xét định tính, không tính ΔrH ở đây."}
+  ];
+  const sum=a=>a.reduce((s,[,c,h])=>s+c*h,0);
+  RX.forEach(x=>{if(!x.qual)x.dH=Math.round((sum(x.p)-sum(x.r))*10)/10;else x.dH=null;x.sign=x.qual?1:Math.sign(x.dH)});
+  const coef=c=>c===1?"":String(c).replace(".",",");
+  const side=a=>a.map(([f,c])=>coef(c)+f).join(" + ");
+  const vn=x=>(x>0?"+":"")+String(x).replace(".",",").replace("-","-");
+  const cv=$("#en-cv"),ctx=cv.getContext("2d");
+  let R=RX[0],S=null,raf=null,last=0,tries=0;
+  function fillSel(){$("#en-r").innerHTML=RX.map((x,i)=>`<option value="${i}">${x.n}</option>`).join("");}
+  function reset(){
+    R=RX[+$("#en-r").value];S={t:0,run:false,heat:true,T:25,gas:0,fx:[],ice:0,sh:0};tries=0;
+    $("#en-eq").innerHTML=`<span class="sp">${side(R.r)}</span> → <span class="sp">${side(R.p)}</span>`;
+    $$('input[name="en-p"]').forEach(x=>x.checked=false);
+    $("#en-stop").style.display="none";$("#en-stop").textContent="Ngừng đun nóng";
+    $("#en-go").disabled=false;$("#en-note").innerHTML="";$("#en-sol").innerHTML="";$("#en-in").value="";
+    if(R.qual){$("#en-tab").innerHTML='<p class="note">Phản ứng này chỉ xét định tính (có chất trong dung dịch). Hãy chọn phản ứng khác để luyện tính ΔrH.</p>';$("#en-in").disabled=true;$("#en-chk").disabled=true}
+    else{$("#en-in").disabled=false;$("#en-chk").disabled=false;
+      const row=(f,c,h,t)=>`<tr><td>${t}</td><td>${f}</td><td>${coef(c)||"1"}</td><td>${h===0?"0 (đơn chất bền)":String(h).replace(".",",")}</td></tr>`;
+      $("#en-tab").innerHTML=`<table class="t" style="max-width:640px"><thead><tr><th>Vai trò</th><th>Chất</th><th>Hệ số</th><th>Δ<sub>f</sub>H°<sub>298</sub> (kJ/mol)</th></tr></thead><tbody>${R.r.map(([f,c,h])=>row(f,c,h,"chất đầu")).join("")}${R.p.map(([f,c,h])=>row(f,c,h,"sản phẩm")).join("")}</tbody></table>`;}
+    draw();
+  }
+  /* ---------- vẽ vĩ mô ---------- */
+  function thermo(x,y,h,T){ // nhiệt kế thủy tinh
+    ctx.fillStyle="rgba(255,255,255,.85)";rr(ctx,x-6,y,12,h,6);ctx.fill();ctx.strokeStyle="#94a3b8";ctx.lineWidth=1.2;ctx.stroke();
+    const f=Math.max(0,Math.min(1,(T+20)/120)),top=y+h-14-(h-24)*f;ctx.fillStyle="#dc2626";ctx.fillRect(x-2,top,4,y+h-10-top);ctx.beginPath();ctx.arc(x,y+h-6,6,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#0f172a";ctx.font="bold 14px system-ui";ctx.textAlign="left";ctx.fillText(`t = ${T.toFixed(0).replace("-","-")} °C`,x+12,y+20);
+  }
+  function lamp(x,y,on,ph){ // đèn cồn
+    ctx.fillStyle="rgba(220,235,245,.7)";ctx.beginPath();ctx.ellipse(x,y+30,34,26,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#94a3b8";ctx.stroke();
+    ctx.fillStyle="#94a3b8";ctx.fillRect(x-7,y-6,14,12);ctx.fillStyle="#f1f5f9";ctx.fillRect(x-2,y-14,4,10);
+    if(on)RL.flame(ctx,x,y-12,46,11,["#fff7d6","#fbbf24","#60a5fa"],ph);
+  }
+  function tube(X,TOP,BOT,W){const R=W/2;ctx.beginPath();ctx.moveTo(X,TOP);ctx.lineTo(X,BOT-R);ctx.arc(X+R,BOT-R,R,Math.PI,0,true);ctx.lineTo(X+W,TOP)}
+  function macro(){
+    const ph=performance.now()/1000,MW=470,H=cv.height;RL.bench(ctx,0,MW,H,392);
+    ctx.fillStyle="#0f172a";ctx.font="14px system-ui";ctx.textAlign="left";ctx.fillText("Vĩ mô: hiện tượng quan sát được",16,24);
+    const k=R.k;
+    if(k==="heat"){
+      // giá đỡ
+      ctx.fillStyle="#6b7280";ctx.fillRect(40,70,6,322);ctx.fillRect(20,386,80,8);ctx.fillRect(46,150,90,6);
+      const X=120,W=40,TOP=110,BOT=300;
+      ctx.save();tube(X,TOP,BOT,W);ctx.closePath();ctx.clip();ctx.fillStyle="rgba(240,246,250,.4)";ctx.fillRect(X,TOP,W,BOT-TOP);
+      const rd=prng(5);for(let i=0;i<160;i++){ctx.fillStyle=["#f8fafc","#e5e7eb","#ffffff"][i%3];ctx.beginPath();ctx.arc(X+4+rd()*(W-8),BOT-4-rd()*36,1.6+rd()*1.6,0,Math.PI*2);ctx.fill();}
+      if(R.p.some(x=>x[0].startsWith("H₂O"))&&S.gas>0.2){for(let i=0;i<14;i++){ctx.fillStyle="rgba(180,210,235,.8)";ctx.beginPath();ctx.arc(X+6+((i*7)%28),TOP+18+((i*13)%30),1.8,0,Math.PI*2);ctx.fill();}}
+      ctx.restore();RL.glass(ctx,()=>tube(X,TOP,BOT,W));ctx.save();tube(X,TOP,BOT,W);ctx.closePath();ctx.clip();RL.shine(ctx,X+6,TOP,8,BOT-TOP,.6);ctx.restore();
+      ctx.fillStyle="#8b5e3c";ctx.fillRect(X-2,TOP-14,W+4,16);
+      // ống dẫn khí sang nước vôi trong
+      ctx.strokeStyle="rgba(120,140,160,.9)";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(X+W/2,TOP-14);ctx.lineTo(X+W/2,80);ctx.lineTo(340,80);ctx.lineTo(340,330);ctx.stroke();
+      const X2=318,W2=44,T2=170,B2=350;
+      ctx.save();tube(X2,T2,B2,W2);ctx.closePath();ctx.clip();const cl=Math.min(0.85,S.gas*0.85);
+      ctx.fillStyle=`rgba(${Math.round(225+30*cl)},${Math.round(236+19*cl)},${Math.round(242+13*cl)},${0.55+0.4*cl})`;ctx.fillRect(X2,215,W2,B2-215);ctx.strokeStyle="rgba(140,165,185,.9)";ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(X2+W2/2,215,W2/2,3,0,0,Math.PI);ctx.stroke();
+      S.fx.forEach(b=>{ctx.strokeStyle=`rgba(255,255,255,${b.a})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.stroke();});
+      ctx.restore();RL.glass(ctx,()=>tube(X2,T2,B2,W2));
+      ctx.fillStyle="#334155";ctx.font="12.5px system-ui";ctx.fillText("nước vôi trong",300,372);
+      lamp(X+W/2,330,S.run&&S.heat,ph);
+      ctx.fillStyle="#334155";ctx.fillText(S.run?(S.heat?"đang đun nóng":"đã ngừng đun: phản ứng dừng"):"chưa đun",60,410);
+    }
+    if(k==="beaker"){
+      const ba=R.dT<0,X=120,W=200,TOP=170,BOT=360,LQ=260;
+      if(ba){ctx.fillStyle="#a0714b";ctx.fillRect(80,BOT,280,26);ctx.fillStyle="#8b5e3c";for(let i=0;i<6;i++)ctx.fillRect(84+i*46,BOT+4,40,2);
+        if(S.ice>0){ctx.fillStyle=`rgba(230,244,255,${0.85*S.ice})`;ctx.fillRect(X-10,BOT-3,W+20,6);}}
+      const cup=()=>{ctx.beginPath();ctx.moveTo(X,TOP);ctx.lineTo(X+6,BOT-8);ctx.quadraticCurveTo(X+8,BOT,X+18,BOT);ctx.lineTo(X+W-18,BOT);ctx.quadraticCurveTo(X+W-8,BOT,X+W-6,BOT-8);ctx.lineTo(X+W,TOP)};
+      ctx.save();cup();ctx.closePath();ctx.clip();
+      ctx.fillStyle=ba?"rgba(245,245,245,.92)":"rgba(235,240,243,.85)";ctx.fillRect(X,LQ,W,BOT-LQ);
+      const rd=prng(9),n=ba?220:Math.round(140*(1-Math.min(1,S.t/10)));for(let i=0;i<n;i++){ctx.fillStyle=["#ffffff","#e2e8f0","#f1f5f9"][i%3];ctx.beginPath();ctx.arc(X+10+rd()*(W-20),BOT-6-rd()*(ba?70:28),ba?2+rd()*2.5:3+rd()*4,0,Math.PI*2);ctx.fill();}
+      ctx.restore();
+      RL.glass(ctx,cup);ctx.save();cup();ctx.closePath();ctx.clip();RL.shine(ctx,X+14,TOP,14,BOT-TOP,.55);ctx.restore();
+      if(ba&&S.ice>0){const rd2=prng(17);for(let i=0;i<260*S.ice;i++){const yy=TOP+30+rd2()*(BOT-TOP-30),side=rd2()<0.5,xx=side?X+2+(yy-TOP)*0.03+rd2()*8:X+W-10-(yy-TOP)*0.03+rd2()*8;ctx.fillStyle="rgba(255,255,255,.9)";ctx.beginPath();ctx.arc(xx,yy,1+rd2()*1.4,0,Math.PI*2);ctx.fill();}}
+      if(!ba&&S.T>60){for(let i=0;i<5;i++){const yy=TOP-10-((ph*30+i*25)%80);RL.puff(ctx,X+W/2+Math.sin(ph+i)*30,yy,22,0.25*(1-((ph*30+i*25)%80)/80));}}
+      thermo(X+W-40,TOP-70,240,S.T);
+      if(ba&&S.ice>0.8){ctx.fillStyle="#1e3a8a";ctx.font="12.5px system-ui";ctx.fillText("nước dưới đáy cốc đóng băng: nhấc cốc, miếng gỗ dính theo",30,410);}
+    }
+    if(k==="burn"){
+      ctx.fillStyle="#374151";ctx.fillRect(110,330,240,62);ctx.fillStyle="#1f2937";ctx.beginPath();ctx.ellipse(230,330,70,10,0,0,Math.PI*2);ctx.fill();
+      if(S.run)for(let i=0;i<9;i++){const xx=170+i*15;RL.flame(ctx,xx,326,28+4*Math.sin(ph*9+i),6,["#e0f2fe","#60a5fa","#1d4ed8"],ph+i);}
+      ctx.fillStyle="#9ca3af";ctx.fillRect(150,252,160,6);ctx.fillRect(160,258,6,72);ctx.fillRect(294,258,6,72);
+      const X=170,W=120,TOP=150,BOT=252,LQ=180;
+      const cup=()=>{ctx.beginPath();ctx.moveTo(X,TOP);ctx.lineTo(X+4,BOT-6);ctx.quadraticCurveTo(X+6,BOT,X+14,BOT);ctx.lineTo(X+W-14,BOT);ctx.quadraticCurveTo(X+W-6,BOT,X+W-4,BOT-6);ctx.lineTo(X+W,TOP)};
+      ctx.save();cup();ctx.closePath();ctx.clip();ctx.fillStyle="rgba(205,228,240,.6)";ctx.fillRect(X,LQ,W,BOT-LQ);
+      if(S.T>50)for(let i=0;i<20;i++){ctx.strokeStyle="rgba(255,255,255,.8)";ctx.beginPath();ctx.arc(X+10+((i*37)%100),BOT-8-((ph*40+i*17)%(BOT-LQ-10)),1.5,0,Math.PI*2);ctx.stroke();}
+      ctx.restore();RL.glass(ctx,cup);
+      thermo(X+W-26,TOP-80,170,S.T);
+      ctx.fillStyle="#334155";ctx.font="12.5px system-ui";ctx.fillText("bếp gas (khí methane)",120,410);
+    }
+    if(k==="cl2"){
+      const X=150,W=150,TOP=110,BOT=370,f=Math.min(1,S.t/12);
+      const jar=()=>{ctx.beginPath();ctx.moveTo(X,TOP);ctx.lineTo(X,BOT);ctx.lineTo(X+W,BOT);ctx.lineTo(X+W,TOP)};
+      ctx.save();jar();ctx.closePath();ctx.clip();ctx.fillStyle=`rgba(190,205,70,${0.42*(1-0.85*f)})`;ctx.fillRect(X,TOP,W,BOT-TOP);
+      if(S.run)for(let i=0;i<6;i++)RL.puff(ctx,X+20+((i*31)%110),TOP+20+((ph*12+i*40)%120),26,0.35*f);
+      ctx.restore();RL.glass(ctx,jar);ctx.fillStyle="#cbd5e1";ctx.fillRect(X-6,TOP-8,W+12,8);
+      ctx.strokeStyle="#9ca3af";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(60,BOT-10);ctx.lineTo(60,200);ctx.lineTo(X+W/2,200);ctx.lineTo(X+W/2,250);ctx.stroke();
+      if(S.run&&S.t<14)RL.flame(ctx,X+W/2,262,40,9,["#ffffff","#f8fafc","#e2e8f0"],ph);
+      ctx.fillStyle="#334155";ctx.font="12.5px system-ui";ctx.fillText("bình khí chlorine",X+20,BOT+20);ctx.fillText("ống dẫn khí H₂",20,BOT+20);
+    }
+    if(k==="thermite"){
+      ctx.fillStyle="#d6c8a4";ctx.beginPath();ctx.ellipse(230,385,150,16,0,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#9ca3af";ctx.fillRect(170,250,120,6);ctx.fillRect(176,256,6,130);ctx.fillRect(278,256,6,130);
+      ctx.fillStyle="#b45309";ctx.beginPath();ctx.moveTo(185,170);ctx.lineTo(275,170);ctx.lineTo(258,250);ctx.lineTo(202,250);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#7c2d12";ctx.fillRect(185,166,90,8);
+      if(S.run){const a=S.t<8?1:Math.max(0,1-(S.t-8)/6);
+        RL.glow(ctx,230,160,110*a+20,[[0,`rgba(255,255,240,${a})`],[0.3,`rgba(255,220,120,${0.8*a})`],[1,"rgba(255,140,0,0)"]]);
+        S.fx.forEach(p=>{ctx.fillStyle=`rgba(255,${200+Math.round(55*p.a)},${Math.round(120*p.a)},${p.a})`;ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,Math.PI*2);ctx.fill();});
+        if(S.t>3){ctx.fillStyle=`rgba(255,${Math.round(150+80*a)},60,1)`;ctx.beginPath();ctx.ellipse(230,380,30+Math.min(30,S.t*3),6,0,0,Math.PI*2);ctx.fill();}
+      }else{ctx.strokeStyle="#cbd5e1";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(230,166);ctx.lineTo(236,120);ctx.stroke();}
+      ctx.fillStyle="#334155";ctx.font="12.5px system-ui";ctx.fillText("chén nung chứa hỗn hợp Al và Fe₂O₃, mồi bằng dây Mg",80,412);
+    }
+    if(k==="spark"){
+      ctx.strokeStyle="rgba(90,110,130,.85)";ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(230,230,110,0,Math.PI*2);ctx.stroke();
+      ctx.save();ctx.beginPath();ctx.arc(230,230,110,0,Math.PI*2);ctx.clip();RL.shine(ctx,150,120,20,220,.5);ctx.restore();
+      ctx.fillStyle="#6b7280";ctx.fillRect(90,226,100,8);ctx.fillRect(270,226,100,8);
+      if(S.run&&Math.sin(ph*23)>-0.2){ctx.strokeStyle="#e0e7ff";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(190,230);let x=190;while(x<270){x+=10;ctx.lineTo(x,230+(Math.random()-.5)*26)}ctx.stroke();RL.glow(ctx,230,230,60,[[0,"rgba(199,210,254,.6)"],[1,"rgba(199,210,254,0)"]]);}
+      ctx.fillStyle="#334155";ctx.font="12.5px system-ui";ctx.fillText("bình cầu chứa không khí (N₂, O₂), hai điện cực phóng tia lửa điện",30,380);
+    }
+    if(k==="leaf"){
+      RL.glow(ctx,70,70,70,[[0,"rgba(255,236,150,.9)"],[1,"rgba(255,236,150,0)"]]);ctx.fillStyle="#fcd34d";ctx.beginPath();ctx.arc(70,70,26,0,Math.PI*2);ctx.fill();
+      if(S.run){ctx.strokeStyle="rgba(253,224,71,.6)";ctx.lineWidth=3;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(100+i*8,90+i*14);ctx.lineTo(170+i*16,170+i*14);ctx.stroke();}}
+      const X=170,W=200,TOP=150,BOT=380;
+      const cup=()=>{ctx.beginPath();ctx.moveTo(X,TOP);ctx.lineTo(X+6,BOT-8);ctx.quadraticCurveTo(X+8,BOT,X+18,BOT);ctx.lineTo(X+W-18,BOT);ctx.quadraticCurveTo(X+W-8,BOT,X+W-6,BOT-8);ctx.lineTo(X+W,TOP)};
+      ctx.save();cup();ctx.closePath();ctx.clip();ctx.fillStyle="rgba(205,228,240,.55)";ctx.fillRect(X,180,W,BOT-180);
+      ctx.strokeStyle="#15803d";ctx.lineWidth=3;for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(X+50+i*20,BOT);ctx.quadraticCurveTo(X+40+i*22+Math.sin(ph+i)*6,300,X+60+i*18,220);ctx.stroke();
+        ctx.fillStyle="#16a34a";for(let j=0;j<4;j++){ctx.beginPath();ctx.ellipse(X+52+i*20+j*2,BOT-30-j*40,10,4,i+j,0,Math.PI*2);ctx.fill();}}
+      if(S.run)for(let i=0;i<24;i++){const yy=BOT-40-((ph*30+i*23)%160);ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(X+55+((i*29)%110),yy,1.8,0,Math.PI*2);ctx.stroke();}
+      ctx.restore();RL.glass(ctx,cup);
+      ctx.fillStyle="#334155";ctx.font="12.5px system-ui";ctx.fillText("cành rong trong nước, chiếu sáng: bọt khí O₂ thoát ra",120,410);
+    }
+  }
+  /* ---------- giản đồ năng lượng ---------- */
+  function diagram(){
+    const X0=500,W=cv.width,H=cv.height;ctx.fillStyle="#ffffff";ctx.fillRect(X0,0,W-X0,H);ctx.fillStyle="#e5e7eb";ctx.fillRect(X0,0,1,H);
+    ctx.fillStyle="#0f172a";ctx.font="14px system-ui";ctx.textAlign="left";ctx.fillText("Giản đồ năng lượng (không theo tỉ lệ)",X0+16,24);
+    // trục
+    ctx.strokeStyle="#475569";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(X0+40,390);ctx.lineTo(X0+40,52);ctx.stroke();ctx.beginPath();ctx.moveTo(X0+40,46);ctx.lineTo(X0+35,58);ctx.lineTo(X0+45,58);ctx.closePath();ctx.fillStyle="#475569";ctx.fill();
+    ctx.fillText("H",X0+20,56);ctx.font="12.5px system-ui";ctx.fillText("tiến trình phản ứng →",W-170,404);
+    ctx.beginPath();ctx.moveTo(X0+40,390);ctx.lineTo(W-14,390);ctx.stroke();
+    if(!S.run&&S.t===0){ctx.fillStyle="#64748b";ctx.font="14px system-ui";ctx.textAlign="center";ctx.fillText("Dự đoán, rồi bấm “Tiến hành” để hiện giản đồ",X0+(W-X0)/2,220);return}
+    const d=R.dH,sg=R.sign,mag=R.qual?95:40+110*Math.log10(1+Math.abs(d)/40)/Math.log10(1+2803/40);
+    const yR=sg<0?150:330,yP=yR-sg*mag;
+    const xr1=X0+60,xr2=X0+190,xp1=X0+250,xp2=W-80,ax=W-48;
+    ctx.strokeStyle="#0f172a";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(xr1,yR);ctx.lineTo(xr2,yR);ctx.moveTo(xp1,yP);ctx.lineTo(xp2,yP);ctx.stroke();
+    const pk=Math.min(yR,yP)-55;ctx.setLineDash([5,5]);ctx.strokeStyle="#64748b";ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(xr2,yR);ctx.bezierCurveTo(xr2+24,yR,xr2+16,pk,(xr2+xp1)/2,pk);ctx.bezierCurveTo(xp1-16,pk,xp1-24,yP,xp1,yP);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle="#0f172a";ctx.textAlign="center";const lbl=(t,x,y,mw)=>{ctx.font="12.5px system-ui";if(ctx.measureText(t).width>mw)ctx.font="11px system-ui";ctx.fillText(t,x,y)};lbl(side(R.r),(xr1+xr2)/2,yR-8,190);lbl(side(R.p),(xp1+xp2)/2,yP-8,210);
+    ctx.fillStyle="#64748b";ctx.font="12px system-ui";ctx.fillText("chất đầu",(xr1+xr2)/2,yR+18);ctx.fillText("sản phẩm",(xp1+xp2)/2,yP+18);
+    // mũi tên ΔrH ở mép phải, chữ ở góc trống
+    const col=sg<0?"#c2410c":"#1d4ed8";ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1.6;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(xr2,yR);ctx.lineTo(ax+8,yR);ctx.moveTo(xp2,yP);ctx.lineTo(ax+8,yP);ctx.stroke();ctx.setLineDash([]);
+    ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(ax,yR);ctx.lineTo(ax,yP+(sg<0?-10:10));ctx.stroke();ctx.beginPath();ctx.moveTo(ax,yP);ctx.lineTo(ax-6,yP+(sg<0?-12:12));ctx.lineTo(ax+6,yP+(sg<0?-12:12));ctx.closePath();ctx.fill();
+    ctx.save();ctx.translate(ax+18,(yR+yP)/2);ctx.rotate(-Math.PI/2);ctx.font="bold 12.5px system-ui";ctx.textAlign="center";ctx.fillText("ΔrH",0,0);ctx.restore();
+    const ty=sg<0?352:80;ctx.textAlign="left";ctx.font="bold 15px system-ui";ctx.fillText(R.qual?"ΔrH > 0":"ΔrH = "+vn(d)+" kJ",xr1,ty);
+    ctx.font="12.5px system-ui";ctx.fillText(sg<0?"tỏa nhiệt: H(sản phẩm) < H(chất đầu)":"thu nhiệt: H(sản phẩm) > H(chất đầu)",xr1,ty+20);
+  }
+  function draw(){macro();diagram()}
+  function step(dt){
+    S.t+=dt;const k=R.k;
+    if(k==="heat"){if(S.heat){S.gas=Math.min(1,S.gas+dt*0.08);if(Math.random()<dt*20)S.fx.push({x:330+Math.random()*16,y:330,r:1.5+Math.random()*1.5,a:.9})}}
+    S.fx.forEach(b=>{if(k==="heat"){b.y-=dt*40;b.a-=dt*0.6}else{b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=200*dt;b.a-=dt*0.7}});S.fx=S.fx.filter(b=>b.a>0&&(k!=="heat"||b.y>215));
+    if(k==="beaker"){S.T=25+R.dT*(1-Math.exp(-S.t/3.5));if(R.dT<0)S.ice=Math.max(0,Math.min(1,(0-S.T)/4))}
+    if(k==="burn")S.T=25+50*(1-Math.exp(-S.t/9));
+    if(k==="thermite"&&S.t<9)for(let i=0;i<Math.round(dt*160);i++)S.fx.push({x:230,y:160,vx:(Math.random()-.5)*300,vy:-80-Math.random()*220,a:1});
+  }
+  function loop(ts){const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;step(dt);draw();
+    if(S.run&&S.t<30&&$("#s-en").classList.contains("on"))raf=requestAnimationFrame(loop);else raf=null}
+  $("#en-r").onchange=()=>{if(raf)cancelAnimationFrame(raf);raf=null;reset()};
+  $("#en-reset").onclick=()=>{if(raf)cancelAnimationFrame(raf);raf=null;reset()};
+  $("#en-go").onclick=()=>{
+    const p=($('input[name="en-p"]:checked')||{}).value;
+    S={t:0,run:true,heat:true,T:25,gas:0,fx:[],ice:0};$("#en-go").disabled=true;
+    if(R.k==="heat")$("#en-stop").style.display="";
+    const ok=p&&+p===R.sign,typ=R.sign<0?"tỏa nhiệt":"thu nhiệt";
+    $("#en-note").innerHTML=(p?ok?'<span class="pill p-ok">Dự đoán đúng</span> ':'<span class="pill p-bad">Dự đoán chưa đúng</span> ':'<span class="pill p-mid">Chưa chọn dự đoán</span> ')+`Phản ứng <b>${typ}</b>${R.qual?"":` (Δ<sub>r</sub>H°<sub>298</sub> = ${vn(R.dH)} kJ)`}. ${R.note}`;
+    addLog("Enthalpy",`${R.n}: dự đoán ${p?(+p<0?"tỏa nhiệt":"thu nhiệt"):"chưa chọn"}`,p?(ok?"đúng":"sai")+` (${typ})`:"chưa dự đoán");
+    last=performance.now();if(!raf)raf=requestAnimationFrame(loop);
+  };
+  $("#en-stop").onclick=()=>{S.heat=!S.heat;$("#en-stop").textContent=S.heat?"Ngừng đun nóng":"Đun nóng lại";if(!raf&&S.run){last=performance.now();raf=requestAnimationFrame(loop)}};
+  $("#en-chk").onclick=()=>{
+    const v=parseFloat(String($("#en-in").value).replace(/\s/g,"").replace(",","."));tries++;
+    const ok=isFinite(v)&&Math.abs(v-R.dH)<=1.5;
+    const sp=sum(R.p),sr=sum(R.r),f=a=>a.map(([fm,c,h])=>`${c===1?"":String(c).replace(".",",")+" × "}(${String(h).replace(".",",")})`).join(" + ");
+    let h=ok?'<span class="pill p-ok">Đúng</span> ':'<span class="pill p-bad">'+(isFinite(v)?"Chưa đúng":"Chưa nhập số")+'</span> ';
+    if(ok||tries>=2){h+=`<div class="cf-l" style="font-size:15.5px;margin-top:6px">Σ Δ<sub>f</sub>H(sản phẩm) = ${f(R.p)} = ${String(Math.round(sp*10)/10).replace(".",",")} kJ<br>Σ Δ<sub>f</sub>H(chất đầu) = ${f(R.r)} = ${String(Math.round(sr*10)/10).replace(".",",")} kJ<br>Δ<sub>r</sub>H°<sub>298</sub> = ${String(Math.round(sp*10)/10).replace(".",",")} - (${String(Math.round(sr*10)/10).replace(".",",")}) = <b>${vn(R.dH)} kJ</b> → phản ứng ${R.sign<0?"tỏa nhiệt":"thu nhiệt"}.</div>`+(R.eb?`<p class="note" style="margin:4px 0 0">${R.eb}</p>`:"");}
+    else h+="Gợi ý: nhân Δ<sub>f</sub>H của mỗi chất với hệ số; Δ<sub>f</sub>H của đơn chất bền bằng 0; chú ý dấu khi trừ. Thử lại, lần sai thứ hai phần mềm sẽ hiện lời giải.";
+    $("#en-sol").innerHTML=h;
+    addLog("Enthalpy",`${R.n}: tính ΔrH = ${isFinite(v)?String(v).replace(".",","):"?"} kJ`,ok?"đúng":`sai (đúng: ${vn(R.dH)} kJ)`);
+  };
+  fillSel();reset();
+  return {draw};
+})();
+
+/* =====================================================================
+   11. TỐC ĐỘ PHẢN ỨNG (Chương 6)
+   ===================================================================== */
+const TD=(()=>{
+  const PRE={c:{rx:"caco3",A:{c:1,t:25,s:"v",x:0},B:{c:2,t:25,s:"v",x:0}},t:{rx:"caco3",A:{c:1,t:25,s:"v",x:0},B:{c:1,t:45,s:"v",x:0}},
+    s:{rx:"caco3",A:{c:1,t:25,s:"v",x:0},B:{c:1,t:25,s:"b",x:0}},x:{rx:"h2o2",A:{c:1,t:25,s:"v",x:0},B:{c:1,t:25,s:"v",x:1}}};
+  const FN={c:"nồng độ HCl",t:"nhiệt độ",s:"diện tích bề mặt (dạng đá vôi)",x:"chất xúc tác"};
+  const VMAX={caco3:247.9,h2o2:218.7},TMAX=300;
+  let rx="caco3",A={},B={},S=null,raf=null,last=0,hov=null;
+  const cv=$("#td-cv"),ctx=cv.getContext("2d");
+  const kOf=o=>rx==="caco3"?0.010*o.c*Math.pow(2,(o.t-25)/10)*(o.s==="b"?6:1):(o.x?0.035:0.0004)*Math.pow(2,(o.t-25)/10);
+  const V=(o,t)=>VMAX[rx]*(1-Math.exp(-kOf(o)*t));
+  const f1=x=>String(Math.round(x*10)/10).replace(".",",");
+  function rows(){
+    const sel=(k,opts,who)=>`<select data-td="${k}" data-w="${who}">${opts.map(([v,l])=>`<option value="${v}"${String((who==="A"?A:B)[k])===String(v)?" selected":""}>${l}</option>`).join("")}</select>`;
+    const T=[[25,"25 °C"],[35,"35 °C"],[45,"45 °C"],[55,"55 °C"]];
+    let h=rx==="caco3"?`<tr><td style="text-align:left">Chất phản ứng</td><td colspan="2">1 g đá vôi (CaCO₃) + 50 mL dung dịch HCl (dư)</td></tr>
+      <tr><td style="text-align:left">Nồng độ HCl</td><td>${sel("c",[[0.5,"0,5 M"],[1,"1 M"],[2,"2 M"]],"A")}</td><td>${sel("c",[[0.5,"0,5 M"],[1,"1 M"],[2,"2 M"]],"B")}</td></tr>
+      <tr><td style="text-align:left">Nhiệt độ</td><td>${sel("t",T,"A")}</td><td>${sel("t",T,"B")}</td></tr>
+      <tr><td style="text-align:left">Dạng đá vôi</td><td>${sel("s",[["v","viên"],["b","bột"]],"A")}</td><td>${sel("s",[["v","viên"],["b","bột"]],"B")}</td></tr>`
+     :`<tr><td style="text-align:left">Chất phản ứng</td><td colspan="2">20 mL dung dịch H₂O₂ 3%</td></tr>
+      <tr><td style="text-align:left">Nhiệt độ</td><td>${sel("t",T,"A")}</td><td>${sel("t",T,"B")}</td></tr>
+      <tr><td style="text-align:left">Chất xúc tác MnO₂</td><td>${sel("x",[[0,"không"],[1,"có (0,5 g)"]],"A")}</td><td>${sel("x",[[0,"không"],[1,"có (0,5 g)"]],"B")}</td></tr>`;
+    $("#td-set tbody").innerHTML=h;
+    $$("[data-td]").forEach(s=>s.onchange=()=>{const o=s.dataset.w==="A"?A:B,k=s.dataset.td;o[k]=k==="s"?s.value:+s.value;reset(false)});
+    fair();
+  }
+  function diffs(){const ks=rx==="caco3"?["c","t","s"]:["t","x"];return ks.filter(k=>String(A[k])!==String(B[k]))}
+  function fair(){const d=diffs(),el=$("#td-fair");
+    if(!d.length)el.innerHTML='<span class="pill p-mid">Hai bình giống hệt nhau</span> Không rút ra được kết luận về yếu tố nào.';
+    else if(d.length===1)el.innerHTML=`<span class="pill p-ok">Thí nghiệm công bằng</span> Chỉ thay đổi ${FN[d[0]]}, các điều kiện khác giữ nguyên.`;
+    else el.innerHTML=`<span class="pill p-bad">Chưa công bằng</span> Đang thay đổi ${d.length} yếu tố cùng lúc (${d.map(k=>FN[k]).join(", ")}), chưa thể kết luận yếu tố nào làm thay đổi tốc độ.`}
+  function preset(){const p=PRE[$("#td-f").value];rx=p.rx;A={...p.A};B={...p.B};rows();reset(true)}
+  function reset(clearP){if(raf)cancelAnimationFrame(raf);raf=null;S={t:0,run:false,bubA:[],bubB:[],logged:false,dA:prng(3),dB:prng(8)};$("#td-go").textContent="Bắt đầu";
+    $("#td-tab tbody").innerHTML="";if(clearP)$$('input[name="td-p"]').forEach(x=>x.checked=false);fair();draw()}
+  /* ---- vẽ ---- */
+  function flask(cx,o,f,bubs,col,label){
+    const base=392,neck=214,bw=150,nw=30,lq=320;
+    const sh=()=>{ctx.beginPath();ctx.moveTo(cx-nw/2,neck);ctx.lineTo(cx-nw/2,neck+40);ctx.lineTo(cx-bw/2,base-10);ctx.quadraticCurveTo(cx-bw/2,base,cx-bw/2+12,base);ctx.lineTo(cx+bw/2-12,base);ctx.quadraticCurveTo(cx+bw/2,base,cx+bw/2,base-10);ctx.lineTo(cx+nw/2,neck+40);ctx.lineTo(cx+nw/2,neck)};
+    if(o.t>25){ctx.fillStyle="rgba(196,224,242,.45)";ctx.fillRect(cx-bw/2-18,332,bw+36,60);ctx.strokeStyle="rgba(90,110,130,.7)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-bw/2-18,318);ctx.lineTo(cx-bw/2-18,392);ctx.lineTo(cx+bw/2+18,392);ctx.lineTo(cx+bw/2+18,318);ctx.stroke();ctx.strokeStyle="rgba(120,160,190,.8)";ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx-bw/2-18,332);ctx.lineTo(cx+bw/2+18,332);ctx.stroke();ctx.fillStyle="#b91c1c";ctx.font="bold 11.5px system-ui";ctx.textAlign="left";ctx.fillText("nước "+o.t+" °C",cx+bw/2-34,312);}
+    ctx.save();sh();ctx.closePath();ctx.clip();
+    const lw=(y)=>bw/2-(bw/2-nw/2)*(base-y)/(base-neck-40);
+    ctx.fillStyle="rgba(222,236,245,.7)";ctx.fillRect(cx-bw/2,lq,bw,base-lq);
+    const rd=prng(11);
+    if(rx==="caco3"){const left=1-f;
+      if(o.s==="v"){for(let i=0;i<5;i++){const x=cx-44+i*22,s=11*Math.sqrt(Math.max(0,left))+1;if(left<0.02)continue;ctx.fillStyle=["#e7e5e4","#d6d3d1","#f5f5f4"][i%3];ctx.beginPath();for(let j=0;j<7;j++){const a=j/7*Math.PI*2,rr2=s*(0.75+0.35*rd());ctx.lineTo(x+rr2*Math.cos(a),base-12-s*0.5+rr2*Math.sin(a)*0.7)}ctx.closePath();ctx.fill();ctx.strokeStyle="rgba(120,113,108,.5)";ctx.stroke();}}
+      else{const n=Math.round(380*Math.max(0,left));for(let i=0;i<n;i++){ctx.fillStyle=["#f5f5f4","#e7e5e4","#ffffff"][i%3];ctx.beginPath();ctx.arc(cx-62+rd()*124,base-4-rd()*8,1.3,0,Math.PI*2);ctx.fill();}
+        if(f>0.02&&f<0.98){ctx.fillStyle=`rgba(255,255,255,${0.25*(1-f)})`;ctx.fillRect(cx-bw/2,lq,bw,base-lq)}}
+    }else if(o.x){for(let i=0;i<260;i++){ctx.fillStyle=["#1c1917","#292524","#44403c"][i%3];ctx.beginPath();ctx.arc(cx-55+rd()*110,base-4-rd()*7,1.4,0,Math.PI*2);ctx.fill();}}
+    bubs.forEach(b=>{ctx.strokeStyle=`rgba(255,255,255,${b.a})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.stroke();});
+    const rate=S.run?kOf(o)*VMAX[rx]*Math.exp(-kOf(o)*S.t):0;if(rate>2.5){ctx.fillStyle=`rgba(255,255,255,${Math.min(.7,rate/12)})`;ctx.fillRect(cx-60,lq-2,120,6);}
+    ctx.strokeStyle="rgba(150,175,195,.9)";ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(cx-lw(lq),lq);ctx.lineTo(cx+lw(lq),lq);ctx.stroke();
+    ctx.restore();RL.glass(ctx,sh);ctx.save();sh();ctx.closePath();ctx.clip();RL.shine(ctx,cx-50,neck,12,base-neck,.5);ctx.restore();
+    ctx.fillStyle="#8b5e3c";ctx.fillRect(cx-nw/2-3,neck-14,nw+6,16);
+    // ống dẫn và xi lanh
+    const sy=78,sx=cx-96,sw=180;
+    ctx.strokeStyle="rgba(120,140,160,.9)";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,neck-14);ctx.lineTo(cx,140);ctx.lineTo(sx-14,140);ctx.lineTo(sx-14,sy);ctx.lineTo(sx,sy);ctx.stroke();
+    const v=V(o,S.t),px=sx+12+(v/250)*(sw-24);
+    ctx.fillStyle="rgba(240,246,250,.7)";rr(ctx,sx,sy-14,sw,28,6);ctx.fill();ctx.strokeStyle="rgba(90,110,130,.85)";ctx.lineWidth=1.6;ctx.stroke();
+    ctx.fillStyle=col==="A"?"rgba(37,99,235,.14)":"rgba(234,88,12,.14)";ctx.fillRect(sx+4,sy-10,px-sx-4,20);
+    ctx.fillStyle="#475569";for(let i=0;i<=5;i++){const x=sx+12+i*(sw-24)/5;ctx.fillRect(x,sy+6,1,8);ctx.font="10px system-ui";ctx.textAlign="center";ctx.fillText(i*50,x,sy+26);}
+    ctx.fillStyle="#334155";ctx.fillRect(px-3,sy-13,6,26);ctx.fillRect(px,sy-3,sx+sw+40-px,6);ctx.fillRect(sx+sw+40,sy-12,6,24);
+    ctx.font="11px system-ui";ctx.textAlign="left";ctx.fillStyle="#475569";ctx.fillText("mL",sx+sw+4,sy+26);
+    ctx.fillStyle=col==="A"?"#1d4ed8":"#c2410c";ctx.font="bold 15px system-ui";ctx.textAlign="center";ctx.fillText("Bình "+col,cx,412);
+    ctx.font="12px system-ui";ctx.fillStyle="#334155";ctx.fillText(label,cx,428-0);
+  }
+  function lab(o){return rx==="caco3"?`HCl ${String(o.c).replace(".",",")} M · ${o.t} °C · ${o.s==="v"?"viên":"bột"}`:`H₂O₂ 3% · ${o.t} °C · ${o.x?"có MnO₂":"không xúc tác"}`}
+  function graph(){
+    const X0=560,Y0=40,W=370,H=330,x=t=>X0+t/TMAX*W,y=v=>Y0+H-v/260*H;
+    ctx.fillStyle="#fff";ctx.fillRect(X0-50,0,cv.width-X0+50,cv.height);
+    ctx.fillStyle="#0f172a";ctx.font="14px system-ui";ctx.textAlign="left";ctx.fillText("Thể tích khí thu được theo thời gian",X0-30,22);
+    ctx.strokeStyle="#e5e7eb";ctx.lineWidth=1;ctx.font="11.5px system-ui";ctx.fillStyle="#64748b";
+    for(let v=0;v<=250;v+=50){ctx.beginPath();ctx.moveTo(X0,y(v));ctx.lineTo(X0+W,y(v));ctx.stroke();ctx.textAlign="right";ctx.fillText(v,X0-6,y(v)+4)}
+    for(let t=0;t<=TMAX;t+=60){ctx.beginPath();ctx.moveTo(x(t),Y0);ctx.lineTo(x(t),Y0+H);ctx.stroke();ctx.textAlign="center";ctx.fillText(t,x(t),Y0+H+16)}
+    ctx.fillText("t (s)",X0+W-10,Y0+H+32);ctx.save();ctx.translate(X0-38,Y0+H/2);ctx.rotate(-Math.PI/2);ctx.textAlign="center";ctx.fillText("V khí (mL)",0,0);ctx.restore();
+    ctx.strokeStyle="#94a3b8";ctx.beginPath();ctx.moveTo(X0,Y0);ctx.lineTo(X0,Y0+H);ctx.lineTo(X0+W,Y0+H);ctx.stroke();
+    [[A,"#2563eb","A"],[B,"#ea580c","B"]].forEach(([o,c,n])=>{ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();const tt=S.t;for(let t=0;t<=tt;t+=Math.max(0.5,tt/300))ctx.lineTo(x(t),y(V(o,t)));ctx.lineTo(x(tt),y(V(o,tt)));ctx.stroke();
+      if(tt>0){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x(tt),y(V(o,tt)),4,0,Math.PI*2);ctx.fill();ctx.fillStyle="#0f172a";ctx.font="bold 12px system-ui";ctx.textAlign="left";ctx.fillText(n,x(tt)+7,y(V(o,tt))+(n==="A"?12:-6));}});
+    if(hov!=null&&hov<=S.t&&S.t>0){const t=hov;ctx.strokeStyle="#334155";ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x(t),Y0);ctx.lineTo(x(t),Y0+H);ctx.stroke();ctx.setLineDash([]);
+      const bx=Math.min(x(t)+8,X0+W-150);ctx.fillStyle="rgba(255,255,255,.95)";rr(ctx,bx,Y0+8,145,58,6);ctx.fill();ctx.strokeStyle="#cbd5e1";ctx.stroke();
+      ctx.fillStyle="#0f172a";ctx.font="12px system-ui";ctx.textAlign="left";ctx.fillText(`t = ${Math.round(t)} s`,bx+8,Y0+24);ctx.fillText(`A: ${f1(V(A,t))} mL`,bx+8,Y0+40);ctx.fillText(`B: ${f1(V(B,t))} mL`,bx+8,Y0+56);
+      ctx.fillStyle="#2563eb";ctx.fillRect(bx+130,Y0+33,8,8);ctx.fillStyle="#ea580c";ctx.fillRect(bx+130,Y0+49,8,8);}
+    ctx.textAlign="left";ctx.font="12px system-ui";ctx.fillStyle="#2563eb";ctx.fillRect(X0+6,Y0+H+40,14,3);ctx.fillStyle="#0f172a";ctx.fillText("Bình A",X0+24,Y0+H+44);
+    ctx.fillStyle="#ea580c";ctx.fillRect(X0+90,Y0+H+40,14,3);ctx.fillStyle="#0f172a";ctx.fillText("Bình B",X0+108,Y0+H+44);
+  }
+  function draw(){RL.bench(ctx,0,510,cv.height,392);ctx.fillStyle="#0f172a";ctx.font="14px system-ui";ctx.textAlign="left";ctx.fillText(rx==="caco3"?"CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O":"2H₂O₂ → 2H₂O + O₂↑",14,22);
+    flask(130,A,1-Math.exp(-kOf(A)*S.t),S.bubA,"A",lab(A));flask(380,B,1-Math.exp(-kOf(B)*S.t),S.bubB,"B",lab(B));graph();
+    $("#td-kv").innerHTML=`<span>t = <b>${Math.round(S.t)}</b> s</span><span style="color:#1d4ed8">V(A) = <b>${f1(V(A,S.t))}</b> mL</span><span style="color:#c2410c">V(B) = <b>${f1(V(B,S.t))}</b> mL</span><span class="note">Khí tối đa: ${f1(VMAX[rx])} mL (${rx==="caco3"?"0,01 mol CO₂":"0,0088 mol O₂"})</span>`;}
+  function bub(arr,o,cx,dt){const rate=kOf(o)*VMAX[rx]*Math.exp(-kOf(o)*S.t),n=rate*dt*3;for(let i=0;i<n||Math.random()<n;i++){arr.push({x:cx-55+Math.random()*110,y:384-Math.random()*6,r:1+Math.random()*2,a:.9,v:30+Math.random()*30});if(i>40)break}
+    arr.forEach(b=>{b.y-=b.v*dt*3;b.x+=(Math.random()-.5)*2});for(let i=arr.length-1;i>=0;i--)if(arr[i].y<322)arr.splice(i,1);if(arr.length>400)arr.splice(0,arr.length-400)}
+  function loop(ts){const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;const sp=[2,4,8,12,20][+$("#td-v").value-1];
+    if(S.run){S.t=Math.min(TMAX,S.t+dt*sp);bub(S.bubA,A,130,dt);bub(S.bubB,B,380,dt);if(S.t>=TMAX){S.run=false;$("#td-go").textContent="Bắt đầu";verdict()}}
+    draw();raf=(S.run&&$("#s-td").classList.contains("on"))?requestAnimationFrame(loop):null}
+  function verdict(){if(S.logged)return;S.logged=true;const ka=kOf(A),kb=kOf(B),ans=Math.abs(ka-kb)<1e-9?"=":ka>kb?"A":"B",p=($('input[name="td-p"]:checked')||{}).value,d=diffs();
+    const r=ans==="="?1:Math.max(ka,kb)/Math.min(ka,kb);
+    $("#td-fair").innerHTML+=`<br>${p?(p===ans?'<span class="pill p-ok">Dự đoán đúng</span>':'<span class="pill p-bad">Dự đoán chưa đúng</span>'):'<span class="pill p-mid">Chưa chọn dự đoán</span>'} ${ans==="="?"Hai bình thu khí như nhau.":`Bình ${ans} thu khí nhanh hơn: tốc độ ban đầu gấp khoảng ${String(Math.round(r*10)/10).replace(".",",")} lần.`}${d.length===1&&d[0]==="t"?` Theo Van't Hoff (γ = 2): tăng ${Math.abs(A.t-B.t)} °C thì tốc độ tăng 2<sup>${Math.abs(A.t-B.t)/10}</sup> = ${Math.pow(2,Math.abs(A.t-B.t)/10)} lần.`:""}`;
+    addLog("Tốc độ phản ứng",`${d.length?d.map(k=>FN[k]).join(", "):"không đổi yếu tố"}; ${lab(A)} | ${lab(B)}; dự đoán ${p||"chưa chọn"}`,p?(p===ans?"đúng":"sai")+` (nhanh hơn: ${ans==="="?"như nhau":"bình "+ans})`:"chưa dự đoán")}
+  $("#td-f").onchange=preset;
+  $("#td-go").onclick=()=>{if(S.t>=TMAX)reset(false);S.run=!S.run;$("#td-go").textContent=S.run?"Tạm dừng":"Tiếp tục";if(S.run){last=performance.now();if(!raf)raf=requestAnimationFrame(loop)}};
+  $("#td-reset").onclick=()=>reset(false);
+  $("#td-rec").onclick=()=>{if(S.t<=0)return;const t=S.t,va=V(A,t),vb=V(B,t);$("#td-tab tbody").insertAdjacentHTML("beforeend",`<tr><td>${Math.round(t)}</td><td>${f1(va)}</td><td>${f1(vb)}</td><td>${String((va/t).toFixed(2)).replace(".",",")}</td><td>${String((vb/t).toFixed(2)).replace(".",",")}</td></tr>`);
+    addLog("Tốc độ phản ứng",`t = ${Math.round(t)} s: V(A) = ${f1(va)} mL, V(B) = ${f1(vb)} mL`,`v(A) = ${(va/t).toFixed(2).replace(".",",")} mL/s; v(B) = ${(vb/t).toFixed(2).replace(".",",")} mL/s`)};
+  cv.addEventListener("mousemove",e=>{const r=cv.getBoundingClientRect(),k=cv.width/r.width,px=(e.clientX-r.left)*k,py=(e.clientY-r.top)*k;
+    hov=(px>=560&&px<=930&&py>=40&&py<=370)?(px-560)/370*TMAX:null;if(!raf)draw()});
+  cv.addEventListener("mouseleave",()=>{hov=null;if(!raf)draw()});
+  preset();
+  return {draw};
+})();
+
+/* =====================================================================
+   12. HALOGEN (Chương 7)
+   ===================================================================== */
+const HL=(()=>{
+  const ORD={Cl:3,Br:2,I:1},NAME={Cl:"chlorine",Br:"bromine",I:"iodine"};
+  // màu theo thực tế
+  const AQ={Cl:[222,232,170,.35],Br:[236,150,40,.62],I:[150,72,22,.78]};        // trong nước / dung dịch muối
+  const HX={Cl:[214,226,150,.45],Br:[232,110,30,.85],I:[128,40,150,.85]};       // trong hexane
+  const PPT={F:null,Cl:[250,250,250],Br:[240,230,175],I:[236,206,60]};
+  const PNAME={F:"không có kết tủa",Cl:"kết tủa trắng",Br:"kết tủa vàng nhạt",I:"kết tủa vàng"};
+  const cv=$("#hl-cv"),ctx=cv.getContext("2d");
+  let mode="d",rg="Cl",S=null,raf=null,last=0;
+  const tubes=()=>mode==="d"?["Cl","Br","I"]:["F","Cl","Br","I"];
+  const xs=()=>mode==="d"?[300,480,660]:[240,400,560,720];
+  function outcome(y){ // y: halide trong ống
+    if(mode==="a")return {ppt:y!=="F",col:PPT[y],txt:y==="F"?"NaF + AgNO₃: không có kết tủa (AgF tan trong nước)":`Na${y} + AgNO₃ → Ag${y}↓ (${PNAME[y].replace("kết tủa ","")}) + NaNO₃`};
+    const re=ORD[rg]>ORD[y],sp=re?y:rg;
+    return {re,sp,txt:re?`${rg}₂ + 2Na${y} → 2Na${rg} + ${y}₂ &nbsp;·&nbsp; quá trình khử: ${rg}₂ + 2e → 2${rg}⁻; quá trình oxi hóa: 2${y}⁻ → ${y}₂ + 2e`:
+      (rg===y?`${rg}₂ + Na${y}: không có phản ứng (cùng nguyên tố)`:`${rg}₂ + Na${y}: không phản ứng, vì ${rg}₂ có tính oxi hóa yếu hơn ${y}₂; màu trong ống là màu của chính ${rg}₂`)};
+  }
+  function pred(){
+    const T=tubes(),nm=y=>"Na"+y;
+    $("#hl-pred").innerHTML="<b>Dự đoán:</b> "+T.map((y,i)=>`<label style="margin-right:12px">Ống ${i+1} (${nm(y)}) <select data-hp="${i}">${mode==="d"?'<option value="">- chọn -</option><option value="1">có phản ứng</option><option value="0">không phản ứng</option>':'<option value="">- chọn -</option>'+["F","Cl","Br","I"].map(k=>`<option value="${k}">${PNAME[k]}</option>`).join("")}</select></label>`).join("");
+  }
+  function reset(){if(raf)cancelAnimationFrame(raf);raf=null;mode=$("#hl-m").value;rg=$("#hl-r").value;
+    $("#hl-rl").style.display=mode==="d"?"":"none";$("#hl-st").style.display=$("#hl-hx").style.display=mode==="d"?"":"none";
+    $("#hl-st").disabled=$("#hl-hx").disabled=true;$("#hl-go").disabled=false;
+    S={t:0,run:false,added:false,starch:0,hex:0,shake:0,phase:"",logged:false};pred();$("#hl-res").innerHTML="";
+    $("#hl-note").innerHTML=mode==="d"?"Màu theo thực tế: nước chlorine vàng lục rất nhạt; bromine trong nước màu vàng cam; iodine trong dung dịch muối iodide màu nâu. Hồ tinh bột gặp iodine chuyển màu xanh tím đậm. Trong lớp hexane: bromine màu cam, iodine màu tím.":
+      "AgCl kết tủa trắng, AgBr kết tủa vàng nhạt, AgI kết tủa vàng; AgF tan nên NaF không tạo kết tủa. Để ngoài ánh sáng, AgCl và AgBr bị phân hủy dần, hóa xám đen.";
+    draw()}
+  const mix=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f);
+  function tubeP(X,TOP,BOT,W){const R=W/2;ctx.beginPath();ctx.moveTo(X,TOP);ctx.lineTo(X,BOT-R);ctx.arc(X+R,BOT-R,R,Math.PI,0,true);ctx.lineTo(X+W,TOP)}
+  function draw(){
+    const W=cv.width,H=cv.height,ph=performance.now()/1000;RL.bench(ctx,0,W,H,396);
+    ctx.fillStyle="#0f172a";ctx.font="14px system-ui";ctx.textAlign="left";
+    ctx.fillText(mode==="d"?`Thuốc thử: ${rg==="Cl"?"nước chlorine":rg==="Br"?"nước bromine":"dung dịch iodine"} (${rg}₂)`:"Thuốc thử: dung dịch AgNO₃",16,26);
+    const T=tubes(),X=xs(),TW=56,TOP=120,BOT=370;
+    // giá ống nghiệm (phía sau)
+    ctx.fillStyle="#a47148";ctx.fillRect(X[0]-60,300,X[X.length-1]-X[0]+176,12);ctx.fillStyle="#8b5e3c";ctx.fillRect(X[0]-54,312,10,84);ctx.fillRect(X[X.length-1]+100,312,10,84);
+    T.forEach((y,i)=>{
+      const x=X[i],ti=i*1.6,f=S.added?Math.max(0,Math.min(1,(S.t-ti-0.9)/1.3)):0,o=outcome(y);
+      const lq=S.added&&S.t>ti+0.7?236:256,jig=S.shake>0?Math.sin(ph*40+i)*3*S.shake:0,xx=x+jig;
+      ctx.save();tubeP(xx,TOP,BOT,TW);ctx.closePath();ctx.clip();ctx.fillStyle="rgba(240,246,250,.35)";ctx.fillRect(xx,TOP,TW,BOT-TOP);
+      let base=[236,242,246,.55];
+      if(mode==="d"){
+        let c=mix(base,AQ[o.sp],f);
+        if(S.starch&&o.sp==="I")c=mix(c,[44,36,110,.92],S.starch);
+        if(S.hex>0){const hy=lq-22;const hc=mix([248,250,252,.5],HX[o.sp],S.hex);const ac=mix(c,[236,242,246,.55],S.hex*0.75);
+          ctx.fillStyle=`rgba(${ac.slice(0,3).map(Math.round)},${ac[3]})`;ctx.fillRect(xx,lq+22,TW,BOT-lq);
+          ctx.fillStyle=`rgba(${hc.slice(0,3).map(Math.round)},${hc[3]})`;ctx.fillRect(xx,hy,TW,44);
+          ctx.strokeStyle="rgba(100,116,139,.6)";ctx.beginPath();ctx.moveTo(xx,lq+22);ctx.lineTo(xx+TW,lq+22);ctx.stroke();}
+        else{const g=ctx.createLinearGradient(0,lq,0,BOT);const c2=mix(base,c,0.85);g.addColorStop(0,`rgba(${c.slice(0,3).map(Math.round)},${c[3]})`);g.addColorStop(f<1?Math.max(0.05,f):1,`rgba(${c.slice(0,3).map(Math.round)},${c[3]})`);g.addColorStop(1,`rgba(${c2.slice(0,3).map(Math.round)},${c2[3]})`);ctx.fillStyle=g;ctx.fillRect(xx,lq,TW,BOT-lq);}
+      }else{
+        ctx.fillStyle=`rgba(${base.slice(0,3)},${base[3]})`;ctx.fillRect(xx,lq,TW,BOT-lq);
+        if(o.ppt&&f>0){const st=Math.max(0,Math.min(1,(S.t-ti-3)/3.5)),cl=f*(1-st*0.85),col=o.col;
+          ctx.fillStyle=`rgba(${col},${0.82*cl})`;ctx.fillRect(xx,lq,TW,BOT-lq);
+          const rd=prng(31+i);for(let k=0;k<260*cl;k++){ctx.fillStyle=`rgba(${col.map(v=>v-55)},${0.7*cl})`;ctx.beginPath();ctx.arc(xx+rd()*TW,lq+rd()*(BOT-lq),1.1,0,Math.PI*2);ctx.fill();}
+          if(st>0){const sy=BOT-14-20*st;ctx.fillStyle=`rgba(${col},.98)`;ctx.fillRect(xx,sy,TW,BOT-sy);ctx.strokeStyle=`rgba(${col.map(v=>v-70)},.8)`;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(xx,sy);for(let q=0;q<=TW;q+=4)ctx.lineTo(xx+q,sy+Math.sin(q*0.7+i)*1.2);ctx.stroke();
+            ctx.fillStyle=`rgba(${col.map(v=>v-60)},.75)`;const rd2=prng(57+i);for(let k=0;k<90*st;k++){ctx.beginPath();ctx.arc(xx+4+rd2()*(TW-8),BOT-6-rd2()*20*st,1,0,Math.PI*2);ctx.fill();}}}
+      }
+      ctx.strokeStyle="rgba(150,175,195,.9)";ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(xx+TW/2,lq,TW/2,3,0,0,Math.PI);ctx.stroke();
+      ctx.restore();RL.glass(ctx,()=>tubeP(xx,TOP,BOT,TW));ctx.strokeStyle="rgba(90,110,130,.85)";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(xx+TW/2,TOP,TW/2+3,4,0,0,Math.PI*2);ctx.stroke();
+      ctx.save();tubeP(xx,TOP,BOT,TW);ctx.closePath();ctx.clip();RL.shine(ctx,xx+8,TOP,10,BOT-TOP,.6);RL.shine(ctx,xx+TW-14,TOP,6,BOT-TOP,.3);ctx.restore();
+      ctx.fillStyle="#0f172a";ctx.font="bold 14px system-ui";ctx.textAlign="center";ctx.fillText(`Ống ${i+1}: Na${y}`,x+TW/2,BOT+24);
+      if(S.added&&f>=1){ctx.font="12px system-ui";ctx.fillStyle="#334155";const t=mode==="a"?PNAME[y]:(S.hex>0.9?(o.sp==="I"?"lớp hexane tím":o.sp==="Br"?"lớp hexane cam":"lớp hexane vàng lục nhạt"):S.starch>0.9&&o.sp==="I"?"xanh tím đậm":o.re?(o.sp==="Br"?"vàng cam (Br₂)":"nâu (I₂)"):"không phản ứng");ctx.fillText(t,x+TW/2,BOT+40-0);}
+      // giọt đang rơi
+      if(S.added&&S.t>ti&&S.t<ti+0.9){const k=(S.t-ti)/0.9;for(let d=0;d<3;d++){const yy=96+((k*3+d/3)%1)*150;if(yy<lq){ctx.fillStyle=mode==="d"?`rgba(${AQ[rg].slice(0,3)},.9)`:"rgba(230,240,248,.95)";ctx.beginPath();ctx.ellipse(x+TW/2,yy,3,4,0,0,Math.PI*2);ctx.fill();}}}
+    });
+    // ống nhỏ giọt
+    if(S.added&&S.t<T.length*1.6+0.4){const i=Math.min(T.length-1,Math.floor(S.t/1.6)),x=X[i]+TW/2;
+      ctx.fillStyle="#1f2937";rr(ctx,x-9,24,18,30,8);ctx.fill();ctx.fillStyle="rgba(235,242,248,.8)";ctx.fillRect(x-5,52,10,40);ctx.strokeStyle="#94a3b8";ctx.strokeRect(x-5,52,10,40);
+      ctx.fillStyle=mode==="d"?`rgba(${AQ[rg].slice(0,3)},.9)`:"rgba(230,240,248,.95)";ctx.fillRect(x-4,62,8,28);}
+  }
+  function step(dt){S.t+=dt;if(S.shake>0){S.shake=Math.max(0,S.shake-dt);if(S.shake<0.8)S.hex=Math.min(1,S.hex+dt*1.4)}if(S.phase==="st")S.starch=Math.min(1,S.starch+dt*1.2);
+    const end=tubes().length*1.6+(mode==="a"?7:2.4);if(S.t>end&&!S.logged){S.logged=true;judge();$("#hl-st").disabled=$("#hl-hx").disabled=false}}
+  function loop(ts){const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;step(dt);draw();
+    const busy=S.t<tubes().length*1.6+8||S.shake>0||(S.phase==="st"&&S.starch<1)||(S.hex>0&&S.hex<1);
+    raf=(busy&&$("#s-hal").classList.contains("on"))?requestAnimationFrame(loop):null}
+  function run(){last=performance.now();if(!raf)raf=requestAnimationFrame(loop)}
+  function judge(){
+    const T=tubes();let ok=0,cnt=0;const rows=T.map((y,i)=>{const o=outcome(y),p=$(`[data-hp="${i}"]`).value;let res="";
+      if(p!==""){cnt++;const good=mode==="d"?(+p===(o.re?1:0)):p===y;if(good)ok++;res=good?'<span class="pill p-ok">đúng</span>':'<span class="pill p-bad">sai</span>'}else res='<span class="pill p-mid">chưa dự đoán</span>';
+      return `<tr><td>Ống ${i+1}: Na${y}</td><td style="text-align:left">${o.txt}</td><td>${res}</td></tr>`}).join("");
+    $("#hl-res").innerHTML=`<table class="t ctab"><thead><tr><th>Ống</th><th>Kết quả và giải thích</th><th>Dự đoán</th></tr></thead><tbody>${rows}</tbody></table>`+
+      (mode==="d"?`<p style="margin:8px 0 0"><b>Kết luận:</b> Cl₂ đẩy được Br₂ và I₂, Br₂ đẩy được I₂ ra khỏi dung dịch muối → tính oxi hóa giảm dần: Cl₂ &gt; Br₂ &gt; I₂.</p>`:`<p style="margin:8px 0 0"><b>Kết luận:</b> dùng dung dịch AgNO₃ phân biệt được 4 dung dịch NaF, NaCl, NaBr, NaI nhờ màu kết tủa.</p>`);
+    addLog("Halogen",mode==="d"?`thuốc thử ${rg}₂ với NaCl, NaBr, NaI`:"AgNO₃ với NaF, NaCl, NaBr, NaI",cnt?`dự đoán đúng ${ok}/${T.length}`:"chưa dự đoán");
+  }
+  $("#hl-m").onchange=reset;$("#hl-r").onchange=reset;$("#hl-reset").onclick=reset;
+  $("#hl-go").onclick=()=>{if(S.added)return;S.added=true;S.t=0;$("#hl-go").disabled=true;run()};
+  $("#hl-st").onclick=()=>{if(S.hex>0)return;S.phase="st";$("#hl-hx").disabled=true;$("#hl-st").disabled=true;run();
+    addLog("Halogen",`thêm hồ tinh bột (thuốc thử ${rg}₂)`,tubes().some(y=>outcome(y).sp==="I")?"có ống chuyển xanh tím":"không ống nào chuyển xanh tím")};
+  $("#hl-hx").onclick=()=>{if(S.starch>0)return;S.shake=1.2;$("#hl-hx").disabled=true;$("#hl-st").disabled=true;run();
+    addLog("Halogen",`thêm hexane, lắc (thuốc thử ${rg}₂)`,tubes().map((y,i)=>`ống ${i+1}: ${outcome(y).sp==="I"?"tím":outcome(y).sp==="Br"?"cam":"vàng lục nhạt"}`).join("; "))};
+  reset();
+  return {draw};
 })();
 
 {const nv=$("#nav"),setH=()=>document.documentElement.style.setProperty("--navh",nv.offsetHeight+"px");setH();window.addEventListener("resize",setH);}
